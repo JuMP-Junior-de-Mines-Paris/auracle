@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
+import { createPortal } from 'react-dom'
 
 /** Garde la dernière valeur à portée des écouteurs, sans les réabonner. */
 export function useLatest(value) {
@@ -43,18 +44,23 @@ export function Popover({ open, onClose, children, align = 'left', width = 280, 
   )
 }
 
-/** Fenêtre modale centrée. */
+/**
+ * Fenêtre modale centrée. Rendue dans <body> : les pages ont une animation
+ * d'entrée qui laisse un transform sur leur conteneur, et un élément
+ * « fixed » se calerait alors sur la page au lieu de l'écran.
+ */
 export function Modal({ open, onClose, children, width = 560, top = '12vh' }) {
   const ref = useRef(null)
   useDismiss(ref, onClose, open)
   if (!open) return null
-  return (
+  return createPortal(
     <div style={{ position: 'fixed', inset: 0, zIndex: 80, background: 'rgba(26,22,20,.28)', display: 'flex', justifyContent: 'center', alignItems: 'flex-start', padding: `${top} 16px 16px` }}>
       <div ref={ref} className="card fade-up" role="dialog" aria-modal="true"
            style={{ width: '100%', maxWidth: width, maxHeight: '76vh', overflow: 'auto', boxShadow: '0 24px 60px rgba(26,22,20,.22)' }}>
         {children}
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }
 

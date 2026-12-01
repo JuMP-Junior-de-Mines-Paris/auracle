@@ -23,6 +23,7 @@ export const ROLE_META = {
   vice_tresorier:     { label: 'Vice-trésorier·ère',                   short: 'Vice-trésorier',  groupe: 'bureau_etendu', rank: 50, bg: '#dcfce7', fg: '#15803d' },
   respo_dev_co:       { label: 'Responsable développement commercial', short: 'Dév. commercial', groupe: 'bureau_etendu', rank: 60, bg: '#fef3c7', fg: '#b45309' },
   respo_qualite:      { label: 'Responsable qualité',                  short: 'Qualité',         groupe: 'bureau_etendu', rank: 70, bg: '#ccfbf1', fg: '#0f766e' },
+  respo_com:          { label: 'Responsable communication',            short: 'Communication',   groupe: 'bureau_etendu', rank: 75, bg: '#fce7f3', fg: '#be185d' },
   respo_info:         { label: 'Responsable informatique',             short: 'Informatique',    groupe: 'bureau_etendu', rank: 80, bg: '#e2e8f0', fg: '#334155' },
   chef_de_projet:     { label: 'Chef·fe de projet',                    short: 'Chef de projet',  groupe: 'membre',        rank: 90, bg: '#f3f4f6', fg: '#374151' },
 

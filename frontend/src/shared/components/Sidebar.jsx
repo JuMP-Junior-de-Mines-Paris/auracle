@@ -5,6 +5,9 @@ import { roleMeta } from '../../shared/lib/roles'
 import { useAuth } from '../../features/auth/hooks/useAuth'
 import { usePermissions } from '../../features/auth/hooks/usePermissions'
 
+// « Services » (annuaire des accès, base de la passation) est la seule
+// entrée ajoutée depuis ce ménage.
+//
 // Douze entrées au lieu de treize : « Mes missions » n'était qu'un filtre
 // de Missions et le duplique — Tâches fait déjà cela avec un bouton. La
 // liste des membres, elle, existait aussi comme onglet d'Administration ;
@@ -18,6 +21,7 @@ const NAV_SECTIONS = [
       { to: '/taches',    icon: 'check',     label: 'Tâches' },
       { to: '/missions',  icon: 'briefcase', label: 'Missions' },
       { to: '/carnets',   icon: 'book',      label: 'Carnets' },
+      { to: '/services',  icon: 'key',       label: 'Services' },
     ],
   },
   {
