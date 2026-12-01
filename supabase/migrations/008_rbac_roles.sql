@@ -142,6 +142,13 @@ insert into public.role_permissions (role_code, permission_code) values
   ('respo_qualite', 'missions.budget_read'),
   ('respo_qualite', 'audit.read'),
 
+  -- Communication : prospecte comme les autres et suit l'activité, sans
+  -- pouvoir transverse. Rôle ajouté après coup, il était resté sans aucune
+  -- permission — donc un compte qui s'ouvre et ne peut rien faire.
+  ('respo_com', 'contacts.write'),
+  ('respo_com', 'missions.create'),
+  ('respo_com', 'audit.read'),
+
   -- Informatique : l'administration courante de l'outil — comptes, mots de
   -- passe, hygiène des données. Volontairement PAS permissions.manage :
   -- pouvoir modifier la matrice revient à pouvoir tout s'accorder, ce qui
