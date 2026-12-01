@@ -4,6 +4,7 @@ import { statusMeta } from '../../../shared/lib/prospect'
 import { useAuth } from '../../auth/hooks/useAuth'
 import { useDashboard } from '../hooks/useDashboard'
 import { StatusBadge } from '../../missions/pages/MissionsPage'
+import MaPassation from '../../services/components/MaPassation'
 
 function Bloc({ titre, compte, alerte, lien, lienTexte, vide, children }) {
   return (
@@ -122,6 +123,8 @@ export default function DashboardPage() {
       {premierJour && rien && (
         <div style={{ marginBottom: 16 }}><Demarrer equipe={equipe} /></div>
       )}
+
+      <MaPassation />
 
       {/* Ce qui m'attend, avant ce que fait l'équipe. */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 14, marginBottom: 16 }}>

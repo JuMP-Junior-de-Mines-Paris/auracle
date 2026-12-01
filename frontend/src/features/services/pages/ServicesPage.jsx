@@ -1,5 +1,7 @@
 import { useState, useMemo } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import { Icon } from '../../../shared/lib/icons'
+import { useAction } from '../../../shared/components/ToastProvider'
 import { roleMeta } from '../../../shared/lib/roles'
 import { useAuth } from '../../auth/hooks/useAuth'
 import { usePermissions } from '../../auth/hooks/usePermissions'
@@ -7,7 +9,10 @@ import { useMembers } from '../../members/hooks/useMembers'
 import { colorFor, initiales, nomComplet } from '../../notebooks/lib/look'
 import { normalize } from '../../notebooks/lib/blocks'
 import { useServices } from '../hooks/useServices'
+import { useHandoversEnCours } from '../hooks/useHandovers'
 import ServiceDrawer from '../components/ServiceDrawer'
+import LancerPassation from '../components/LancerPassation'
+import { progression } from '../lib/passation'
 import {
   POSTES, SUGGESTIONS, categorie, acces as accesMeta, echeanceProche, horsPoste, alertes, domaine,
 } from '../lib/catalogue'
@@ -97,6 +102,10 @@ export default function ServicesPage() {
   const gereTout = can('services.manage')
   const { members } = useMembers()
   const api = useServices()
+  const passations = useHandoversEnCours()
+  const navigate = useNavigate()
+  const run = useAction()
+  const [lancer, setLancer] = useState(null)   // poste dont on prépare la passation
   const [q, setQ] = useState('')
   const [ouvert, setOuvert] = useState(null)   // { id } ou { nouveau: valeurs initiales }
   const [guideVu, setGuideVu] = useState(lireVu)
@@ -128,6 +137,12 @@ export default function ServicesPage() {
 
   const peutGererPoste = p => gereTout || (p && p === role)
   const service = ouvert?.id ? api.services.find(s => s.id === ouvert.id) : null
+  const passationDe = p => passations.handovers.find(h => h.role_code === p)
+
+  async function demarrer(params) {
+    const id = await run(() => passations.start(params), { succes: 'Passation lancée' })
+    if (id) { setLancer(null); navigate(`/passations/${id}`) }
+  }
 
   function fermerGuide() {
     setGuideVu(true)
@@ -150,6 +165,27 @@ export default function ServicesPage() {
       </p>
 
       {!guideVu && <GuideBitwarden onFermer={fermerGuide} />}
+
+      {passations.handovers.length > 0 && (
+        <section style={{ marginBottom: 26 }}>
+          <div className="sv-section-title">Passations en cours</div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 10 }}>
+            {passations.handovers.map(h => {
+              const p = progression(h.items ?? [])
+              return (
+                <Link key={h.id} to={`/passations/${h.id}`} className="sv-passation-carte">
+                  <span style={{ fontSize: 14, fontWeight: 600 }}>{roleMeta(h.role_code).label}</span>
+                  <span style={{ fontSize: 12.5, color: 'var(--ink-3)' }}>
+                    {h.sortant ? nomComplet(h.sortant) : 'Poste vacant'} → {nomComplet(h.entrant)}
+                  </span>
+                  <span className="bar"><i style={{ width: `${Math.round(p.ratio * 100)}%` }} /></span>
+                  <span style={{ fontSize: 12, color: 'var(--ink-3)' }}>{p.finis} / {p.total} validés</span>
+                </Link>
+              )
+            })}
+          </div>
+        </section>
+      )}
 
       {mesAcces.length > 0 && (
         <section style={{ marginBottom: 26 }}>
@@ -212,6 +248,17 @@ export default function ServicesPage() {
                   <span style={{ fontSize: 12, color: 'var(--ink-4)', marginLeft: 'auto' }}>
                     {g.services.length} service{g.services.length > 1 ? 's' : ''}
                   </span>
+                  {g.poste && (passationDe(g.poste) ? (
+                    <Link to={`/passations/${passationDe(g.poste).id}`} className="btn-ghost"
+                          style={{ fontSize: 12.5, padding: '4px 10px', textDecoration: 'none' }}>
+                      Passation en cours →
+                    </Link>
+                  ) : peutGererPoste(g.poste) && g.services.length > 0 && (
+                    <button type="button" className="btn-ghost" style={{ fontSize: 12.5, padding: '4px 10px' }}
+                            onClick={() => setLancer(g.poste)}>
+                      Lancer la passation
+                    </button>
+                  ))}
                 </div>
 
                 <div className="card" style={{ overflow: 'hidden' }}>
@@ -263,6 +310,16 @@ export default function ServicesPage() {
           api={api}
           onClose={() => setOuvert(null)}
           onCreated={s => setOuvert({ id: s.id })}
+        />
+      )}
+
+      {lancer && (
+        <LancerPassation
+          poste={lancer}
+          services={api.services}
+          members={members}
+          onClose={() => setLancer(null)}
+          onStart={demarrer}
         />
       )}
     </div>

@@ -21,6 +21,7 @@ import SettingsPage from './features/settings/pages/SettingsPage'
 import NotebooksPage from './features/notebooks/pages/NotebooksPage'
 import NotebookPage from './features/notebooks/pages/NotebookPage'
 import ServicesPage from './features/services/pages/ServicesPage'
+import HandoverPage from './features/services/pages/HandoverPage'
 import { ToastProvider } from './shared/components/ToastProvider'
 
 function Protected({ children }) {
@@ -52,6 +53,7 @@ export default function App() {
           <Route path="/carnets/:id" element={<Protected><NotebookPage /></Protected>} />
           <Route path="/carnets/:id/p/:pageId" element={<Protected><NotebookPage /></Protected>} />
           <Route path="/services" element={<Protected><ServicesPage /></Protected>} />
+          <Route path="/passations/:id" element={<Protected><HandoverPage /></Protected>} />
           <Route path="/membres" element={<Protected><MembersPage /></Protected>} />
           <Route path="/admin" element={<Protected><RoleRoute perm={['members.set_role', 'permissions.manage', 'audit.read']}><AdminPage /></RoleRoute></Protected>} />
           <Route path="/missions" element={<Protected><MissionsPage /></Protected>} />
