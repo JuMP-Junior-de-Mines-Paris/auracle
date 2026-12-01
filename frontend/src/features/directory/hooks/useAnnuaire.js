@@ -100,12 +100,85 @@ export function useFiltresEnregistres() {
   return { filtresEnregistres: liste, enregistrer, supprimer }
 }
 
-/** Verse tous les résultats filtrés dans une campagne (au plus 1 000, cf. 030). */
-export async function verserDansListe(filtres, listId) {
+/**
+ * Verse dans une campagne toutes les fiches d'un filtre (au plus 1 000,
+ * cf. 030). filtresSql est déjà au format de la base : versFiltresSql(…)
+ * pour des filtres d'écran, { ids } pour une sélection. sansConflits
+ * écarte d'abord les fiches que signale conflits_campagne (031).
+ */
+export async function verserDansListe(filtresSql, listId, { sansConflits = false } = {}) {
   const { data, error } = await supabase.rpc('annuaire_vers_liste', {
-    filtres: versFiltresSql(filtres),
+    filtres: filtresSql,
     p_list: listId,
+    sans_conflits: sansConflits,
   })
   if (error) throw new Error(describeError(error))
   return Number(data ?? 0)
+}
+
+/** Les doublons à signaler avant d'ajouter ces fiches à la campagne listId. */
+export async function conflitsCampagne(filtresSql, listId = null) {
+  const { data, error } = await supabase.rpc('conflits_campagne', { filtres: filtresSql, p_list: listId })
+  if (error) throw new Error(describeError(error))
+  return data ?? []
+}
+
+/**
+ * conflitsCampagne, rechargé quand les fiches ou la campagne changent.
+ * conflits vaut null pendant la recherche, [] si elle échoue : l'alerte
+ * est une aide, elle ne bloque jamais l'ajout. filtresSql null : rien à
+ * chercher.
+ */
+export function useConflits(filtresSql, listId = null) {
+  const cle = filtresSql ? JSON.stringify([filtresSql, listId ?? null]) : null
+  const [etat, setEtat] = useState({ cle: null, conflits: null, moi: null })
+
+  useEffect(() => {
+    if (!cle) return
+    let vivant = true
+    const [f, l] = JSON.parse(cle)
+    Promise.all([conflitsCampagne(f, l).catch(() => []), supabase.auth.getUser()])
+      .then(([conflits, r]) => { if (vivant) setEtat({ cle, conflits, moi: r?.data?.user?.id ?? null }) })
+    return () => { vivant = false }
+  }, [cle])
+
+  if (!cle) return { conflits: [], moi: null }
+  return { conflits: etat.cle === cle ? etat.conflits : null, moi: etat.moi }
+}
+
+/**
+ * La vue Entreprises : les fiches filtrées, regroupées par entreprise
+ * (annuaire_entreprises, 031). Mêmes filtres que la vue Personnes.
+ */
+export function useEntreprises({ filtres, tri = 'decideurs', page = 1, pageSize = 50, actif = true }) {
+  const cle = JSON.stringify([versFiltresSql(filtres), tri, page, pageSize])
+  const [etat, setEtat] = useState({ cle: null, lignes: [], total: 0, error: null })
+
+  useEffect(() => {
+    if (!actif) return
+    let vivant = true
+    const [f, t, p, n] = JSON.parse(cle)
+    supabase.rpc('annuaire_entreprises', { filtres: f, tri: t, lim: n, off: (p - 1) * n }).then(({ data, error }) => {
+      if (!vivant) return
+      const lignes = data ?? []
+      setEtat({ cle, lignes, total: lignes.length ? Number(lignes[0].total) : 0, error: error ? describeError(error) : null })
+    })
+    return () => { vivant = false }
+  }, [cle, actif])
+
+  return { entreprises: etat.lignes, total: etat.total, error: etat.error, loading: etat.cle !== cle }
+}
+
+/** Tout ce qu'on sait d'une entreprise : missions, approches, personnes. */
+export async function ficheEntreprise(groupe) {
+  const { data, error } = await supabase.rpc('entreprise_fiche', { p_groupe: groupe })
+  if (error) throw new Error(describeError(error))
+  return data
+}
+
+/** Une fiche complète, pour ouvrir le volet d'un contact depuis ailleurs. */
+export async function lireContact(id) {
+  const { data, error } = await supabase.from('contacts').select('*').eq('id', id).single()
+  if (error) throw new Error(describeError(error))
+  return data
 }

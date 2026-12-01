@@ -135,6 +135,7 @@ function monter(rpcs = {}) {
       annuaire_contacts: [LIGNE],
       annuaire_facettes: { total: 1234, secteurs: { finance: 529, energie: 1484 }, niveaux: { dirigeant: 10, directeur: 20 } },
       exporter_contacts: [{ numero: '14474', prenom: 'Ayoub', nom: 'Aalilija', deja_client: true, disponibles: 1234 }],
+      annuaire_vers_liste: 1,
       ...rpcs,
     },
   })
@@ -221,5 +222,8 @@ describe('Annuaire', () => {
     await waitFor(() => expect(screen.getByText('Page de la campagne')).toBeInTheDocument())
     const liste = sb.__calls.insert.find(i => i.table === 'prospecting_lists')
     expect(liste.payload.name).toMatch(/^Sélection IA — /)
+    // Même chemin que les autres ajouts : doublons cherchés, puis versés côté base.
+    expect(appels(sb, 'conflits_campagne')[0].args).toEqual({ filtres: { ids: ['c1'] }, p_list: null })
+    expect(appels(sb, 'annuaire_vers_liste')[0].args).toEqual({ filtres: { ids: ['c1'] }, p_list: 'new-id', sans_conflits: false })
   })
 })

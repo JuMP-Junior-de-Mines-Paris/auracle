@@ -1,9 +1,10 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAction } from '../../../shared/components/ToastProvider'
 import { Modal } from '../../notebooks/components/Popover'
-import { fichesParNumero } from '../hooks/useAnnuaire'
+import { fichesParNumero, useConflits, verserDansListe } from '../hooks/useAnnuaire'
 import { numerosCites } from '../lib/annuaire'
+import AlerteConflits from './AlerteConflits'
 
 const nomParDefaut = () =>
   `Sélection IA — ${new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}`
@@ -13,13 +14,18 @@ const nomParDefaut = () =>
  * de fiche et en fait une campagne. Le circuit export → IA → campagne se
  * boucle sans recopier un seul nom à la main.
  */
-export default function ImportIA({ numerosExportes, onClose, createList, addContactsToList }) {
+export default function ImportIA({ numerosExportes, onClose, createList }) {
   const [texte, setTexte] = useState('')
   const [fiches, setFiches] = useState(null)       // null = pas encore lu
   const [manquants, setManquants] = useState([])
   const [nom, setNom] = useState(nomParDefaut)
   const [envoi, setEnvoi] = useState(false)
+  const [ecarter, setEcarter] = useState(true)
   const run = useAction()
+  // Les doublons se cherchent dès que les fiches sont retrouvées (031).
+  const cible = useMemo(() => (fiches?.length ? { ids: fiches.map(f => f.id) } : null), [fiches])
+  const { conflits, moi } = useConflits(cible)
+  const nbConflits = cible && conflits ? new Set(conflits.map(k => k.contact_id)).size : 0
   const navigate = useNavigate()
 
   async function lire() {
@@ -34,11 +40,13 @@ export default function ImportIA({ numerosExportes, onClose, createList, addCont
   async function creer() {
     if (!fiches?.length || !nom.trim()) return
     setEnvoi(true)
+    const sansConflits = ecarter && nbConflits > 0
+    const n = fiches.length - (sansConflits ? nbConflits : 0)
     const liste = await run(async () => {
       const l = await createList(nom.trim())
-      await addContactsToList(l.id, fiches.map(f => f.id))
+      await verserDansListe(cible, l.id, { sansConflits })
       return l
-    }, { succes: `Campagne « ${nom.trim()} » créée avec ${fiches.length} contact${fiches.length > 1 ? 's' : ''}` })
+    }, { succes: `Campagne « ${nom.trim()} » créée avec ${n} contact${n > 1 ? 's' : ''}` })
     setEnvoi(false)
     if (liste) { onClose(); navigate(`/annuaire/listes/${liste.id}`) }
   }
@@ -93,9 +101,10 @@ export default function ImportIA({ numerosExportes, onClose, createList, addCont
                 <input className="field" value={nom} onChange={e => setNom(e.target.value)} />
               </label>
             )}
+            {fiches.length > 0 && <AlerteConflits conflits={conflits} moi={moi} ecarter={ecarter} onEcarter={setEcarter} />}
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
               <button type="button" className="btn-ghost" onClick={() => setFiches(null)}>Modifier le texte</button>
-              <button type="button" className="btn-ember" disabled={!fiches.length || !nom.trim() || envoi} onClick={creer}>
+              <button type="button" className="btn-ember" disabled={!fiches.length || !nom.trim() || envoi || conflits === null} onClick={creer}>
                 {envoi ? '…' : `Créer la campagne (${fiches.length})`}
               </button>
             </div>

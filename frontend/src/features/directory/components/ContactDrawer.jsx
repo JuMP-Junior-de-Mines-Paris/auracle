@@ -1,9 +1,11 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Icon } from '../../../shared/lib/icons'
 import ContactStatusBadge from './ContactStatusBadge'
 import InteractionPanel from './InteractionPanel'
 import NotesPanel from '../../../shared/components/NotesPanel'
+import { useConflits } from '../hooks/useAnnuaire'
+import { phrasesConflitsContact } from '../lib/annuaire'
 
 function Field({ label, value, icon, href }) {
   return (
@@ -48,7 +50,28 @@ function ContactAvatar({ contact, size = 48 }) {
   )
 }
 
-export default function ContactDrawer({ contact: c, lists, onClose, onAddToList, onCreateList, onStatusChange, onEdit }) {
+/**
+ * Ce qu'il faut savoir avant d'écrire à cette personne : un autre membre
+ * vient de l'approcher, la suit, l'a dans une campagne, ou son entreprise
+ * est en mission avec la JuMP (cf. 031). Rien s'il n'y a rien.
+ */
+function AvantDApprocher({ contactId, listId }) {
+  const filtres = useMemo(() => ({ ids: [contactId] }), [contactId])
+  const { conflits, moi } = useConflits(filtres, listId)
+  const phrases = phrasesConflitsContact(conflits ?? [], moi)
+  if (!phrases.length) return null
+  return (
+    <div className="an-alerte" role="status" aria-label="Avant d’approcher">
+      <div className="an-alerte-titre"><Icon name="bell" size={13} /> Avant d’approcher</div>
+      <ul>{phrases.map(t => <li key={t}>{t}</li>)}</ul>
+    </div>
+  )
+}
+
+/**
+ *   listId  la campagne d'où l'on ouvre la fiche : y figurer n'est pas un doublon.
+ */
+export default function ContactDrawer({ contact: c, lists, listId = null, onClose, onAddToList, onCreateList, onStatusChange, onEdit }) {
   const [showListPicker, setShowListPicker] = useState(false)
   const [newListName, setNewListName] = useState('')
   const [creating, setCreating] = useState(false)
@@ -94,6 +117,7 @@ export default function ContactDrawer({ contact: c, lists, onClose, onAddToList,
 
         {/* Body */}
         <div style={{ flex: 1, overflow: 'auto', padding: 20, display: 'flex', flexDirection: 'column', gap: 20 }}>
+          <AvantDApprocher key={c.id} contactId={c.id} listId={listId} />
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, fontSize: 13 }}>
             <Field label="Email" value={c.email} icon="mail" />
             <Field label="Téléphone" value={c.telephone} icon="phone" />

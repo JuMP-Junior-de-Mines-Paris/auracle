@@ -101,7 +101,7 @@ describe('Filtres enregistrés (ex-segments)', () => {
 
     await waitFor(() => expect(screen.getByText('Page de la campagne')).toBeInTheDocument())
     expect(sb.__calls.insert.find(i => i.table === 'prospecting_lists').payload.name).toBe('Énergie Q1')
-    expect(sb.__calls.rpc.find(r => r.name === 'annuaire_vers_liste').args).toEqual({ filtres: { prospectables: true }, p_list: 'new-id' })
+    expect(sb.__calls.rpc.find(r => r.name === 'annuaire_vers_liste').args).toEqual({ filtres: { prospectables: true }, p_list: 'new-id', sans_conflits: false })
   })
 })
 

@@ -232,3 +232,104 @@ export function numerosCites(texte, connus = null) {
   }
   return out
 }
+
+// ── Doublons avant d'ajouter à une campagne (031) ──────────────────────
+
+const pluriel = (n, un, plusieurs) => (n > 1 ? plusieurs : un)
+const nomComplet = c => [c.prenom, c.nom?.toUpperCase()].filter(Boolean).join(' ') || 'Sans nom'
+const jourCourt = d => new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })
+
+const MOTIFS_CONFLIT = {
+  approche: n => `${n} ${pluriel(n, 'approchée', 'approchées')} il y a moins de 90 jours`,
+  suivi:    n => `${n} ${pluriel(n, 'suivie', 'suivies')} par un autre membre`,
+  campagne: n => `${n} déjà dans une autre campagne en cours`,
+  mission:  n => `${n} chez une entreprise en mission avec la JuMP`,
+}
+
+const LIBELLE_CANAL = { email: 'e-mail', linkedin: 'LinkedIn', telephone: 'téléphone', evenement: 'événement' }
+
+/** « de Tiago », « d’Octavien », « d’un ancien membre ». */
+export const deNom = nom => (/^[aeiouyhàâäéèêëîïôöûüAEIOUYHÀÂÄÉÈÊËÎÏÔÖÛÜ]/.test(nom) ? `d’${nom}` : `de ${nom}`)
+
+/**
+ * Les lignes de conflits_campagne (une par fiche et par motif), mises en
+ * phrases et rangées par motif. Les missions se regroupent par entreprise :
+ * « EDF — 356 fiches », pas 356 lignes.
+ *   moi  l'utilisateur connecté, pour écrire « par vous ».
+ */
+export function resumerConflits(conflits = [], moi = null) {
+  const qui = k => (k.par_id && k.par_id === moi ? 'vous' : k.par_nom ?? 'un ancien membre')
+  const parMotif = new Map()
+  for (const k of conflits) {
+    if (!MOTIFS_CONFLIT[k.motif]) continue
+    if (!parMotif.has(k.motif)) parMotif.set(k.motif, [])
+    parMotif.get(k.motif).push(k)
+  }
+
+  const groupes = []
+  for (const motif of Object.keys(MOTIFS_CONFLIT)) {
+    const lignes = parMotif.get(motif)
+    if (!lignes) continue
+    const fiches = new Set(lignes.map(k => k.contact_id))
+    let rendu
+    if (motif === 'mission') {
+      const parEntreprise = new Map()
+      for (const k of lignes) {
+        const cle = `${k.groupe}|${k.detail}`
+        const e = parEntreprise.get(cle) ?? { k, ids: new Set() }
+        e.ids.add(k.contact_id)
+        parEntreprise.set(cle, e)
+      }
+      rendu = [...parEntreprise.entries()].map(([cle, { k, ids }]) => ({
+        cle,
+        nom: `${k.groupe} — ${ids.size} ${pluriel(ids.size, 'fiche', 'fiches')}`,
+        detail: `mission « ${k.detail} »${k.par_nom ? `, chef de projet ${k.par_id === moi ? 'vous' : k.par_nom}` : ''}`,
+      }))
+    } else {
+      const parFiche = new Map()
+      for (const k of lignes) {
+        const e = parFiche.get(k.contact_id) ?? { k, details: [] }
+        if (motif === 'approche') {
+          e.details.push(`par ${qui(k)} le ${jourCourt(k.quand)}${LIBELLE_CANAL[k.detail] ? ` (${LIBELLE_CANAL[k.detail]})` : ''}`)
+        } else if (motif === 'suivi') {
+          e.details.push(`suivie par ${qui(k)}`)
+        } else {
+          const nom = k.detail ? `« ${k.detail} »` : 'une campagne'
+          e.details.push(k.par_id === moi ? (k.detail ? `${nom}, la vôtre` : 'une de vos campagnes') : `${nom} ${deNom(qui(k))}`)
+        }
+        parFiche.set(k.contact_id, e)
+      }
+      rendu = [...parFiche.entries()].map(([cle, { k, details }]) => ({
+        cle, nom: nomComplet(k), detail: [...new Set(details)].join(' · '),
+      }))
+    }
+    groupes.push({ motif, n: fiches.size, titre: MOTIFS_CONFLIT[motif](fiches.size), lignes: rendu })
+  }
+
+  const ids = [...new Set(conflits.filter(k => MOTIFS_CONFLIT[k.motif]).map(k => k.contact_id))]
+  return { n: ids.length, ids, groupes }
+}
+
+/**
+ * Les mêmes conflits, pour une seule fiche, en phrases courtes : le volet
+ * d'un contact les affiche avant qu'on l'approche. Les approches faites par
+ * soi-même n'y figurent pas, l'historique les montre déjà.
+ */
+export function phrasesConflitsContact(conflits = [], moi = null) {
+  const qui = k => (k.par_id && k.par_id === moi ? 'vous' : k.par_nom ?? 'un ancien membre')
+  const out = []
+  for (const k of conflits) {
+    if (k.motif === 'approche' && !(k.par_id && k.par_id === moi)) {
+      out.push(`Approche récente par ${qui(k)} le ${jourCourt(k.quand)}${LIBELLE_CANAL[k.detail] ? ` (${LIBELLE_CANAL[k.detail]})` : ''}`)
+    } else if (k.motif === 'suivi') {
+      out.push(`Fiche attribuée à ${qui(k)}`)
+    } else if (k.motif === 'campagne') {
+      out.push(k.par_id && k.par_id === moi
+        ? `Déjà dans ${k.detail ? `votre campagne « ${k.detail} »` : 'une de vos campagnes'}`
+        : `Déjà dans ${k.detail ? `« ${k.detail} », campagne` : 'une campagne'} ${deNom(qui(k))}`)
+    } else if (k.motif === 'mission') {
+      out.push(`${k.groupe} est en mission avec la JuMP : « ${k.detail} »${k.par_nom ? `, chef de projet ${qui(k)}` : ''}`)
+    }
+  }
+  return [...new Set(out)]
+}

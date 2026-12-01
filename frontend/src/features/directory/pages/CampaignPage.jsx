@@ -210,6 +210,7 @@ export default function CampaignPage() {
         <ContactDrawer
           contact={ouvert}
           lists={lists}
+          listId={id}
           onClose={() => setOuvert(null)}
           onAddToList={addContactToList}
           onCreateList={createList}

@@ -6,7 +6,7 @@ import { useAction } from '../../../shared/components/ToastProvider'
 import { usePermissions } from '../../auth/hooks/usePermissions'
 import { useAuth } from '../../auth/hooks/useAuth'
 import { useContacts } from '../hooks/useContacts'
-import { useFacettes } from '../hooks/useAnnuaire'
+import { useFacettes, useEntreprises, lireContact } from '../hooks/useAnnuaire'
 import { useProspectingLists } from '../hooks/useProspectingLists'
 import ContactDrawer from '../components/ContactDrawer'
 import ContactForm from '../components/ContactForm'
@@ -16,7 +16,9 @@ import ExportIA from '../components/ExportIA'
 import ImportIA from '../components/ImportIA'
 import FiltresEnregistres from '../components/FiltresEnregistres'
 import VerserCampagne from '../components/VerserCampagne'
-import { Popover, MenuItem, Modal } from '../../notebooks/components/Popover'
+import TableEntreprises from '../components/TableEntreprises'
+import EntrepriseDrawer from '../components/EntrepriseDrawer'
+import { Popover, MenuItem } from '../../notebooks/components/Popover'
 import { channelMeta, STATUSES } from '../../../shared/lib/prospect'
 import { useMembers } from '../../members/hooks/useMembers'
 import {
@@ -79,7 +81,10 @@ function Pagination({ page, total, onPage }) {
 }
 
 export default function DirectoryPage() {
-  const [params] = useSearchParams()
+  const [params, setParams] = useSearchParams()
+  // Deux vues des mêmes fiches filtrées : les personnes, ou leurs
+  // entreprises (031). Dans l'adresse, pour qu'un lien y mène.
+  const vue = params.get('vue') === 'entreprises' ? 'entreprises' : 'personnes'
   const [f, setF] = useState(() => lireFiltres(params))
   const [qSaisi, setQSaisi] = useState(f.q)
   const [plus, setPlus] = useState(Boolean(f.statut || f.demarche || f.zone))
@@ -90,12 +95,13 @@ export default function DirectoryPage() {
   const [editingContact, setEditingContact] = useState(null)
   const [showImport, setShowImport] = useState(false)
   const [menu, setMenu] = useState(false)
-  const [menuListes, setMenuListes] = useState(false)
-  const [nouvelleListe, setNouvelleListe] = useState(null)      // nom en cours de saisie
   const [exportIA, setExportIA] = useState(null)                // { ids } ou {}
   const [importIA, setImportIA] = useState(false)
   const [numerosExportes, setNumerosExportes] = useState(null)
-  const [verser, setVerser] = useState(false)
+  const [verser, setVerser] = useState(null)                   // { filtres, total } ou { ids, total }
+  const [tri, setTri] = useState('decideurs')
+  const [pageEnt, setPageEnt] = useState(1)
+  const [entreprise, setEntreprise] = useState(null)            // ligne de la vue Entreprises
 
   const { user } = useAuth()
   const { members } = useMembers()
@@ -106,7 +112,8 @@ export default function DirectoryPage() {
   const { contacts, total, loading, error, createContact, updateContact, updateStatus, refetch } =
     useContacts({ page, pageSize: TAILLE_PAGE, filtres: f })
   const facettes = useFacettes(f)
-  const { lists, createList, addContactToList, addContactsToList } = useProspectingLists()
+  const ent = useEntreprises({ filtres: f, tri, page: pageEnt, pageSize: TAILLE_PAGE, actif: vue === 'entreprises' })
+  const { lists, createList, addContactToList } = useProspectingLists()
 
   // La recherche part après une courte pause de frappe, pas à chaque lettre.
   useEffect(() => {
@@ -122,8 +129,20 @@ export default function DirectoryPage() {
   function changer(champs) {
     setF(prev => ({ ...prev, ...champs }))
     setPage(1)
+    setPageEnt(1)
     setSelected(new Set())
   }
+
+  const changerVue = v => setParams(v === 'entreprises' ? { vue: 'entreprises' } : {}, { replace: true })
+
+  /** De la fiche d'une entreprise à ses personnes, filtres de l'écran gardés. */
+  function voirPersonnes(groupe) {
+    setEntreprise(null)
+    changer({ groupe })
+    changerVue('personnes')
+  }
+
+  const ouvrirContact = id => run(async () => setOpenContact(await lireContact(id)))
 
   /** Rejoue des filtres enregistrés : ils remplacent les filtres en cours. */
   function appliquer(fs) {
@@ -152,25 +171,6 @@ export default function DirectoryPage() {
   })
   const toggleAll = () => setSelected(selected.size === contacts.length ? new Set() : new Set(contacts.map(c => c.id)))
 
-  async function ajouterAListe(listId) {
-    const ids = [...selected]
-    const nom = lists.find(l => l.id === listId)?.name ?? ''
-    const ok = await run(() => addContactsToList(listId, ids),
-                         { succes: `${ids.length} contact${ids.length > 1 ? 's' : ''} ajouté${ids.length > 1 ? 's' : ''} à « ${nom} »` })
-    if (ok !== undefined) { setSelected(new Set()); setMenuListes(false) }
-  }
-
-  async function creerListe() {
-    if (!nouvelleListe?.trim()) return
-    const ids = [...selected]
-    const ok = await run(async () => {
-      const l = await createList(nouvelleListe.trim())
-      await addContactsToList(l.id, ids)
-      return l
-    }, { succes: `Campagne « ${nouvelleListe.trim()} » créée avec ${ids.length} contact${ids.length > 1 ? 's' : ''}` })
-    if (ok) { setSelected(new Set()); setNouvelleListe(null) }
-  }
-
   const actifs = nbFiltresActifs(f) + (f.q ? 1 : 0)
   const membre = members.find(m => m.id === f.demarche)
 
@@ -181,6 +181,7 @@ export default function DirectoryPage() {
         <div>
           <h1 className="page-title">Annuaire</h1>
           <p style={{ fontSize: 13, color: 'var(--ink-3)', marginTop: 4 }}>
+            {vue === 'entreprises' && !ent.loading && `${ent.total.toLocaleString('fr-FR')} entreprise${ent.total !== 1 ? 's' : ''} · `}
             {loading && !total ? 'Chargement…' : `${total.toLocaleString('fr-FR')} fiche${total !== 1 ? 's' : ''}`}
             {f.prospectables && ' prospectables'}
           </p>
@@ -197,7 +198,7 @@ export default function DirectoryPage() {
                 <Icon name="more" size={16} />
               </button>
               <Popover open={menu} onClose={() => setMenu(false)} align="right" width={260}>
-                <MenuItem icon={<Icon name="bookmark" size={13} />} disabled={!total} onClick={() => { setMenu(false); setVerser(true) }}>
+                <MenuItem icon={<Icon name="bookmark" size={13} />} disabled={!total} onClick={() => { setMenu(false); setVerser({ filtres: f, total }) }}>
                   Verser les résultats dans une campagne
                 </MenuItem>
                 <Can perm="contacts.write">
@@ -211,7 +212,16 @@ export default function DirectoryPage() {
         </div>
       </div>
 
-      {/* Une seule barre de filtres. */}
+      <div className="cp-onglets" role="tablist" aria-label="Vue de l’annuaire" style={{ marginBottom: 12 }}>
+        <button type="button" role="tab" aria-selected={vue === 'personnes'} onClick={() => changerVue('personnes')}>
+          <Icon name="users" size={13} /> Personnes
+        </button>
+        <button type="button" role="tab" aria-selected={vue === 'entreprises'} onClick={() => changerVue('entreprises')}>
+          <Icon name="briefcase" size={13} /> Entreprises
+        </button>
+      </div>
+
+      {/* Une seule barre de filtres, pour les deux vues. */}
       <div className="an-filtres card">
         <div className="an-ligne">
           <div style={{ position: 'relative', flex: '1 1 260px' }}>
@@ -290,20 +300,11 @@ export default function DirectoryPage() {
         )}
       </div>
 
-      {selected.size > 0 && (
+      {vue === 'personnes' && selected.size > 0 && (
         <div className="an-selection">
           <span><strong>{selected.size}</strong> sélectionné{selected.size > 1 ? 's' : ''}</span>
-          <span style={{ position: 'relative' }}>
-            <button className="btn-ghost" style={{ fontSize: 13 }} onClick={() => setMenuListes(v => !v)}>
-              <Icon name="bookmark" size={12} /> Ajouter à une campagne
-            </button>
-            <Popover open={menuListes} onClose={() => setMenuListes(false)} width={240}>
-              {lists.length === 0 && <div style={{ padding: '6px 9px', fontSize: 13, color: 'var(--ink-3)' }}>Aucune campagne</div>}
-              {lists.map(l => <MenuItem key={l.id} onClick={() => ajouterAListe(l.id)}>{l.name}</MenuItem>)}
-            </Popover>
-          </span>
-          <button className="btn-ghost" style={{ fontSize: 13 }} onClick={() => setNouvelleListe('')}>
-            <Icon name="plus" size={12} /> Nouvelle campagne
+          <button className="btn-ghost" style={{ fontSize: 13 }} onClick={() => setVerser({ ids: [...selected], total: selected.size })}>
+            <Icon name="bookmark" size={12} /> Ajouter à une campagne
           </button>
           <button className="btn-ghost" style={{ fontSize: 13 }} onClick={() => setExportIA({ ids: [...selected] })}>
             <Icon name="download" size={12} /> Exporter pour l’IA
@@ -316,6 +317,22 @@ export default function DirectoryPage() {
 
       {error && <div className="card" style={{ padding: 16, color: 'var(--bad)', fontSize: 13.5, marginBottom: 12 }}>{error}</div>}
 
+      {vue === 'entreprises' ? (
+        <>
+          {ent.error && <div className="card" style={{ padding: 16, color: 'var(--bad)', fontSize: 13.5, marginBottom: 12 }}>{ent.error}</div>}
+          <TableEntreprises
+            entreprises={ent.entreprises}
+            loading={ent.loading}
+            tri={tri}
+            onTri={t => { setTri(t); setPageEnt(1) }}
+            onOuvrir={setEntreprise}
+            vide={<>Aucune entreprise ne correspond.{' '}
+              {actifs > 0 && <button type="button" className="an-lien" onClick={reinitialiser}>Réinitialiser les filtres</button>}</>}
+          />
+          <Pagination page={pageEnt} total={ent.total} onPage={p => { setPageEnt(p); window.scrollTo?.(0, 0) }} />
+        </>
+      ) : (
+      <>
       <div className="card overflow-hidden" style={{ opacity: loading ? 0.6 : 1, transition: 'opacity .15s' }}>
         <table className="tbl an-table">
           <thead>
@@ -397,20 +414,7 @@ export default function DirectoryPage() {
       </div>
 
       <Pagination page={page} total={total} onPage={p => { setPage(p); setSelected(new Set()); window.scrollTo?.(0, 0) }} />
-
-      {nouvelleListe !== null && (
-        <Modal open onClose={() => setNouvelleListe(null)} width={400} top="20vh">
-          <form style={{ padding: 20, display: 'flex', flexDirection: 'column', gap: 12 }} onSubmit={e => { e.preventDefault(); creerListe() }}>
-            <div style={{ fontSize: 15, fontWeight: 600 }}>Nouvelle campagne</div>
-            <input autoFocus className="field" placeholder="Nom de la campagne…" value={nouvelleListe} onChange={e => setNouvelleListe(e.target.value)} />
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
-              <button type="button" className="btn-ghost" onClick={() => setNouvelleListe(null)}>Annuler</button>
-              <button type="submit" className="btn-ember" disabled={!nouvelleListe.trim()}>
-                Créer avec {selected.size} contact{selected.size > 1 ? 's' : ''}
-              </button>
-            </div>
-          </form>
-        </Modal>
+      </>
       )}
 
       {exportIA && (
@@ -425,7 +429,28 @@ export default function DirectoryPage() {
       )}
 
       {verser && (
-        <VerserCampagne filtres={f} total={total} lists={lists} createList={createList} onClose={() => setVerser(false)} />
+        <VerserCampagne
+          filtres={verser.filtres}
+          ids={verser.ids}
+          total={verser.total}
+          lists={lists}
+          createList={createList}
+          onClose={() => setVerser(null)}
+          // Une sélection : on reste dans l'annuaire pour continuer.
+          onVerse={verser.ids ? () => setSelected(new Set()) : undefined}
+        />
+      )}
+
+      {entreprise && (
+        <EntrepriseDrawer
+          key={entreprise.groupe}
+          groupe={entreprise.groupe}
+          nb={entreprise.nb}
+          onClose={() => setEntreprise(null)}
+          onVoirPersonnes={() => voirPersonnes(entreprise.groupe)}
+          onVerser={() => { setVerser({ filtres: { ...f, groupe: entreprise.groupe }, total: entreprise.nb }); setEntreprise(null) }}
+          onOuvrirContact={ouvrirContact}
+        />
       )}
 
       {importIA && (
@@ -433,7 +458,6 @@ export default function DirectoryPage() {
           numerosExportes={numerosExportes}
           onClose={() => setImportIA(false)}
           createList={createList}
-          addContactsToList={addContactsToList}
         />
       )}
 
