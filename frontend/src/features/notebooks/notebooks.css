@@ -1,0 +1,423 @@
+/* Carnets — espace de travail façon Notion, sur le papier de l'appli. */
+
+.nb-workspace {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+}
+
+/* ── Panneau des pages ─────────────────────────────────────────────── */
+
+.nb-sidebar {
+  width: 258px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border-right: 1px solid var(--line);
+  min-height: 0;
+  transition: margin-left .18s ease;
+}
+.nb-sidebar-closed { margin-left: -258px; }
+
+.nb-sidebar-section {
+  padding: 10px 16px 4px;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--ink-4);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.nb-main {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  position: relative;
+  background: #fffdf8;
+}
+
+.nb-sidebar-reopen {
+  position: absolute;
+  top: 9px;
+  left: 10px;
+  z-index: 5;
+}
+
+.nb-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: var(--ink-3);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.nb-icon-btn:hover { background: var(--paper-2); color: var(--ink); }
+
+/* ── Arbre ─────────────────────────────────────────────────────────── */
+
+.nb-tree-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  min-height: 29px;
+  padding: 3px 6px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 13.5px;
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+  text-decoration: none;
+}
+.nb-tree-row:hover { background: var(--paper-2); color: var(--ink); }
+.nb-tree-row.active { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); font-weight: 500; }
+.nb-tree-row.drop-inside { background: var(--ember-soft); box-shadow: inset 0 0 0 1.5px var(--ember); }
+
+.nb-tree-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nb-tree-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: none;
+  background: transparent;
+  color: var(--ink-4);
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0;
+}
+.nb-tree-toggle:hover { background: var(--line); color: var(--ink); }
+
+.nb-tree-actions { display: none; align-items: center; gap: 1px; }
+.nb-tree-row:hover .nb-tree-actions,
+.nb-tree-actions.open { display: inline-flex; }
+
+.nb-tree-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  border: none;
+  background: transparent;
+  color: var(--ink-3);
+  cursor: pointer;
+  padding: 0;
+}
+.nb-tree-btn:hover { background: var(--line); color: var(--ink); }
+
+.nb-drop-line {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ember);
+  pointer-events: none;
+}
+
+.nb-tree-rootdrop {
+  margin-top: 6px;
+  padding: 8px;
+  border: 1.5px dashed var(--line-2);
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--ink-3);
+  text-align: center;
+}
+
+/* ── Menus ─────────────────────────────────────────────────────────── */
+
+.nb-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 7px 9px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+.nb-menu-item:hover { background: var(--paper-2); }
+
+.nb-emoji {
+  width: 100%;
+  min-width: 0;
+  font-size: 18px;
+  line-height: 1;
+  padding: 4px 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+.nb-emoji:hover { background: var(--paper-2); }
+
+/* ── Page ──────────────────────────────────────────────────────────── */
+
+.nb-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 46px;
+  padding: 0 14px 0 48px;
+  background: rgba(255, 253, 248, .92);
+  backdrop-filter: blur(6px);
+}
+
+.nb-crumb {
+  display: inline-block;
+  max-width: 220px;
+  padding: 2px 5px;
+  border-radius: 5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: inherit;
+  text-decoration: none;
+}
+a.nb-crumb:hover { background: var(--paper-2); color: var(--ink); }
+
+.nb-cover {
+  position: relative;
+  height: 190px;
+}
+.nb-cover-actions {
+  position: absolute;
+  right: 18px;
+  bottom: 12px;
+  display: none;
+  gap: 6px;
+}
+.nb-cover:hover .nb-cover-actions { display: flex; }
+.nb-cover-actions button {
+  padding: 4px 10px;
+  border: none;
+  border-radius: 6px;
+  background: rgba(255, 253, 248, .9);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.nb-page {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.nb-page-head {
+  padding: 0 54px 8px;
+}
+
+.nb-page-icon {
+  font-size: 64px;
+  line-height: 1.1;
+  padding: 4px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+}
+.nb-page-icon:hover:not(:disabled) { background: var(--paper-2); }
+.nb-page-icon:disabled { cursor: default; }
+
+.nb-page-addons {
+  display: flex;
+  gap: 4px;
+  height: 30px;
+  margin: 4px 0 2px -6px;
+  opacity: 0;
+  transition: opacity .12s;
+}
+.nb-page-head:hover .nb-page-addons,
+.nb-page-addons:focus-within { opacity: 1; }
+.nb-page-addons button {
+  padding: 4px 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-3);
+  font-size: 13px;
+  cursor: pointer;
+}
+.nb-page-addons button:hover { background: var(--paper-2); color: var(--ink); }
+
+.nb-title {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  outline: none;
+  resize: none;
+  overflow: hidden;
+  background: transparent;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, 'Geist', system-ui, sans-serif;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.nb-title::placeholder { color: var(--line-2); }
+
+.nb-page-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.nb-subpage-chip {
+  padding: 1px 7px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 12px;
+  cursor: pointer;
+}
+.nb-subpage-chip:hover { background: var(--paper-2); }
+
+/* ── Modèles ───────────────────────────────────────────────────────── */
+
+.nb-template-picker { margin-bottom: 6px; }
+
+.nb-template-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fffdf8;
+  color: var(--ink-2);
+  font-size: 13px;
+  cursor: pointer;
+}
+.nb-template-chip:hover { background: var(--paper-2); color: var(--ink); border-color: var(--line-2); }
+
+.nb-template-del {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: none;
+  width: 17px;
+  height: 17px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: #fffdf8;
+  color: var(--ink-3);
+  cursor: pointer;
+  padding: 0;
+}
+.nb-template-chip-wrap:hover .nb-template-del { display: inline-flex; }
+
+/* ── Accueil du carnet ─────────────────────────────────────────────── */
+
+.nb-section-title {
+  margin-bottom: 10px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-4);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.nb-page-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 108px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fffdf8;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .12s, box-shadow .12s;
+}
+.nb-page-card:hover { border-color: var(--line-2); box-shadow: 0 4px 14px rgba(26, 22, 20, .06); }
+.nb-page-card-new {
+  align-items: center;
+  justify-content: center;
+  border-style: dashed;
+  color: var(--ink-3);
+  background: transparent;
+}
+
+.nb-task-page {
+  margin-left: 8px;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: #fffdf8;
+  border: 1px solid var(--line);
+  font-size: 11.5px;
+  color: var(--ink-3);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nb-task-page:hover { color: var(--ink); }
+
+/* ── Recherche, corbeille ──────────────────────────────────────────── */
+
+.nb-search-hit,
+.nb-trash-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 8px;
+  text-align: left;
+  cursor: pointer;
+}
+.nb-trash-row { cursor: default; }
+.nb-trash-row:hover { background: var(--paper-2); }
+
+/* ── Petits écrans : le panneau devient un tiroir ──────────────────── */
+
+@media (max-width: 860px) {
+  .nb-sidebar {
+    position: absolute;
+    z-index: 30;
+    height: 100%;
+    box-shadow: 6px 0 24px rgba(26, 22, 20, .12);
+  }
+  .nb-workspace { position: relative; }
+  .nb-page-head { padding: 0 18px 8px; }
+  .nb-title { font-size: 30px; }
+  .nb-topbar { padding-left: 46px; }
+  .nb-template-picker { padding: 4px 18px 0 !important; }
+}

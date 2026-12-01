@@ -2,7 +2,40 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Icon } from '../../../shared/lib/icons'
 import { useAction } from '../../../shared/components/ToastProvider'
+import { useAuth } from '../../auth/hooks/useAuth'
 import { useNotebooks, PORTEES, porteeMeta } from '../hooks/useNotebooks'
+import { usePagesOverview } from '../hooks/usePages'
+import SearchModal, { useSearchShortcut } from '../components/SearchModal'
+import { pageLabel } from '../lib/pageTree'
+import { ilYa } from '../lib/look'
+import '../notebooks.css'
+
+/** Une rangée de pages — récentes, ou celles où l'on vous cite. */
+function RangeePages({ titre, pages, vide, onOpen }) {
+  return (
+    <div style={{ flex: 1, minWidth: 260 }}>
+      <div className="nb-section-title">{titre}</div>
+      {pages.length === 0 ? (
+        <div style={{ fontSize: 13, color: 'var(--ink-4)', padding: '4px 0' }}>{vide}</div>
+      ) : (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+          {pages.map(p => (
+            <button key={p.id} type="button" className="nb-tree-row" onClick={() => onOpen(p)} style={{ minHeight: 34 }}>
+              <span style={{ fontSize: 15, width: 20, textAlign: 'center' }}>{p.icon || '📄'}</span>
+              <span className="nb-tree-label">{pageLabel(p)}</span>
+              <span style={{ fontSize: 11.5, color: 'var(--ink-4)', whiteSpace: 'nowrap', maxWidth: 140, overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                {p.notebook?.icon || '📓'} {p.notebook?.title}
+              </span>
+              <span style={{ fontSize: 11.5, color: 'var(--ink-4)', whiteSpace: 'nowrap', width: 72, textAlign: 'right' }}>
+                {ilYa(p.updated_at ?? p.created_at)}
+              </span>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
 
 function Badge({ visibility }) {
   const p = porteeMeta(visibility)
@@ -32,12 +65,14 @@ function Carte({ nb, onOpen }) {
         <Badge visibility={nb.visibility} />
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 11.5, color: 'var(--ink-3)', marginTop: 'auto' }}>
-        <span><Icon name="edit" size={10} /> {nb.nb_notes} note{nb.nb_notes !== 1 ? 's' : ''}</span>
-        <span style={{ color: nb.nb_todos_ouverts > 0 ? 'var(--warn)' : 'var(--ink-3)' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 11.5, color: 'var(--ink-3)', marginTop: 'auto', flexWrap: 'wrap' }}>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, whiteSpace: 'nowrap' }}>
+          <Icon name="book" size={10} /> {nb.nb_pages ?? 0} page{(nb.nb_pages ?? 0) !== 1 ? 's' : ''}
+        </span>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, whiteSpace: 'nowrap', color: nb.nb_todos_ouverts > 0 ? 'var(--warn)' : 'var(--ink-3)' }}>
           <Icon name="check" size={10} /> {nb.nb_todos_ouverts} / {nb.nb_todos} à faire
         </span>
-        <span style={{ marginLeft: 'auto' }}>
+        <span style={{ marginLeft: 'auto', whiteSpace: 'nowrap' }}>
           {auteur && `${auteur} · `}
           {new Date(nb.derniere_activite).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}
         </span>
@@ -127,8 +162,13 @@ export default function NotebooksPage() {
   const [archives, setArchives] = useState(false)
   const { notebooks, loading, error, create } = useNotebooks({ archived: archives })
   const [nouveau, setNouveau] = useState(false)
+  const [recherche, setRecherche] = useState(false)
   const navigate = useNavigate()
   const run = useAction()
+  const { user } = useAuth()
+  const apercu = usePagesOverview(user?.id)
+  useSearchShortcut(setRecherche)
+  const ouvrirPage = p => navigate(`/carnets/${p.notebook_id}/p/${p.id}`)
 
   async function creer(f) {
     const nb = await run(() => create(f), { succes: `Carnet « ${f.title.trim()} » créé` })
@@ -140,6 +180,9 @@ export default function NotebooksPage() {
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', marginBottom: 4 }}>
         <h1 className="page-title">Carnets</h1>
         <div style={{ display: 'flex', gap: 6 }}>
+          <button className="btn-ghost flex items-center gap-1.5" style={{ fontSize: 13 }} onClick={() => setRecherche(true)}>
+            <Icon name="search" size={13} /> Rechercher <span className="kbd" style={{ fontSize: 10 }}>Ctrl K</span>
+          </button>
           <button className={!archives ? 'btn-ember' : 'btn-ghost'} style={{ fontSize: 13 }} onClick={() => setArchives(false)}>Actifs</button>
           <button className={archives ? 'btn-ember' : 'btn-ghost'} style={{ fontSize: 13 }} onClick={() => setArchives(true)}>Archivés</button>
           {!archives && (
@@ -150,12 +193,21 @@ export default function NotebooksPage() {
         </div>
       </div>
       <p style={{ fontSize: 13, color: 'var(--ink-3)', marginBottom: 20, maxWidth: '70ch' }}>
-        Des espaces partagés pour les notes et les points à traiter. Ce que vous cochez ici
-        remonte dans « Mes tâches » de la personne concernée — un point noté en réunion ne
-        dort pas dans un compte rendu.
+        Des espaces partagés, faits de pages qu'on écrit à plusieurs en même temps. Une tâche
+        notée dans une page remonte dans « Mes tâches » de la personne concernée — un point
+        noté en réunion ne dort pas dans un compte rendu.
       </p>
 
       {nouveau && <Formulaire onCreate={creer} onClose={() => setNouveau(false)} />}
+
+      {!archives && !apercu.loading && (apercu.recentes.length > 0 || apercu.mentions.length > 0) && (
+        <div style={{ display: 'flex', gap: 28, flexWrap: 'wrap', marginBottom: 26 }}>
+          <RangeePages titre="Modifiées récemment" pages={apercu.recentes} vide="Aucune page pour l’instant." onOpen={ouvrirPage} />
+          <RangeePages titre="On vous mentionne" pages={apercu.mentions} vide="Personne ne vous a encore cité·e." onOpen={ouvrirPage} />
+        </div>
+      )}
+
+      {!archives && notebooks.length > 0 && <div className="nb-section-title">Carnets</div>}
 
       {loading ? (
         <div style={{ color: 'var(--ink-3)', fontSize: 14 }}>Chargement…</div>
@@ -178,6 +230,8 @@ export default function NotebooksPage() {
           {notebooks.map(nb => <Carte key={nb.id} nb={nb} onOpen={id => navigate(`/carnets/${id}`)} />)}
         </div>
       )}
+
+      <SearchModal open={recherche} onClose={() => setRecherche(false)} />
     </div>
   )
 }

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Icon } from '../../../shared/lib/icons'
 import { useMembers } from '../../members/hooks/useMembers'
 import { useTasks, groupByDue, taskStatus, taskPriority, TASK_STATUSES, PRIORITIES } from '../hooks/useTasks'
@@ -21,11 +22,21 @@ function TaskRow({ task, members, onUpdate, onRemove }) {
         <div style={{ fontSize: 14, color: done ? 'var(--ink-4)' : 'var(--ink)', textDecoration: done ? 'line-through' : 'none' }}>
           {task.title}
         </div>
-        {(task.mission || task.description) && (
+        {(task.mission || task.description || task.notebook_id) && (
           <div style={{ fontSize: 11.5, color: 'var(--ink-3)' }}>
             {task.mission?.title}
             {task.mission && task.description ? ' · ' : ''}
             {task.description}
+            {task.notebook_id && (
+              <>
+                {(task.mission || task.description) ? ' · ' : ''}
+                {/* Notée en réunion : on retrouve le compte rendu d'un clic. */}
+                <Link to={`/carnets/${task.notebook_id}${task.page_id ? `/p/${task.page_id}` : ''}`}
+                      style={{ color: 'var(--ember)', textDecoration: 'none' }}>
+                  {task.page_id ? 'Voir la page du carnet' : 'Voir le carnet'}
+                </Link>
+              </>
+            )}
           </div>
         )}
       </div>

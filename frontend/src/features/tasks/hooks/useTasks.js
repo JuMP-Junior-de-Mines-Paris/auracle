@@ -72,6 +72,9 @@ export function useTasks(scope = {}) {
         priority: fields.priority ?? 'normale',
         due_date: fields.dueDate || null,
         created_by: user.id,
+        // Seulement si fourni : la colonne vient de la migration 022, et une
+        // tâche créée ailleurs ne doit pas échouer si elle manque encore.
+        ...(fields.pageId ? { page_id: fields.pageId } : {}),
       })
       .select(SELECT)
       .single()

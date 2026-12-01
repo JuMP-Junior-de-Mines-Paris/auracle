@@ -49,6 +49,7 @@ export default function App() {
           <Route path="/taches" element={<Protected><TasksPage /></Protected>} />
           <Route path="/carnets" element={<Protected><NotebooksPage /></Protected>} />
           <Route path="/carnets/:id" element={<Protected><NotebookPage /></Protected>} />
+          <Route path="/carnets/:id/p/:pageId" element={<Protected><NotebookPage /></Protected>} />
           <Route path="/membres" element={<Protected><MembersPage /></Protected>} />
           <Route path="/admin" element={<Protected><RoleRoute perm={['members.set_role', 'permissions.manage', 'audit.read']}><AdminPage /></RoleRoute></Protected>} />
           <Route path="/missions" element={<Protected><MissionsPage /></Protected>} />

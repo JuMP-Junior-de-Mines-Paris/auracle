@@ -21,7 +21,7 @@ export function makeSupabase({ tables = {}, rpcs = {}, user = { id: 'u1', email:
 
     const chain = {}
     const passthrough = [
-      'select', 'order', 'range', 'or', 'ilike', 'eq', 'neq', 'is', 'in', 'not',
+      'select', 'order', 'range', 'or', 'ilike', 'like', 'eq', 'neq', 'is', 'in', 'not',
       'lt', 'gt', 'lte', 'gte', 'match', 'limit', 'contains', 'filter', 'overlaps',
     ]
     for (const m of passthrough) chain[m] = vi.fn(() => chain)
@@ -59,8 +59,25 @@ export function makeSupabase({ tables = {}, rpcs = {}, user = { id: 'u1', email:
     return chain
   }
 
+  // Canal Realtime : s'abonne aussitôt, garde trace de ce qui est diffusé.
+  calls.channel = []
+  function channel(topic, opts) {
+    const ch = {
+      topic,
+      opts,
+      on: vi.fn(() => ch),
+      subscribe: vi.fn(cb => { cb?.('SUBSCRIBED'); return ch }),
+      send: vi.fn(msg => { calls.channel.push({ topic, ...msg }) }),
+      track: vi.fn(),
+      presenceState: vi.fn(() => ({})),
+    }
+    return ch
+  }
+
   return {
     from: vi.fn(t => { calls.from.push(t); return builder(t) }),
+    channel: vi.fn(channel),
+    removeChannel: vi.fn(),
     rpc: vi.fn((name, args) => {
       calls.rpc.push({ name, args })
       return Promise.resolve(
