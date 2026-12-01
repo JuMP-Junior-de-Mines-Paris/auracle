@@ -1,37 +1,30 @@
 import { useState, useEffect, useCallback } from 'react'
 import { supabase } from '../../../shared/lib/supabase'
 import { describeError } from '../../../shared/lib/errors'
+import { versFiltresSql } from '../lib/annuaire'
 
 /**
  * Recherche et pagination de l'annuaire.
  *
- * Passe par la fonction search_contacts() plutôt que de composer un filtre
- * PostgREST : le terme y est un paramètre, jamais concaténé. L'ancienne
- * version l'interpolait dans une chaîne `.or(...)`, si bien que chercher
- * « Dupont, Jean » cassait le filtre (F-07).
+ * Passe par la fonction annuaire_contacts() (028) plutôt que de composer un
+ * filtre PostgREST : les filtres partent en un objet JSON paramétré, jamais
+ * concaténés. L'ancienne version interpolait le terme dans une chaîne
+ * `.or(...)`, si bien que chercher « Dupont, Jean » cassait le filtre (F-07).
  *
- * Côté base, la fonction interroge une seule colonne indexée en trigrammes.
- * Sur les 15 737 fiches réelles : 0,17 ms au lieu de 67 ms pour la version
- * qui faisait un OR sur cinq colonnes.
+ * `filtres` est l'objet de l'écran ; versFiltresSql() le traduit.
  */
-export function useContacts({
-  page = 1, pageSize = 50, query = '', statusFilter = undefined,
-  contactedBy = null, onlyUncontacted = false,
-} = {}) {
+export function useContacts({ page = 1, pageSize = 50, filtres = {} } = {}) {
   const [contacts, setContacts] = useState([])
   const [total, setTotal] = useState(0)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
+  // Clé stable : l'objet de filtres change d'identité à chaque rendu.
+  const cle = JSON.stringify(versFiltresSql(filtres))
 
   const fetchContacts = useCallback(async () => {
     setLoading(true)
-    const { data, error: err } = await supabase.rpc('search_contacts', {
-      q: query.trim() || null,
-      // undefined = pas de filtre ; null = « sans statut », qui est un filtre.
-      status_filter: statusFilter ?? null,
-      only_null_status: statusFilter === null,
-      contacted_by: contactedBy,
-      only_uncontacted: onlyUncontacted,
+    const { data, error: err } = await supabase.rpc('annuaire_contacts', {
+      filtres: JSON.parse(cle),
       lim: pageSize,
       off: (page - 1) * pageSize,
     })
@@ -56,11 +49,13 @@ export function useContacts({
         last_contact_nom: r.last_contact_nom,
         last_channel: r.last_channel,
         nb_interactions: Number(r.nb_interactions ?? 0),
+        deja_client: Boolean(r.deja_client),
+        prospectable: Boolean(r.prospectable),
       })))
       setTotal(rows.length ? Number(rows[0].total) : 0)
     }
     setLoading(false)
-  }, [page, pageSize, query, statusFilter, contactedBy, onlyUncontacted])
+  }, [page, pageSize, cle])
 
   useEffect(() => { fetchContacts() }, [fetchContacts])
 

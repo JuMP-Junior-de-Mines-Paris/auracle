@@ -1,0 +1,203 @@
+/* Annuaire — une barre de filtres, un tableau lisible. */
+
+.an-filtres {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  box-shadow: 0 6px 14px -10px rgba(26, 22, 20, .18);
+}
+
+.an-ligne {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.an-select {
+  width: auto;
+  flex: 0 1 auto;
+  max-width: 260px;
+  padding: 8px 10px;
+  font-size: 13px;
+}
+
+.an-puce {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.an-puce[aria-pressed="true"] { background: var(--ember-soft); border-color: #c2d9ef; color: var(--ember-2); }
+
+.an-x {
+  display: inline-flex;
+  padding: 2px;
+  border: none;
+  border-radius: 99px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.an-lien {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--ember);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+}
+.an-lien:hover { text-decoration: underline; }
+
+.an-selection {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  border: 1px solid #c2d9ef;
+  border-radius: 12px;
+  background: var(--ember-soft);
+  color: var(--ember-2);
+  font-size: 13px;
+}
+
+.an-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink-3);
+  cursor: pointer;
+}
+.an-icone:hover { background: rgba(255, 255, 255, .6); color: var(--ink); }
+
+.an-table tbody td { padding: 9px 12px; }
+
+.an-personne {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+.an-personne:hover span span:first-child { color: var(--ember); }
+
+.an-niveau {
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 10.5px;
+  font-weight: 500;
+  vertical-align: 1px;
+}
+
+.an-client {
+  padding: 0 6px;
+  border-radius: 5px;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 10.5px;
+  font-weight: 500;
+}
+
+.an-linkedin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  background: #0a66c2;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+}
+.an-linkedin:hover { background: #004182; }
+
+/* Export pour l'IA */
+.ex-label { font-size: 12px; font-weight: 500; color: var(--ink-2); margin-bottom: 6px; }
+
+.ex-choix {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 13px;
+  cursor: pointer;
+}
+.ex-choix[aria-pressed="true"] { background: var(--ember-soft); border-color: #c2d9ef; color: var(--ember-2); font-weight: 500; }
+
+.ex-lien {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--ink-3);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.ex-etapes {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.ex-etape {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13.5px;
+}
+.ex-etape:last-child { border-bottom: none; }
+.ex-etape.faite { background: rgba(220, 252, 231, .4); }
+.ex-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 99px;
+  background: var(--paper-2);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.ex-etape.faite .ex-num { background: #15803d; color: #fff; }
+
+@media (max-width: 720px) {
+  .an-select { max-width: none; flex: 1 1 140px; }
+}
