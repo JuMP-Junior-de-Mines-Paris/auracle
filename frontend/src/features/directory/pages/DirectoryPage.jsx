@@ -14,6 +14,8 @@ import ContactStatusBadge from '../components/ContactStatusBadge'
 import ImportCsvModal from '../components/ImportCsvModal'
 import ExportIA from '../components/ExportIA'
 import ImportIA from '../components/ImportIA'
+import FiltresEnregistres from '../components/FiltresEnregistres'
+import VerserCampagne from '../components/VerserCampagne'
 import { Popover, MenuItem, Modal } from '../../notebooks/components/Popover'
 import { channelMeta, STATUSES } from '../../../shared/lib/prospect'
 import { useMembers } from '../../members/hooks/useMembers'
@@ -93,6 +95,7 @@ export default function DirectoryPage() {
   const [exportIA, setExportIA] = useState(null)                // { ids } ou {}
   const [importIA, setImportIA] = useState(false)
   const [numerosExportes, setNumerosExportes] = useState(null)
+  const [verser, setVerser] = useState(false)
 
   const { user } = useAuth()
   const { members } = useMembers()
@@ -120,6 +123,14 @@ export default function DirectoryPage() {
     setF(prev => ({ ...prev, ...champs }))
     setPage(1)
     setSelected(new Set())
+  }
+
+  /** Rejoue des filtres enregistrés : ils remplacent les filtres en cours. */
+  function appliquer(fs) {
+    const tout = { ...FILTRES_VIDES, ...fs }
+    setQSaisi(tout.q ?? '')
+    setPlus(Boolean(tout.statut || tout.demarche || tout.zone))
+    changer(tout)
   }
 
   function reinitialiser() {
@@ -181,12 +192,14 @@ export default function DirectoryPage() {
           <button className="btn-ember flex items-center gap-1.5" onClick={() => setExportIA({})} disabled={!total}>
             <Icon name="download" size={14} /> Exporter pour l’IA
           </button>
-          {(can('contacts.write') || can('contacts.import')) && (
-            <span style={{ position: 'relative' }}>
+          <span style={{ position: 'relative' }}>
               <button className="btn-ghost" style={{ padding: '7px 9px' }} onClick={() => setMenu(v => !v)} aria-label="Plus d’actions">
                 <Icon name="more" size={16} />
               </button>
-              <Popover open={menu} onClose={() => setMenu(false)} align="right" width={210}>
+              <Popover open={menu} onClose={() => setMenu(false)} align="right" width={260}>
+                <MenuItem icon={<Icon name="bookmark" size={13} />} disabled={!total} onClick={() => { setMenu(false); setVerser(true) }}>
+                  Verser les résultats dans une campagne
+                </MenuItem>
                 <Can perm="contacts.write">
                   <MenuItem icon={<Icon name="plus" size={13} />} onClick={() => { setMenu(false); setShowForm(true) }}>Nouveau contact</MenuItem>
                 </Can>
@@ -195,7 +208,6 @@ export default function DirectoryPage() {
                 </Can>
               </Popover>
             </span>
-          )}
         </div>
       </div>
 
@@ -235,6 +247,7 @@ export default function DirectoryPage() {
                   title="Leur entreprise a déjà confié une étude à la JuMP">
             {f.dejaClient && <Icon name="check" size={11} />} Chez nos clients
           </button>
+          <FiltresEnregistres filtres={f} userId={user?.id} onAppliquer={appliquer} />
           {f.groupe && (
             <span className="an-puce" aria-pressed="true">
               Entreprise : {f.groupe}
@@ -409,6 +422,10 @@ export default function DirectoryPage() {
           onExporte={setNumerosExportes}
           onImporter={() => { setExportIA(null); setImportIA(true) }}
         />
+      )}
+
+      {verser && (
+        <VerserCampagne filtres={f} total={total} lists={lists} createList={createList} onClose={() => setVerser(false)} />
       )}
 
       {importIA && (

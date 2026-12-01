@@ -23,7 +23,7 @@ BLOC_A = ['007_security_hotfix.sql', '008_rbac_roles.sql', '009_permission_polic
           '014_tasks.sql', '015_notes.sql', '016_search_index.sql', '017_signup_trigger.sql', '018_notebooks.sql', '019_directory_outreach.sql', '020_prospection_stats.sql', '021_segments.sql',
           '022_notebook_pages.sql', '023_notebooks_insert_fix.sql',
           '024_notebook_pages_hardening.sql', '025_services.sql', '026_handovers.sql', '027_handover_fait_par_entrant.sql',
-          '028_annuaire_enrichi.sql', '029_annuaire_perf.sql']
+          '028_annuaire_enrichi.sql', '029_annuaire_perf.sql', '030_annuaire_vers_campagne.sql']
 BLOC_B = ['012_contacts_unique.sql']
 
 ENTETE_A = """-- ═══════════════════════════════════════════════════════════════════

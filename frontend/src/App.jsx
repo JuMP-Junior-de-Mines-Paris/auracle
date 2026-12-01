@@ -5,14 +5,12 @@ import ErrorBoundary from './shared/components/ErrorBoundary'
 import Layout from './shared/components/Layout'
 import LoginPage from './features/auth/pages/LoginPage'
 import DirectoryPage from './features/directory/pages/DirectoryPage'
-import ListsPage from './features/directory/pages/ListsPage'
+import CampagnesPage from './features/directory/pages/CampagnesPage'
 import MembersPage from './features/members/pages/MembersPage'
 import MissionsPage from './features/missions/pages/MissionsPage'
 import MissionDetailPage from './features/missions/pages/MissionDetailPage'
 import DashboardPage from './features/dashboard/pages/DashboardPage'
-import FollowupsPage from './features/directory/pages/FollowupsPage'
 import ProgressionPage from './features/directory/pages/ProgressionPage'
-import SegmentsPage from './features/directory/pages/SegmentsPage'
 import TasksPage from './features/tasks/pages/TasksPage'
 import AdminPage from './features/admin/pages/AdminPage'
 import RoleRoute from './shared/components/RoleRoute'
@@ -43,10 +41,12 @@ export default function App() {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
           <Route path="/annuaire" element={<Protected><DirectoryPage /></Protected>} />
-          <Route path="/annuaire/listes" element={<Protected><ListsPage /></Protected>} />
+          <Route path="/annuaire/listes" element={<Protected><CampagnesPage /></Protected>} />
           <Route path="/annuaire/listes/:id" element={<Protected><CampaignPage /></Protected>} />
-          <Route path="/annuaire/segments" element={<Protected><SegmentsPage /></Protected>} />
-          <Route path="/annuaire/relances" element={<Protected><FollowupsPage /></Protected>} />
+          {/* Anciennes adresses : les segments sont devenus les filtres
+              enregistrés de l'annuaire, les relances un onglet des campagnes. */}
+          <Route path="/annuaire/segments" element={<Navigate to="/annuaire" replace />} />
+          <Route path="/annuaire/relances" element={<Navigate to="/annuaire/listes?onglet=relances" replace />} />
           <Route path="/annuaire/progression" element={<Protected><ProgressionPage /></Protected>} />
           <Route path="/taches" element={<Protected><TasksPage /></Protected>} />
           <Route path="/carnets" element={<Protected><NotebooksPage /></Protected>} />

@@ -181,7 +181,7 @@ function ShareModal({ list, onClose, shareList, revokeShare, fetchListShares }) 
 
 // ── Page ───────────────────────────────────────────────────────────────────────
 
-export default function ListsPage() {
+export default function ListsPage({ embarque = false }) {
   const { id: selectedId } = useParams()
   const navigate = useNavigate()
   const { user } = useAuth()
@@ -260,11 +260,13 @@ export default function ListsPage() {
   }
 
   return (
-    <div className="px-8 py-6 fade-up flex gap-6" style={{ minHeight: 0 }}>
+    <div className={embarque ? 'flex gap-6' : 'px-8 py-6 fade-up flex gap-6'} style={{ minHeight: 0 }}>
       {/* Left sidebar */}
       <div style={{ width: 260, flexShrink: 0, display: 'flex', flexDirection: 'column', gap: 12 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <h1 className="page-title" style={{ fontSize: 28 }}>Listes</h1>
+          {embarque
+            ? <span style={{ fontSize: 11, fontWeight: 500, color: 'var(--ink-4)', letterSpacing: '.08em', textTransform: 'uppercase' }}>Vos campagnes</span>
+            : <h1 className="page-title" style={{ fontSize: 28 }}>Campagnes</h1>}
           <button
             style={{ fontSize: 12, display: 'flex', alignItems: 'center', gap: 4, color: 'var(--ember)', background: 'transparent', border: 'none', cursor: 'pointer', fontWeight: 500 }}
             onClick={() => setShowInput(true)}
@@ -279,7 +281,7 @@ export default function ListsPage() {
               autoFocus
               className="field"
               style={{ fontSize: 13, padding: '7px 10px' }}
-              placeholder="Nom de la liste…"
+              placeholder="Nom de la campagne…"
               value={newName}
               onChange={e => setNewName(e.target.value)}
               onKeyDown={e => { if (e.key === 'Enter') handleCreate(); if (e.key === 'Escape') { setShowInput(false); setNewName('') } }}

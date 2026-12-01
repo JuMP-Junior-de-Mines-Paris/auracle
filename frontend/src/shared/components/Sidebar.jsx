@@ -27,10 +27,10 @@ const NAV_SECTIONS = [
   {
     title: 'Prospection',
     items: [
+      // Trois entrées au lieu de cinq : les segments sont les filtres
+      // enregistrés de l'annuaire, les relances un onglet des campagnes.
       { to: '/annuaire',             icon: 'users',    label: 'Annuaire' },
-      { to: '/annuaire/segments',    icon: 'filter',   label: 'Segments' },
       { to: '/annuaire/listes',      icon: 'bookmark', label: 'Campagnes' },
-      { to: '/annuaire/relances',    icon: 'bell',     label: 'Relances' },
       { to: '/annuaire/progression', icon: 'trending', label: 'Progression' },
     ],
   },

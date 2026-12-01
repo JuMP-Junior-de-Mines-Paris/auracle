@@ -58,10 +58,10 @@ function Ligne({ titre, detail, date, alerte, onClick }) {
 function Demarrer({ equipe }) {
   const total = equipe?.contacts_total ?? 0
   const etapes = [
-    { to: '/annuaire/segments', icon: 'filter', titre: 'Découper l\'annuaire',
-      texte: `${total.toLocaleString('fr-FR')} fiches. Choisissez un critère — une promotion, un secteur — pour en tirer une liste de travail d'une trentaine de noms.` },
+    { to: '/annuaire', icon: 'filter', titre: 'Filtrer l\'annuaire',
+      texte: `${total.toLocaleString('fr-FR')} fiches. Choisissez un secteur, un niveau, une promotion — ou exportez-les vers votre IA pour qu'elle choisisse — et gardez-en une trentaine de noms.` },
     { to: '/annuaire/listes', icon: 'bookmark', titre: 'En faire une campagne',
-      texte: 'Versez le segment dans une liste : chaque contact y reçoit son propre état, et vous suivez l\'avancement par colonne.' },
+      texte: 'Versez les résultats dans une campagne : chaque contact y reçoit son propre état, et vous suivez l\'avancement par colonne.' },
     { to: '/annuaire', icon: 'send', titre: 'Démarcher et le noter',
       texte: 'Après chaque prise de contact, enregistrez la démarche. Le statut en découle, et personne ne re-démarche la même personne.' },
   ]
@@ -130,7 +130,7 @@ export default function DashboardPage() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 14, marginBottom: 16 }}>
         <Bloc
           titre="Mes relances" compte={moi.relances.length} alerte={enRetard.relances > 0}
-          lien="/annuaire/relances" lienTexte="Toutes"
+          lien="/annuaire/listes?onglet=relances" lienTexte="Toutes"
           vide="Aucune relance due. Elles se planifient en enregistrant une démarche."
         >
           {moi.relances.length > 0 && (
@@ -139,7 +139,7 @@ export default function DashboardPage() {
                 <Ligne key={r.id} titre={`${r.prenom} ${r.nom?.toUpperCase() ?? ''}`}
                        detail={r.entreprise_actuelle} date={r.next_action_at}
                        alerte={r.next_action_at < today}
-                       onClick={() => navigate('/annuaire/relances')} />
+                       onClick={() => navigate('/annuaire/listes?onglet=relances')} />
               ))}
             </div>
           )}
@@ -234,8 +234,8 @@ export default function DashboardPage() {
       {!premierJour && rien && (
         <div style={{ fontSize: 12.5, color: 'var(--ink-4)', marginTop: 14, textAlign: 'center' }}>
           Pour reprendre la prospection, ouvrez{' '}
-          <Link to="/annuaire/segments" style={{ color: 'var(--ember)' }}>les segments</Link>{' '}
-          et tirez-en une liste de travail.
+          <Link to="/annuaire" style={{ color: 'var(--ember)' }}>l’annuaire</Link>{' '}
+          et tirez-en une campagne.
         </div>
       )}
     </div>
