@@ -17,7 +17,7 @@ function Banner({ text, onDismiss }) {
     <div
       style={{
         display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12,
-        background: '#fee2e2', border: '1px solid #fca5a5', color: '#991b1b',
+        background: 'var(--tint-bad)', border: '1px solid var(--bad-line)', color: 'var(--bad)',
         borderRadius: 10, padding: '10px 14px', fontSize: 13.5, marginBottom: 16,
       }}
     >

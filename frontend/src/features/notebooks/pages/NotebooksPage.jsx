@@ -136,7 +136,7 @@ function Formulaire({ onCreate, onClose }) {
                 padding: '5px 11px', borderRadius: 99, cursor: 'pointer',
                 background: f.visibility === p.code ? p.bg : 'transparent',
                 color: f.visibility === p.code ? p.fg : 'var(--ink-3)',
-                border: `1px solid ${f.visibility === p.code ? p.fg + '55' : 'var(--line)'}`,
+                border: `1px solid ${f.visibility === p.code ? `color-mix(in srgb, ${p.fg} 35%, transparent)` : 'var(--line)'}`,
               }}
             >
               <Icon name={p.icon} size={11} /> {p.label}

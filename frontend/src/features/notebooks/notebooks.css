@@ -34,7 +34,7 @@
   min-width: 0;
   overflow-y: auto;
   position: relative;
-  background: #fffdf8;
+  background: var(--surface);
 }
 
 .nb-sidebar-reopen {
@@ -80,7 +80,7 @@
   text-decoration: none;
 }
 .nb-tree-row:hover { background: var(--paper-2); color: var(--ink); }
-.nb-tree-row.active { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); font-weight: 500; }
+.nb-tree-row.active { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); font-weight: 500; }
 .nb-tree-row.drop-inside { background: var(--ember-soft); box-shadow: inset 0 0 0 1.5px var(--ember); }
 
 .nb-tree-label {
@@ -317,7 +317,7 @@ a.nb-crumb:hover { background: var(--paper-2); color: var(--ink); }
   padding: 5px 11px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: #fffdf8;
+  background: var(--surface);
   color: var(--ink-2);
   font-size: 13px;
   cursor: pointer;
@@ -335,7 +335,7 @@ a.nb-crumb:hover { background: var(--paper-2); color: var(--ink); }
   justify-content: center;
   border: 1px solid var(--line);
   border-radius: 99px;
-  background: #fffdf8;
+  background: var(--surface);
   color: var(--ink-3);
   cursor: pointer;
   padding: 0;
@@ -362,7 +362,7 @@ a.nb-crumb:hover { background: var(--paper-2); color: var(--ink); }
   padding: 14px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: #fffdf8;
+  background: var(--surface);
   text-align: left;
   cursor: pointer;
   transition: border-color .12s, box-shadow .12s;
@@ -380,7 +380,7 @@ a.nb-crumb:hover { background: var(--paper-2); color: var(--ink); }
   margin-left: 8px;
   padding: 0 6px;
   border-radius: 5px;
-  background: #fffdf8;
+  background: var(--surface);
   border: 1px solid var(--line);
   font-size: 11.5px;
   color: var(--ink-3);

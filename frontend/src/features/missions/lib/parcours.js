@@ -7,10 +7,10 @@
  */
 
 export const STATUTS_ETAPE = {
-  terminee:   { label: 'Fait',        bg: '#dcfce7', fg: '#15803d' },
+  terminee:   { label: 'Fait',        bg: 'var(--tint-ok)', fg: 'var(--ok)' },
   sans_objet: { label: 'Sans objet',  bg: 'var(--paper-2)', fg: 'var(--ink-3)' },
-  a_valider:  { label: 'À valider',   bg: '#fef3c7', fg: '#92400e' },
-  a_faire:    { label: 'À faire',     bg: '#dbeafe', fg: '#1d4ed8' },
+  a_valider:  { label: 'À valider',   bg: 'var(--tint-warn)', fg: 'var(--warn)' },
+  a_faire:    { label: 'À faire',     bg: 'var(--tint-blue)', fg: 'var(--ember)' },
   bloquee:    { label: 'Bloquée',     bg: 'var(--paper-2)', fg: 'var(--ink-4)' },
 }
 

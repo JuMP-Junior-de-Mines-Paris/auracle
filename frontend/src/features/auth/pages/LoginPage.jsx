@@ -33,6 +33,7 @@ export default function LoginPage() {
                 <div className="flex items-center gap-5">
                     <img
                         src="/jump-logo.png"
+                        className="logo-jump"
                         alt="JuMP"
                         style={{ width: 80, height: 80, objectFit: "contain" }}
                     />
@@ -175,6 +176,7 @@ export default function LoginPage() {
                     <div className="lg:hidden flex items-center gap-3 mb-8">
                         <img
                             src="/jump-logo.png"
+                        className="logo-jump"
                             alt="JuMP"
                             style={{
                                 width: 32,

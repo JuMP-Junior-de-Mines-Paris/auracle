@@ -92,7 +92,7 @@ export default function ContactDrawer({ contact: c, lists, listId = null, onClos
     >
       <div
         className="fade-up"
-        style={{ height: '100%', width: 440, display: 'flex', flexDirection: 'column', background: '#fffdf8', borderLeft: '1px solid var(--line)' }}
+        style={{ height: '100%', width: 440, display: 'flex', flexDirection: 'column', background: 'var(--surface)', borderLeft: '1px solid var(--line)' }}
         onClick={e => e.stopPropagation()}
       >
         {/* Header */}

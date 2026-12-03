@@ -8,7 +8,7 @@ function MemberAvatar({ member }) {
   const initials = `${member.prenom?.[0] ?? ''}${member.nom?.[0] ?? ''}`.toUpperCase() || '?'
   const color = roleMeta(member.role).fg
   return (
-    <span className="avatar" style={{ width: 32, height: 32, background: color + '1a', color, fontSize: 13, border: `1px solid ${color}33`, flexShrink: 0 }}>
+    <span className="avatar" style={{ width: 32, height: 32, background: `color-mix(in srgb, ${color} 10%, transparent)`, color, fontSize: 13, border: `1px solid color-mix(in srgb, ${color} 22%, transparent)`, flexShrink: 0 }}>
       {initials}
     </span>
   )

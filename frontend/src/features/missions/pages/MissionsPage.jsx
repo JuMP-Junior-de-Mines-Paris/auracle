@@ -9,16 +9,15 @@ import SuiviQualite from '../components/SuiviQualite'
 
 const STATUS_LABELS = { draft: 'Brouillon', active: 'En cours', completed: 'Terminée', archived: 'Archivée' }
 const STATUS_COLORS = {
-  draft:     { background: 'var(--paper-2)', color: 'var(--ink-3)' },
-  active:    { background: '#dbeafe', color: '#1d4ed8' },
-  completed: { background: '#dcfce7', color: '#15803d' },
-  archived:  { background: 'var(--paper-2)', color: 'var(--ink-4)' },
+  draft:     'var(--ink-3)',
+  active:    'var(--ember)',
+  completed: 'var(--ok)',
+  archived:  'var(--ink-4)',
 }
 
 function StatusBadge({ status }) {
-  const style = STATUS_COLORS[status] ?? STATUS_COLORS.draft
   return (
-    <span style={{ fontSize: 11, fontWeight: 600, padding: '2px 8px', borderRadius: 12, textTransform: 'uppercase', letterSpacing: '.04em', ...style }}>
+    <span className="st" style={{ color: STATUS_COLORS[status] ?? STATUS_COLORS.draft }}>
       {STATUS_LABELS[status] ?? status}
     </span>
   )

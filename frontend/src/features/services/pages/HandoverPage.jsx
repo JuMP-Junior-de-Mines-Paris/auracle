@@ -189,7 +189,7 @@ export default function HandoverPage() {
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 6 }}>
         <h1 className="page-title" style={{ fontSize: 28 }}>Passation — {roleMeta(h.role_code).label}</h1>
         {h.statut !== 'en_cours' && (
-          <span className="sv-badge" style={{ background: h.statut === 'terminee' ? '#dcfce7' : 'var(--paper-2)', color: h.statut === 'terminee' ? '#15803d' : 'var(--ink-3)' }}>
+          <span className="sv-badge" style={{ background: h.statut === 'terminee' ? 'var(--tint-ok)' : 'var(--paper-2)', color: h.statut === 'terminee' ? 'var(--ok)' : 'var(--ink-3)' }}>
             {h.statut === 'terminee' ? `Clôturée le ${dateCourte(h.cloturee_at)}` : 'Abandonnée'}
           </span>
         )}

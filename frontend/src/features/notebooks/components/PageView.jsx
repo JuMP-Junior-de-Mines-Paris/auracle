@@ -37,7 +37,7 @@ function Presence({ presents, moi }) {
       {autres.slice(0, 5).map((p, i) => (
         <span key={p.id} className="avatar" style={{
           width: 24, height: 24, fontSize: 10, background: p.color, color: '#fff',
-          marginLeft: i ? -6 : 0, border: '2px solid #fffdf8',
+          marginLeft: i ? -6 : 0, border: '2px solid #fff',
         }}>
           {p.name?.split(' ').map(x => x[0]).join('').slice(0, 2).toUpperCase()}
         </span>
@@ -137,7 +137,7 @@ export default function PageView({
   const fond = coverCss(page.cover)
 
   return (
-    <div style={{ minHeight: '100%', background: '#fffdf8' }}>
+    <div style={{ minHeight: '100%', background: 'var(--surface)' }}>
       {/* Barre du haut : où l'on est, qui est là, est-ce enregistré */}
       <div className="nb-topbar">
         <nav style={{ display: 'flex', alignItems: 'center', gap: 4, minWidth: 0, flex: 1, fontSize: 13, color: 'var(--ink-3)' }}>

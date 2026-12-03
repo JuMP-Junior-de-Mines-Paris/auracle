@@ -28,21 +28,21 @@ export const ACCES = [
     label: 'Compte nominatif',
     court: 'Nominatif',
     aide: 'Chacun son compte. À la passation : inviter l’entrant, puis retirer le sortant.',
-    bg: '#dbeafe', fg: '#1d4ed8',
+    bg: 'var(--tint-blue)', fg: 'var(--ember)',
   },
   {
     code: 'partage',
     label: 'Identifiant partagé',
     court: 'Partagé',
     aide: 'Un seul compte pour le poste. Le mot de passe vit dans Bitwarden et se change à chaque passation.',
-    bg: '#fef3c7', fg: '#b45309',
+    bg: 'var(--tint-warn)', fg: 'var(--warn)',
   },
   {
     code: 'physique',
     label: 'Objet physique',
     court: 'Physique',
     aide: 'Carte, chéquier, clé, tampon : remis en main propre.',
-    bg: '#ede9fe', fg: '#6d28d9',
+    bg: 'var(--tint-violet)', fg: 'var(--violet)',
   },
 ]
 

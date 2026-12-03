@@ -17,6 +17,7 @@ import { colorFor, initiales, nomComplet } from '../lib/look'
 import { pageLabel } from '../lib/pageTree'
 import { dateFr } from '../lib/templates'
 import { useLatest } from '../components/Popover'
+import { useTheme } from '../../../shared/lib/theme'
 import { EditorEnv } from './env'
 import { schema, FRAGMENT } from './schema'
 import { tachesAFocaliser } from './TaskBlock'
@@ -33,7 +34,6 @@ const dictionnaire = {
 // BlockNote suivre le réglage sombre du système (cases à cocher et menus
 // natifs en noir) : on force « light » et les couleurs du papier sont
 // posées en variables CSS dans editor.css.
-const THEME = 'light'
 
 // ── Fichiers : seau privé, affichés par URL signée ───────────────────────
 
@@ -104,6 +104,8 @@ function estVide(editor) {
 // ── L'éditeur, une fois le document chargé ───────────────────────────────
 
 function EditeurCollaboratif({ doc, provider, pageId, notebookId, canWrite, user, env, rappels, seme }) {
+  // BlockNote et ses menus (Mantine) suivent le thème de l'appli.
+  const { theme } = useTheme()
   const editor = useCreateBlockNote(
     withCollaboration({
       schema,
@@ -269,7 +271,7 @@ function EditeurCollaboratif({ doc, provider, pageId, notebookId, canWrite, user
       <BlockNoteView
         editor={editor}
         editable={canWrite}
-        theme={THEME}
+        theme={theme}
         slashMenu={false}
         className="nb-editor"
       >

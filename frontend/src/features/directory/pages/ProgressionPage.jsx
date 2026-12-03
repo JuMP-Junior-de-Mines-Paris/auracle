@@ -293,7 +293,7 @@ export default function ProgressionPage() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 12, marginBottom: 18 }}>
         <Tuile valeur={(o.demarches ?? 0).toLocaleString('fr-FR')} label="Démarches"
                detail={`${o.demarches_30j ?? 0} sur 30 jours`} accent={TEINTE} />
-        <Tuile valeur={o.en_discussion ?? 0} label="En discussion" detail="ou RDV planifié" accent="#b45309" />
+        <Tuile valeur={o.en_discussion ?? 0} label="En discussion" detail="ou RDV planifié" accent="var(--warn)" />
         <Tuile valeur={o.convertis ?? 0} label="Convertis" accent="var(--ok)" />
         <Tuile valeur={o.relances_en_retard ?? 0} label="Relances en retard"
                accent="var(--bad)" alerte={(o.relances_en_retard ?? 0) > 0} />

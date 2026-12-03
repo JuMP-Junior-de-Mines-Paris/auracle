@@ -22,11 +22,11 @@
   padding: 10px 12px;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: #fffdf8;
+  background: var(--surface);
 }
 .pq-etape[data-statut="bloquee"] { background: transparent; }
 .pq-etape[data-statut="bloquee"] .pq-libelle { color: var(--ink-3); }
-.pq-etape[data-retard="true"] { border-color: #f1c4b5; }
+.pq-etape[data-retard="true"] { border-color: var(--bad-line); }
 
 .pq-pill {
   flex-shrink: 0;
@@ -100,8 +100,8 @@
 
 /* Éditeur du parcours type */
 .pm-phase { margin: 10px 0 4px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-4); }
-.pm-ligne { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: #fffdf8; }
-.pm-ligne[data-conflit="true"] { border-color: #f1c4b5; }
+.pm-ligne { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.pm-ligne[data-conflit="true"] { border-color: var(--bad-line); }
 .pm-haut { display: flex; align-items: center; gap: 6px; }
 .pm-num { width: 20px; flex-shrink: 0; font-size: 12px; color: var(--ink-4); text-align: right; }
 .pm-haut .field { padding: 5px 8px; font-size: 13px; }
@@ -124,15 +124,17 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  width: 100%;
-  padding: 7px 9px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--paper-2);
-  font-size: 13px;
+  width: calc(100% + 16px);
+  padding: 9px 8px;
+  margin: 0 -8px;
+  border: none;
+  border-radius: 10px;
+  background: none;
+  font-size: 13.5px;
+  font-weight: 600;
   text-align: left;
   cursor: pointer;
 }
-.pq-relire:hover { border-color: var(--line-2); }
+.pq-relire:hover { background: var(--hover); }
 .pq-rangee { border-bottom: 1px solid var(--line); cursor: pointer; }
 .pq-rangee:hover { background: var(--paper-2); }

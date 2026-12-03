@@ -4,24 +4,27 @@
    les valeurs par défaut du thème clair, chargées avant ce fichier. Les
    menus flottants sont rendus dans ce conteneur : ils en héritent. */
 .bn-container.nb-editor.nb-editor {
-  color-scheme: light;
-  --bn-colors-editor-text: #1a1614;
-  --bn-colors-editor-background: #fffdf8;
-  --bn-colors-menu-text: #1a1614;
-  --bn-colors-menu-background: #fffdf8;
-  --bn-colors-tooltip-text: #4a4339;
-  --bn-colors-tooltip-background: #f5f0e7;
-  --bn-colors-hovered-text: #1a1614;
-  --bn-colors-hovered-background: #f5f0e7;
+  --bn-colors-editor-text: var(--ink);
+  --bn-colors-editor-background: var(--surface);
+  --bn-colors-menu-text: var(--ink);
+  --bn-colors-menu-background: var(--surface);
+  --bn-colors-tooltip-text: var(--ink-2);
+  --bn-colors-tooltip-background: var(--paper-2);
+  --bn-colors-hovered-text: var(--ink);
+  --bn-colors-hovered-background: var(--paper-2);
   --bn-colors-selected-text: #ffffff;
-  --bn-colors-selected-background: #015d9c;
-  --bn-colors-disabled-text: #b8ad97;
-  --bn-colors-disabled-background: #f5f0e7;
-  --bn-colors-shadow: rgba(26, 22, 20, 0.08);
-  --bn-colors-border: #e8e1d3;
-  --bn-colors-side-menu: #b8ad97;
-  --bn-font-family: 'Geist', system-ui, -apple-system, sans-serif;
+  --bn-colors-selected-background: var(--ember);
+  --bn-colors-disabled-text: var(--ink-4);
+  --bn-colors-disabled-background: var(--paper-2);
+  --bn-colors-shadow: rgba(15, 23, 32, 0.10);
+  --bn-colors-border: var(--line);
+  --bn-colors-side-menu: var(--ink-4);
+  --bn-font-family: var(--sans);
 }
+
+/* La police de l'appli, pas celle de BlockNote (Inter). */
+.nb-editor .bn-editor,
+.nb-editor .bn-default-styles { font-family: var(--sans); }
 
 .nb-editor .bn-editor {
   padding-inline: 54px;

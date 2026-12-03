@@ -24,6 +24,7 @@ import { useMembers } from '../../members/hooks/useMembers'
 import {
   SECTEURS, NIVEAUX, PROMOS, NIVEAU_COURT, FILTRES_VIDES, nbFiltresActifs, secteurLabel,
 } from '../lib/annuaire'
+import { styleAvatar } from '../../../shared/lib/teintes'
 import './annuaire.css'
 
 const CLE_FILTRES = 'annuaire:filtres'
@@ -49,33 +50,29 @@ function Demarche({ contact: c, onFiltrer }) {
               title={`Voir tout ce que ${c.last_contact_nom ?? 'cette personne'} a démarché`}>
         {c.last_contact_nom ?? 'Membre supprimé'}
       </button>
-      <div style={{ fontSize: 11, color: 'var(--ink-3)', display: 'flex', alignItems: 'center', gap: 4 }}>
-        <Icon name={canal.icon} size={9} />
-        {new Date(c.last_contact_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: '2-digit' })}
-        {c.nb_interactions > 1 && <span style={{ color: 'var(--ink-4)' }}>· {c.nb_interactions}</span>}
+      <div style={{ fontSize: 12.5, color: 'var(--ink-3)', display: 'flex', alignItems: 'center', gap: 5 }}>
+        <span title={canal.label} style={{ display: 'inline-flex' }}><Icon name={canal.icon} size={11} /></span>
+        {new Date(c.last_contact_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}
+        {c.nb_interactions > 1 && <span style={{ color: 'var(--ink-4)' }}>· {c.nb_interactions} fois</span>}
       </div>
     </div>
   )
 }
 
+/** Les initiales, dans un rond d'une des six teintes, toujours la même pour une personne. */
 function Avatar({ c }) {
   const initiales = `${c.prenom?.[0] ?? ''}${c.nom?.[0] ?? ''}`.toUpperCase() || '?'
-  const hue = (((c.id_profil ?? '') + c.nom).split('').reduce((a, x) => a + x.charCodeAt(0), 0) * 47) % 360
-  return (
-    <span className="avatar" style={{ width: 30, height: 30, fontSize: 11.5, background: `oklch(0.88 0.06 ${hue})`, color: `oklch(0.32 0.10 ${hue})`, border: '1px solid var(--line)' }}>
-      {initiales}
-    </span>
-  )
+  return <span className="avatar an-avatar" style={styleAvatar(c.id_profil ?? c.id)}>{initiales}</span>
 }
 
 function Pagination({ page, total, onPage }) {
   const pages = Math.ceil(total / TAILLE_PAGE)
   if (pages <= 1) return null
   return (
-    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, padding: '16px 0', fontSize: 13 }}>
-      <button className="btn-ghost" disabled={page === 1} style={{ opacity: page === 1 ? 0.4 : 1 }} onClick={() => onPage(page - 1)}>← Précédent</button>
-      <span style={{ color: 'var(--ink-3)' }}>Page {page} sur {pages}</span>
-      <button className="btn-ghost" disabled={page === pages} style={{ opacity: page === pages ? 0.4 : 1 }} onClick={() => onPage(page + 1)}>Suivant →</button>
+    <div className="an-pages">
+      <button className="btn-ghost" disabled={page === 1} onClick={() => onPage(page - 1)}>Précédent</button>
+      <span>Page <b>{page}</b> sur {pages}</span>
+      <button className="btn-ghost" disabled={page === pages} onClick={() => onPage(page + 1)}>Suivant</button>
     </div>
   )
 }
@@ -175,26 +172,26 @@ export default function DirectoryPage() {
   const membre = members.find(m => m.id === f.demarche)
 
   return (
-    <div className="px-8 py-6 fade-up">
+    <div className="px-8 py-6">
       {/* En-tête : une action principale, le reste dans un menu. */}
-      <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', marginBottom: 16 }}>
+      <header className="ph">
         <div>
           <h1 className="page-title">Annuaire</h1>
-          <p style={{ fontSize: 13, color: 'var(--ink-3)', marginTop: 4 }}>
+          <p className="ph-sub">
             {vue === 'entreprises' && !ent.loading && `${ent.total.toLocaleString('fr-FR')} entreprise${ent.total !== 1 ? 's' : ''} · `}
             {loading && !total ? 'Chargement…' : `${total.toLocaleString('fr-FR')} fiche${total !== 1 ? 's' : ''}`}
             {f.prospectables && ' prospectables'}
           </p>
         </div>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-          <button className="btn-ghost flex items-center gap-1.5" onClick={() => setImportIA(true)}>
+          <button className="btn-ghost" onClick={() => setImportIA(true)}>
             Réponse de l’IA
           </button>
-          <button className="btn-ember flex items-center gap-1.5" onClick={() => setExportIA({})} disabled={!total}>
+          <button className="btn-ember" onClick={() => setExportIA({})} disabled={!total}>
             <Icon name="download" size={14} /> Exporter pour l’IA
           </button>
           <span style={{ position: 'relative' }}>
-              <button className="btn-ghost" style={{ padding: '7px 9px' }} onClick={() => setMenu(v => !v)} aria-label="Plus d’actions">
+              <button className="btn-ghost" style={{ padding: '0 8px' }} onClick={() => setMenu(v => !v)} aria-label="Plus d’actions">
                 <Icon name="more" size={16} />
               </button>
               <Popover open={menu} onClose={() => setMenu(false)} align="right" width={260}>
@@ -210,9 +207,9 @@ export default function DirectoryPage() {
               </Popover>
             </span>
         </div>
-      </div>
+      </header>
 
-      <div className="cp-onglets" role="tablist" aria-label="Vue de l’annuaire" style={{ marginBottom: 12 }}>
+      <div className="cp-onglets" role="tablist" aria-label="Vue de l’annuaire">
         <button type="button" role="tab" aria-selected={vue === 'personnes'} onClick={() => changerVue('personnes')}>
           <Icon name="users" size={13} /> Personnes
         </button>
@@ -222,7 +219,7 @@ export default function DirectoryPage() {
       </div>
 
       {/* Une seule barre de filtres, pour les deux vues. */}
-      <div className="an-filtres card">
+      <div className="an-filtres">
         <div className="an-ligne">
           <div style={{ position: 'relative', flex: '1 1 260px' }}>
             <span style={{ position: 'absolute', left: 11, top: 10, color: 'var(--ink-4)' }}><Icon name="search" size={14} /></span>
@@ -259,13 +256,13 @@ export default function DirectoryPage() {
           </button>
           <FiltresEnregistres filtres={f} userId={user?.id} onAppliquer={appliquer} />
           {f.groupe && (
-            <span className="an-puce" aria-pressed="true">
+            <span className="an-puce retirable">
               Entreprise : {f.groupe}
               <button type="button" className="an-x" onClick={() => changer({ groupe: '' })} aria-label="Retirer le filtre entreprise"><Icon name="x" size={10} /></button>
             </span>
           )}
           {!plus && membre && (
-            <span className="an-puce" aria-pressed="true">
+            <span className="an-puce retirable">
               Démarchés par {membre.prenom}
               <button type="button" className="an-x" onClick={() => changer({ demarche: '' })} aria-label="Retirer le filtre démarche"><Icon name="x" size={10} /></button>
             </span>
@@ -315,11 +312,11 @@ export default function DirectoryPage() {
         </div>
       )}
 
-      {error && <div className="card" style={{ padding: 16, color: 'var(--bad)', fontSize: 13.5, marginBottom: 12 }}>{error}</div>}
+      {error && <div style={{ padding: '10px 0', color: 'var(--bad)', fontSize: 13.5 }}>{error}</div>}
 
       {vue === 'entreprises' ? (
         <>
-          {ent.error && <div className="card" style={{ padding: 16, color: 'var(--bad)', fontSize: 13.5, marginBottom: 12 }}>{ent.error}</div>}
+          {ent.error && <div style={{ padding: '10px 0', color: 'var(--bad)', fontSize: 13.5 }}>{ent.error}</div>}
           <TableEntreprises
             entreprises={ent.entreprises}
             loading={ent.loading}
@@ -333,7 +330,7 @@ export default function DirectoryPage() {
         </>
       ) : (
       <>
-      <div className="card overflow-hidden" style={{ opacity: loading ? 0.6 : 1, transition: 'opacity .15s' }}>
+      <div className="feuille" style={{ opacity: loading ? 0.6 : 1, transition: 'opacity .15s' }}>
         <table className="tbl an-table">
           <thead>
             <tr>
@@ -356,9 +353,9 @@ export default function DirectoryPage() {
                 <td>
                   <button type="button" className="an-personne" onClick={() => setOpenContact(c)}>
                     <Avatar c={c} />
-                    <span style={{ lineHeight: 1.3, textAlign: 'left' }}>
-                      <span style={{ display: 'block', fontWeight: 500, fontSize: 13.5, color: 'var(--ink)' }}>{c.prenom} {c.nom?.toUpperCase()}</span>
-                      <span style={{ display: 'block', fontSize: 11.5, color: 'var(--ink-3)' }}>
+                    <span style={{ lineHeight: 1.35, textAlign: 'left' }}>
+                      <span style={{ display: 'block', fontWeight: 700, fontSize: 13.5, color: 'var(--ink)' }}>{c.prenom} {c.nom?.toUpperCase()}</span>
+                      <span style={{ display: 'block', fontSize: 12.5, color: 'var(--ink-3)' }}>
                         {[c.annee_obtention_diplome && `Promo ${c.annee_obtention_diplome}`, c.ville].filter(Boolean).join(' · ')}
                       </span>
                     </span>
@@ -366,14 +363,14 @@ export default function DirectoryPage() {
                 </td>
                 <td>
                   <div style={{ lineHeight: 1.35 }}>
-                    <div style={{ fontSize: 13, color: 'var(--ink)' }}>
+                    <div style={{ fontSize: 13.5, fontWeight: 600, color: 'var(--ink)' }}>
                       {c.titre_poste || <span style={{ color: 'var(--ink-4)' }}>Poste inconnu</span>}
                       {c.niveau && (c.niveau === 'dirigeant' || c.niveau === 'directeur') && (
                         <span className="an-niveau">{NIVEAU_COURT[c.niveau]}</span>
                       )}
                     </div>
                     {(c.groupe || c.entreprise_actuelle) && (
-                      <div style={{ fontSize: 12, color: 'var(--ink-3)', display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                      <div style={{ fontSize: 12.5, color: 'var(--ink-3)', display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', marginTop: 1 }}>
                         <button type="button" className="an-lien" style={{ color: 'var(--ink-2)', fontWeight: 400 }}
                                 title={c.entreprise_actuelle && c.entreprise_actuelle !== c.groupe ? `${c.entreprise_actuelle} — voir toute l’entreprise` : 'Voir toute l’entreprise'}
                                 onClick={() => changer({ groupe: c.groupe })}>

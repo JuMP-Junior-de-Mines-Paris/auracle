@@ -38,7 +38,7 @@ export default function Partage({ notebook, shares, membres, onUpdate, onInvite,
                           borderRadius: 99, cursor: 'pointer',
                           background: notebook.visibility === x.code ? x.bg : 'transparent',
                           color: notebook.visibility === x.code ? x.fg : 'var(--ink-3)',
-                          border: `1px solid ${notebook.visibility === x.code ? x.fg + '55' : 'var(--line)'}`,
+                          border: `1px solid ${notebook.visibility === x.code ? `color-mix(in srgb, ${x.fg} 35%, transparent)` : 'var(--line)'}`,
                         }}>
                   <Icon name={x.icon} size={11} /> {x.label}
                 </button>
@@ -61,7 +61,7 @@ export default function Partage({ notebook, shares, membres, onUpdate, onInvite,
                             fontSize: 12, padding: '3px 9px', borderRadius: 99, cursor: 'pointer',
                             background: dedans ? 'var(--ember-soft)' : 'transparent',
                             color: dedans ? 'var(--ember-2)' : 'var(--ink-3)',
-                            border: `1px solid ${dedans ? '#c2d9ef' : 'var(--line)'}`,
+                            border: `1px solid ${dedans ? 'var(--ember-line)' : 'var(--line)'}`,
                           }}>
                     {dedans && <Icon name="check" size={10} />} {m.prenom} {m.nom}
                   </button>

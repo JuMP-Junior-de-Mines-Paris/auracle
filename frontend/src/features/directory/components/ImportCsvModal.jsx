@@ -130,7 +130,7 @@ export default function ImportCsvModal({ onClose, onDone }) {
     >
       <div
         className="card"
-        style={{ width: '100%', maxWidth: 620, maxHeight: '86vh', overflow: 'auto', padding: 22, background: '#fffdf8' }}
+        style={{ width: '100%', maxWidth: 620, maxHeight: '86vh', overflow: 'auto', padding: 22, background: 'var(--surface)' }}
         onClick={e => e.stopPropagation()}
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
@@ -141,7 +141,7 @@ export default function ImportCsvModal({ onClose, onDone }) {
         </div>
 
         {error && (
-          <div style={{ background: '#fee2e2', color: '#991b1b', borderRadius: 8, padding: '8px 12px', fontSize: 13, marginBottom: 14 }}>
+          <div style={{ background: 'var(--tint-bad)', color: 'var(--bad)', borderRadius: 8, padding: '8px 12px', fontSize: 13, marginBottom: 14 }}>
             {error}
           </div>
         )}
@@ -192,8 +192,8 @@ export default function ImportCsvModal({ onClose, onDone }) {
           <>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10, marginBottom: 16 }}>
               {[
-                { n: report.cree,   l: 'créés',   c: '#15803d' },
-                { n: report.maj,    l: 'mis à jour', c: '#1d4ed8' },
+                { n: report.cree,   l: 'créés',   c: 'var(--ok)' },
+                { n: report.maj,    l: 'mis à jour', c: 'var(--ember)' },
                 { n: report.ignore, l: 'ignorés', c: 'var(--ink-3)' },
               ].map(s => (
                 <div key={s.l} className="card" style={{ padding: '12px 14px', textAlign: 'center' }}>
@@ -204,12 +204,12 @@ export default function ImportCsvModal({ onClose, onDone }) {
             </div>
 
             {report.erreurs.length > 0 && (
-              <div style={{ background: '#fee2e2', borderRadius: 8, padding: '10px 12px', marginBottom: 16 }}>
-                <div style={{ fontSize: 13, fontWeight: 500, color: '#991b1b', marginBottom: 4 }}>
+              <div style={{ background: 'var(--tint-bad)', borderRadius: 8, padding: '10px 12px', marginBottom: 16 }}>
+                <div style={{ fontSize: 13, fontWeight: 500, color: 'var(--bad)', marginBottom: 4 }}>
                   {report.erreurs.length} ligne{report.erreurs.length > 1 ? 's' : ''} en erreur
                 </div>
                 {report.erreurs.slice(0, 5).map(e => (
-                  <div key={e.ligne} style={{ fontSize: 12.5, color: '#991b1b' }}>
+                  <div key={e.ligne} style={{ fontSize: 12.5, color: 'var(--bad)' }}>
                     Ligne {e.ligne} — {e.message}
                   </div>
                 ))}

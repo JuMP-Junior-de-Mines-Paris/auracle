@@ -47,7 +47,7 @@ export default function EntrepriseDrawer({ groupe, nb, onClose, onVoirPersonnes,
     <div style={{ position: 'fixed', inset: 0, zIndex: 50, display: 'flex', justifyContent: 'flex-end', background: 'rgba(26,22,20,.18)' }}
          onClick={onClose}>
       <div className="fade-up" role="dialog" aria-label={`Entreprise ${groupe}`}
-           style={{ height: '100%', width: 480, maxWidth: '100vw', display: 'flex', flexDirection: 'column', background: '#fffdf8', borderLeft: '1px solid var(--line)' }}
+           style={{ height: '100%', width: 480, maxWidth: '100vw', display: 'flex', flexDirection: 'column', background: 'var(--surface)', borderLeft: '1px solid var(--line)' }}
            onClick={e => e.stopPropagation()}>
         <div style={{ padding: 20, display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12, borderBottom: '1px solid var(--line)' }}>
           <div style={{ lineHeight: 1.3, minWidth: 0 }}>

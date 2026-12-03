@@ -19,13 +19,13 @@ const HORS_CIBLE = ['ecole', 'independant', 'sans_activite']
 export default function TableEntreprises({ entreprises, loading, tri, onTri, onOuvrir, vide }) {
   return (
     <>
-      <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: 8, margin: '-4px 0 8px' }}>
+      <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: 8, margin: '0 0 8px' }}>
         <label style={{ fontSize: 12.5, color: 'var(--ink-3)' }} htmlFor="tri-entreprises">Trier</label>
         <select id="tri-entreprises" className="field an-select" style={{ width: 'auto' }} value={tri} onChange={e => onTri(e.target.value)}>
           {TRIS_ENTREPRISES.map(t => <option key={t.code} value={t.code}>{t.label}</option>)}
         </select>
       </div>
-      <div className="card overflow-hidden" style={{ opacity: loading ? 0.6 : 1, transition: 'opacity .15s' }}>
+      <div className="feuille" style={{ opacity: loading ? 0.6 : 1, transition: 'opacity .15s' }}>
         <table className="tbl an-table">
           <thead>
             <tr>
@@ -41,7 +41,7 @@ export default function TableEntreprises({ entreprises, loading, tri, onTri, onO
                 <td>
                   <button type="button" className="an-personne" onClick={ev => { ev.stopPropagation(); onOuvrir(e) }}>
                     <span style={{ lineHeight: 1.35, textAlign: 'left' }}>
-                      <span style={{ display: 'block', fontWeight: 500, fontSize: 13.5, color: 'var(--ink)' }}>{e.groupe}</span>
+                      <span style={{ display: 'block', fontWeight: 600, fontSize: 13.5, color: 'var(--ink)' }}>{e.groupe}</span>
                       <span style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', fontSize: 12, color: 'var(--ink-3)' }}>
                         {e.secteur && !HORS_CIBLE.includes(e.secteur) && <span>{secteurLabel(e.secteur)}</span>}
                         {e.deja_client && (
@@ -54,7 +54,7 @@ export default function TableEntreprises({ entreprises, loading, tri, onTri, onO
                 </td>
                 <td>
                   <div style={{ lineHeight: 1.3 }}>
-                    <div style={{ fontSize: 13.5, color: 'var(--ink)' }}>{fr(e.nb)}</div>
+                    <div className="num" style={{ fontSize: 13.5, color: 'var(--ink)' }}>{fr(e.nb)}</div>
                     {e.nb_decideurs > 0 && (
                       <div style={{ fontSize: 11.5, color: 'var(--ink-3)' }}>dont {fr(e.nb_decideurs)} décideur{e.nb_decideurs > 1 ? 's' : ''}</div>
                     )}
@@ -65,7 +65,7 @@ export default function TableEntreprises({ entreprises, loading, tri, onTri, onO
                     <div style={{ lineHeight: 1.3 }}>
                       <div style={{ fontSize: 13, color: 'var(--ink)' }}>{e.derniere_approche_par ?? 'Un ancien membre'}</div>
                       <div style={{ fontSize: 11.5, color: 'var(--ink-3)' }}>
-                        {new Date(e.derniere_approche).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: '2-digit' })}
+                        <span className="num">{new Date(e.derniere_approche).toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: '2-digit' })}</span>
                         {e.approches_90j > 1 && ` · ${e.approches_90j} en 90 j`}
                       </div>
                     </div>

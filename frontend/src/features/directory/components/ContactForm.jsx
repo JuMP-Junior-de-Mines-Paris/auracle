@@ -92,7 +92,7 @@ export default function ContactForm({ contact, onClose, onSubmit }) {
               >
                 <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--ink-3)', textTransform: 'uppercase', letterSpacing: '.04em' }}>
                   {field.label}
-                  {field.required && <span style={{ color: '#dc2626', marginLeft: 3 }}>*</span>}
+                  {field.required && <span style={{ color: 'var(--bad)', marginLeft: 3 }}>*</span>}
                 </label>
                 <input
                   type={field.type}
@@ -107,8 +107,8 @@ export default function ContactForm({ contact, onClose, onSubmit }) {
           </div>
 
           {candidates.length > 0 && (
-            <div style={{ background: 'var(--maj-bg, #f7efdc)', border: '1px solid #e2ce9e', borderRadius: 10, padding: '10px 12px' }}>
-              <div style={{ fontSize: 13, fontWeight: 500, color: '#8a5d13', marginBottom: 6 }}>
+            <div style={{ background: 'var(--tint-warn)', border: '1px solid var(--line-2)', borderRadius: 3, padding: '10px 12px' }}>
+              <div style={{ fontSize: 13, fontWeight: 500, color: 'var(--warn)', marginBottom: 6 }}>
                 {candidates.length} contact{candidates.length > 1 ? 's ressemblent' : ' ressemble'} à celui-ci
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
@@ -116,7 +116,7 @@ export default function ContactForm({ contact, onClose, onSubmit }) {
                   <div key={c.id} style={{ fontSize: 12.5, color: 'var(--ink-2)', display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                     <b>{c.prenom} {c.nom?.toUpperCase()}</b>
                     <span style={{ color: 'var(--ink-3)' }}>{c.entreprise_actuelle || '—'}</span>
-                    <span style={{ color: '#8a5d13' }}>· {c.motif}</span>
+                    <span style={{ color: 'var(--warn)' }}>· {c.motif}</span>
                   </div>
                 ))}
               </div>
@@ -129,7 +129,7 @@ export default function ContactForm({ contact, onClose, onSubmit }) {
             <div style={{ fontSize: 12, color: 'var(--ink-4)' }}>Recherche de doublons…</div>
           )}
 
-          {error && <p style={{ fontSize: 13, color: '#dc2626' }}>{error}</p>}
+          {error && <p style={{ fontSize: 13, color: 'var(--bad)' }}>{error}</p>}
 
           <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, paddingTop: 4 }}>
             <button type="button" className="btn-ghost" onClick={onClose}>Annuler</button>

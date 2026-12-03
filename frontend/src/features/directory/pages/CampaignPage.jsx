@@ -89,7 +89,7 @@ function Colonne({ statut, rows, onOpen, onMove, onDrag, onDrop, canWrite }) {
       style={{
         flex: '0 0 232px', display: 'flex', flexDirection: 'column', gap: 8,
         background: survol ? 'var(--ember-soft)' : 'var(--paper-2)',
-        border: `1px solid ${survol ? '#c2d9ef' : 'var(--line)'}`,
+        border: `1px solid ${survol ? 'var(--ember-line)' : 'var(--line)'}`,
         borderRadius: 12, padding: 10, minHeight: 140, transition: 'background .12s',
       }}
     >

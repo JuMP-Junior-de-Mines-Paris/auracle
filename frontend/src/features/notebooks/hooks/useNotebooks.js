@@ -10,10 +10,10 @@ import { describeError } from '../../../shared/lib/errors'
  * d'avoir à ré-inviter tout le monde à chaque renouvellement du bureau.
  */
 export const PORTEES = [
-  { code: 'prive',         label: 'Privé',          aide: 'Vous seul',                        icon: 'lock',  bg: '#f3f4f6', fg: '#4b5563' },
-  { code: 'bureau',        label: 'Bureau',         aide: 'Président, vice-président, secrétaire, trésorier', icon: 'award', bg: '#dbeafe', fg: '#1d4ed8' },
-  { code: 'bureau_etendu', label: 'Bureau étendu',  aide: 'Le bureau et les responsables',     icon: 'users', bg: '#ede9fe', fg: '#6d28d9' },
-  { code: 'tous',          label: 'Tous les membres', aide: 'Toute la JuMP',                   icon: 'globe', bg: '#dcfce7', fg: '#15803d' },
+  { code: 'prive',         label: 'Privé',          aide: 'Vous seul',                        icon: 'lock',  bg: 'var(--paper-2)', fg: 'var(--ink-3)' },
+  { code: 'bureau',        label: 'Bureau',         aide: 'Président, vice-président, secrétaire, trésorier', icon: 'award', bg: 'var(--tint-blue)', fg: 'var(--ember)' },
+  { code: 'bureau_etendu', label: 'Bureau étendu',  aide: 'Le bureau et les responsables',     icon: 'users', bg: 'var(--tint-violet)', fg: 'var(--violet)' },
+  { code: 'tous',          label: 'Tous les membres', aide: 'Toute la JuMP',                   icon: 'globe', bg: 'var(--tint-ok)', fg: 'var(--ok)' },
 ]
 
 export const porteeMeta = code => PORTEES.find(p => p.code === code) ?? PORTEES[1]

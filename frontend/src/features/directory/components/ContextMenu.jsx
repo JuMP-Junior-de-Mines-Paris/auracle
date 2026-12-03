@@ -51,14 +51,14 @@ export default function ContextMenu({
           <div className="px-4 py-2 flex gap-2 border-t border-slate-100">
             <input
               autoFocus
-              className="flex-1 text-xs border border-slate-200 rounded px-2 py-1 focus:outline-none focus:ring-1 focus:ring-[#005a9f]"
+              className="flex-1 text-xs border border-slate-200 rounded px-2 py-1 focus:outline-none focus:ring-1 focus:ring-[var(--ember)]"
               placeholder="Nouvelle liste…"
               value={newName}
               onChange={e => setNewName(e.target.value)}
               onKeyDown={e => e.key === 'Enter' && handleCreate()}
             />
             <button
-              className="text-xs bg-[#005a9f] text-white px-2 py-1 rounded disabled:opacity-40"
+              className="text-xs bg-[var(--ember)] text-white px-2 py-1 rounded disabled:opacity-40"
               onClick={handleCreate}
               disabled={creating || !newName.trim()}
             >

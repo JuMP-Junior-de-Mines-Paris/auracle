@@ -7,12 +7,12 @@ export default function ContactCard({ contact, onClick, onContextMenu }) {
 
   return (
     <div
-      className="bg-white rounded-lg border border-slate-200 p-4 cursor-pointer hover:shadow-md hover:border-[#005a9f] transition-all select-none"
+      className="bg-white rounded-lg border border-slate-200 p-4 cursor-pointer hover:shadow-md hover:border-[var(--ember)] transition-all select-none"
       onClick={() => onClick(contact)}
       onContextMenu={e => { e.preventDefault(); onContextMenu(e, contact) }}
     >
       <div className="flex items-center gap-3 mb-3">
-        <div className="w-10 h-10 rounded-full bg-[#005a9f] flex items-center justify-center text-white font-semibold text-sm flex-shrink-0">
+        <div className="w-10 h-10 rounded-full bg-[var(--ember)] flex items-center justify-center text-white font-semibold text-sm flex-shrink-0">
           {initials}
         </div>
         <div className="min-w-0">
@@ -31,7 +31,7 @@ export default function ContactCard({ contact, onClick, onContextMenu }) {
 
       <div className="space-y-0.5 mb-3">
         {contact.email && (
-          <p className="text-xs text-[#005a9f] truncate">{contact.email}</p>
+          <p className="text-xs text-[var(--ember)] truncate">{contact.email}</p>
         )}
         {contact.telephone && (
           <p className="text-xs text-slate-500">{contact.telephone}</p>
@@ -43,7 +43,7 @@ export default function ContactCard({ contact, onClick, onContextMenu }) {
           href={contact.linkedin}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-xs bg-[#005a9f] text-white px-2.5 py-1 rounded hover:bg-[#004a8f] transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs bg-[var(--ember)] text-white px-2.5 py-1 rounded hover:bg-[var(--ember-2)] transition-colors"
           onClick={e => e.stopPropagation()}
         >
           <FontAwesomeIcon icon={faLinkedinIn} />

@@ -34,7 +34,7 @@ export default function MilestoneList({ milestones, onToggle, onDelete, onCreate
               {ms.title}
             </span>
             {ms.due_date && (
-              <span style={{ fontSize: 12, color: overdue ? '#dc2626' : 'var(--ink-3)', fontWeight: overdue ? 600 : 400 }}>
+              <span style={{ fontSize: 12, color: overdue ? 'var(--bad)' : 'var(--ink-3)', fontWeight: overdue ? 600 : 400 }}>
                 {new Date(ms.due_date + 'T00:00:00').toLocaleDateString('fr-FR')}
                 {overdue && ' ⚠'}
               </span>

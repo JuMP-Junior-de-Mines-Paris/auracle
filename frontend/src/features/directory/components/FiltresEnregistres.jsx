@@ -28,7 +28,7 @@ export default function FiltresEnregistres({ filtres, userId, onAppliquer }) {
 
   return (
     <span style={{ position: 'relative' }}>
-      <button type="button" className="an-puce" onClick={() => setOuvert(v => !v)} aria-expanded={ouvert}>
+      <button type="button" className="an-puce menu" onClick={() => setOuvert(v => !v)} aria-expanded={ouvert}>
         <Icon name="bookmark" size={11} /> Filtres enregistrés{filtresEnregistres.length ? ` (${filtresEnregistres.length})` : ''}
         <Icon name="chevronD" size={10} />
       </button>

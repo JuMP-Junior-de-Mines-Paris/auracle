@@ -58,7 +58,7 @@ function Avatars({ titulaires, service }) {
                 style={{
                   width: 24, height: 24, fontSize: 9.5, marginLeft: i ? -6 : 0,
                   background: m ? colorFor(m.id) : 'var(--paper-2)', color: m ? '#fff' : 'var(--ink-3)',
-                  border: `2px solid ${hp ? 'var(--warn)' : '#fffdf8'}`,
+                  border: `2px solid ${hp ? 'var(--warn)' : 'var(--surface)'}`,
                 }}>
             {m ? initiales(m.prenom, m.nom, m.email) : (t.titulaire_externe?.[0] ?? '?').toUpperCase()}
           </span>

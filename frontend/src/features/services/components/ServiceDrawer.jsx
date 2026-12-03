@@ -232,7 +232,7 @@ export default function ServiceDrawer({ service, initial, members, monRole, gere
                   {ACCES.map(x => (
                     <button key={x.code} type="button" onClick={() => set('acces', x.code)}
                             className="sv-choice" aria-pressed={f.acces === x.code}
-                            style={f.acces === x.code ? { background: x.bg, color: x.fg, borderColor: x.fg + '55' } : undefined}>
+                            style={f.acces === x.code ? { background: x.bg, color: x.fg, borderColor: `color-mix(in srgb, ${x.fg} 35%, transparent)` } : undefined}>
                       {x.label}
                     </button>
                   ))}

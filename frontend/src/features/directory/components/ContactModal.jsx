@@ -29,7 +29,7 @@ export default function ContactModal({ contact, onClose }) {
       >
         <div className="p-6 border-b border-slate-100 flex items-start justify-between gap-4">
           <div className="flex items-center gap-4">
-            <div className="w-14 h-14 rounded-full bg-[#005a9f] flex items-center justify-center text-white text-xl font-bold flex-shrink-0">
+            <div className="w-14 h-14 rounded-full bg-[var(--ember)] flex items-center justify-center text-white text-xl font-bold flex-shrink-0">
               {initials}
             </div>
             <div>
@@ -66,7 +66,7 @@ export default function ContactModal({ contact, onClose }) {
               href={contact.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[#005a9f] text-white px-4 py-2 rounded-lg hover:bg-[#004a8f] transition-colors text-sm mt-2"
+              className="inline-flex items-center gap-2 bg-[var(--ember)] text-white px-4 py-2 rounded-lg hover:bg-[var(--ember-2)] transition-colors text-sm mt-2"
             >
               <FontAwesomeIcon icon={faLinkedinIn} />
               Voir sur LinkedIn

@@ -95,7 +95,7 @@ function Etape({ etape: e, chefNom, canEdit, historique, ouverte, onOuvrir, p })
               </>
             )}
             {e.statut === 'a_valider' && !e.je_peux_valider && (
-              <span style={{ fontSize: 12, color: '#92400e' }}>{enAttenteDe(e)}</span>
+              <span style={{ fontSize: 12, color: 'var(--warn)' }}>{enAttenteDe(e)}</span>
             )}
           </div>
         </div>
@@ -209,7 +209,7 @@ export default function Parcours({ missionId, chefNom, canEdit, peutDemarrer }) 
         </div>
         <div style={{ fontSize: 13, color: 'var(--ink-2)', display: 'flex', flexWrap: 'wrap', gap: '4px 12px' }}>
           <span><strong>{a.faites}</strong> / {a.total} étapes</span>
-          {a.aValider > 0 && <span style={{ color: '#92400e' }}>{a.aValider} à valider</span>}
+          {a.aValider > 0 && <span style={{ color: 'var(--warn)' }}>{a.aValider} à valider</span>}
           {a.enRetard > 0 && <span style={{ color: 'var(--bad)', fontWeight: 600 }}>{a.enRetard} en retard</span>}
           {a.prochaine && <span style={{ color: 'var(--ink-3)' }}>Prochaine : « {a.prochaine.libelle} »</span>}
         </div>

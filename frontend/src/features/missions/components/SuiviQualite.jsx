@@ -48,7 +48,7 @@ export default function SuiviQualite() {
       {aRelire.length > 0 && (
         <div className="card" style={{ padding: 14 }}>
           <div style={{ fontSize: 14, fontWeight: 500, marginBottom: 8 }}>
-            À relire par vous <span className="pq-compte" style={{ background: '#fef3c7', color: '#92400e' }}>{aRelire.length}</span>
+            À relire par vous <span className="pq-compte" style={{ background: 'var(--tint-warn)', color: 'var(--warn)' }}>{aRelire.length}</span>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
             {aRelire.map(e => (
@@ -113,12 +113,12 @@ export default function SuiviQualite() {
                     </td>
                     <td style={{ ...td, textAlign: 'center' }}>
                       {Number(l.nb_a_valider) > 0
-                        ? <span className="pq-compte" style={{ background: '#fef3c7', color: '#92400e' }}>{l.nb_a_valider}</span>
+                        ? <span className="pq-compte" style={{ background: 'var(--tint-warn)', color: 'var(--warn)' }}>{l.nb_a_valider}</span>
                         : <span style={{ color: 'var(--ink-4)' }}>—</span>}
                     </td>
                     <td style={{ ...td, textAlign: 'center' }}>
                       {Number(l.nb_en_retard) > 0
-                        ? <span className="pq-compte" style={{ background: '#fee2e2', color: 'var(--bad)' }}>{l.nb_en_retard}</span>
+                        ? <span className="pq-compte" style={{ background: 'var(--tint-bad)', color: 'var(--bad)' }}>{l.nb_en_retard}</span>
                         : <span style={{ color: 'var(--ink-4)' }}>—</span>}
                     </td>
                   </tr>

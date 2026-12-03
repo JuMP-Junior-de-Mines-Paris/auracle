@@ -1,0 +1,90 @@
+/* Accueil : ce qui vous attend en cartes, puis l'équipe en chiffres. */
+
+.acc { padding: 30px 40px 48px; max-width: 1240px; }
+
+.acc-grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 16px;
+}
+
+.acc-carte { padding: 18px 18px 12px; min-width: 0; }
+
+.acc-vide { padding: 6px 0 10px; font-size: 13.5px; color: var(--ink-3); }
+
+.acc-ligne {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: calc(100% + 16px);
+  padding: 9px 8px;
+  margin: 0 -8px;
+  border: none;
+  border-radius: 10px;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.acc-ligne:hover { background: var(--hover); }
+.acc-ligne-titre { display: block; overflow: hidden; font-size: 13.5px; font-weight: 600; color: var(--ink); white-space: nowrap; text-overflow: ellipsis; }
+.acc-ligne-detail { display: block; overflow: hidden; font-size: 12.5px; color: var(--ink-3); white-space: nowrap; text-overflow: ellipsis; }
+.acc-date { flex-shrink: 0; font-size: 12.5px; font-weight: 600; color: var(--ink-3); }
+
+.acc-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+.acc-kpi { display: flex; flex-direction: column; padding: 16px 18px; }
+.acc-kpi .ico-rond { margin-bottom: 12px; }
+.acc-legende { font-size: 13px; font-weight: 600; color: var(--ink-3); }
+.acc-chiffre { margin-top: 4px; font-size: 30px; font-weight: 800; line-height: 1.15; letter-spacing: -.02em; color: var(--ink); }
+.acc-note { margin-top: 4px; font-size: 12.5px; font-weight: 600; color: var(--ink-3); }
+
+.acc-pas { display: flex; flex-direction: column; gap: 6px; padding: 18px; color: inherit; text-decoration: none; transition: border-color .15s; }
+.acc-pas:hover { border-color: var(--line-2); }
+.acc-pas-ico { display: inline-grid; place-items: center; width: 34px; height: 34px; margin-bottom: 4px; border-radius: 50%; background: var(--ember-soft); color: var(--ember); }
+.acc-pas-titre { font-size: 14.5px; font-weight: 800; }
+.acc-pas-texte { font-size: 13px; line-height: 1.5; color: var(--ink-3); }
+
+/* L'en-tête : un bandeau bleu JuMP, le seul grand aplat de couleur. */
+.acc-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 26px 28px;
+  margin-bottom: 22px;
+  overflow: hidden;
+  border-radius: 20px;
+  background-color: var(--primary);
+  background-image:
+    radial-gradient(circle at 100% 0%, rgba(255, 255, 255, .13) 0 150px, transparent 151px),
+    radial-gradient(circle at 88% 120%, rgba(255, 255, 255, .08) 0 110px, transparent 111px);
+  color: #fff;
+}
+.acc-hero .page-title { color: #fff; }
+.acc-hero-date { margin-bottom: 6px; font-size: 13px; font-weight: 600; color: rgba(255, 255, 255, .75); }
+.acc-hero-sub { margin-top: 6px; font-size: 14.5px; color: rgba(255, 255, 255, .85); }
+.acc-hero-sub b { color: #fff; font-weight: 800; }
+.acc-hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.acc-hero-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--primary);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform .15s;
+}
+.acc-hero-btn:hover { transform: translateY(-1px); }
+.acc-hero-btn.clair { background: rgba(255, 255, 255, .16); color: #fff; }
+[data-theme="dark"] .acc-hero-btn { color: #1e1f22; }
+[data-theme="dark"] .acc-hero-btn.clair { color: #fff; }

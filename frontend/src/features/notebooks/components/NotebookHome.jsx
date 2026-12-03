@@ -47,7 +47,7 @@ export default function NotebookHome({
   const [emoji, setEmoji] = useState(false)
 
   return (
-    <div style={{ minHeight: '100%', background: '#fffdf8' }}>
+    <div style={{ minHeight: '100%', background: 'var(--surface)' }}>
       <div style={{ maxWidth: 900, margin: '0 auto', padding: '44px 40px 80px' }}>
         <div style={{ position: 'relative', display: 'inline-block' }}>
           <button type="button" className="nb-page-icon" disabled={!estAuteur} onClick={() => setEmoji(v => !v)} aria-label="Icône du carnet">
