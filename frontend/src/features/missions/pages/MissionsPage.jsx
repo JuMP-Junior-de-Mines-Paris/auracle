@@ -1,10 +1,11 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { Icon } from '../../../shared/lib/icons'
 import Can from '../../../shared/components/Can'
 import { useMissions } from '../hooks/useMissions'
 import { useMembers } from '../../members/hooks/useMembers'
 import MissionForm from '../components/MissionForm'
+import SuiviQualite from '../components/SuiviQualite'
 
 const STATUS_LABELS = { draft: 'Brouillon', active: 'En cours', completed: 'Terminée', archived: 'Archivée' }
 const STATUS_COLORS = {
@@ -30,10 +31,13 @@ export default function MissionsPage() {
   const { members, loading: loadingMembers } = useMembers()
   const [showForm, setShowForm] = useState(false)
   const navigate = useNavigate()
+  // Deux vues : la liste des missions, et le suivi de leur parcours qualité.
+  const [params, setParams] = useSearchParams()
+  const vue = params.get('vue') === 'qualite' ? 'qualite' : 'missions'
 
   return (
     <div className="px-8 py-6 fade-up">
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24 }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
         <h1 className="page-title">Missions</h1>
         <Can perm="missions.create">
           <button className="btn-ember flex items-center gap-1.5" onClick={() => setShowForm(true)}>
@@ -42,7 +46,18 @@ export default function MissionsPage() {
         </Can>
       </div>
 
-      {loading ? (
+      <div className="cp-onglets" role="tablist" aria-label="Vue des missions" style={{ marginBottom: 16 }}>
+        <button type="button" role="tab" aria-selected={vue === 'missions'} onClick={() => setParams({}, { replace: true })}>
+          <Icon name="briefcase" size={13} /> Missions
+        </button>
+        <button type="button" role="tab" aria-selected={vue === 'qualite'} onClick={() => setParams({ vue: 'qualite' }, { replace: true })}>
+          <Icon name="shield" size={13} /> Suivi qualité
+        </button>
+      </div>
+
+      {vue === 'qualite' ? (
+        <SuiviQualite />
+      ) : loading ? (
         <div style={{ color: 'var(--ink-3)', fontSize: 14 }}>Chargement…</div>
       ) : error ? (
         <div className="card" style={{ padding: '40px', textAlign: 'center', color: 'var(--bad)', fontSize: 14 }}>

@@ -5,6 +5,7 @@ import { useAuth } from '../../auth/hooks/useAuth'
 import { useDashboard } from '../hooks/useDashboard'
 import { StatusBadge } from '../../missions/pages/MissionsPage'
 import MaPassation from '../../services/components/MaPassation'
+import MesEtapes from '../../missions/components/MesEtapes'
 
 function Bloc({ titre, compte, alerte, lien, lienTexte, vide, children }) {
   return (
@@ -125,6 +126,7 @@ export default function DashboardPage() {
       )}
 
       <MaPassation />
+      <MesEtapes />
 
       {/* Ce qui m'attend, avant ce que fait l'équipe. */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 14, marginBottom: 16 }}>

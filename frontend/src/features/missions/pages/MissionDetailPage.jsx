@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useParams, useNavigate } from 'react-router-dom'
+import { useParams, useNavigate, useSearchParams } from 'react-router-dom'
 import { Icon } from '../../../shared/lib/icons'
 import { useAuth } from '../../auth/hooks/useAuth'
 import { usePermissions } from '../../auth/hooks/usePermissions'
@@ -12,9 +12,11 @@ import MeetingLog from '../components/MeetingLog'
 import TeamPanel from '../components/TeamPanel'
 import { TaskList } from '../../tasks/pages/TasksPage'
 import NotesPanel from '../../../shared/components/NotesPanel'
+import Parcours from '../components/Parcours'
 
 const TABS = [
   { id: 'overview', label: 'Aperçu' },
+  { id: 'parcours', label: 'Parcours' },
   { id: 'team', label: 'Équipe' },
   { id: 'milestones', label: 'Jalons' },
   { id: 'tasks', label: 'Tâches' },
@@ -38,7 +40,9 @@ export default function MissionDetailPage() {
   const { can } = usePermissions()
   const { members, loading: loadingMembers } = useMembers()
   const { mission, team, milestones, meetings, loading, updateMission, addTeamMember, removeTeamMember, createMilestone, toggleMilestone, deleteMilestone, createMeeting, deleteMeeting } = useMissionDetail(id)
-  const [activeTab, setActiveTab] = useState('overview')
+  // ?onglet=parcours : l'accueil et le suivi qualité mènent droit aux étapes.
+  const [params] = useSearchParams()
+  const [activeTab, setActiveTab] = useState(() => (TABS.some(t => t.id === params.get('onglet')) ? params.get('onglet') : 'overview'))
   const [showEdit, setShowEdit] = useState(false)
 
   if (loading) return <div className="px-8 py-6" style={{ color: 'var(--ink-3)', fontSize: 14 }}>Chargement…</div>
@@ -106,6 +110,15 @@ export default function MissionDetailPage() {
           <Field label="Fin" value={mission.end_date ? new Date(mission.end_date + 'T00:00:00').toLocaleDateString('fr-FR') : null} />
           <Field label="Chef de Projet" value={mission.chef ? `${mission.chef.prenom} ${mission.chef.nom}` : null} />
         </div>
+      )}
+
+      {activeTab === 'parcours' && (
+        <Parcours
+          missionId={id}
+          chefNom={mission.chef ? `${mission.chef.prenom} ${mission.chef.nom}` : null}
+          canEdit={canEdit}
+          peutDemarrer={canEdit || can('quality.manage_process')}
+        />
       )}
 
       {activeTab === 'team' && (
