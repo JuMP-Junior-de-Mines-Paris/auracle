@@ -6,7 +6,7 @@
 --  Chaque migration garde sa propre transaction : si l'une échoue, les
 --  précédentes restent acquises et le message dit laquelle reprendre.
 --
---  Contient : 007, 008, 009, 010, 011, 013, 014, 015, 016, 017, 018, 019, 020, 021, 022, 023, 022, 023, 024, 025, 026, 027, 028, 029, 030, 031, 032
+--  Contient : 007, 008, 009, 010, 011, 013, 014, 015, 016, 017, 018, 019, 020, 021, 022, 023, 022, 023, 024, 025, 026, 027, 028, 029, 030, 031, 032, 033
 --
 --  APRÈS : attribuer les vrais rôles depuis /admin, puis nettoyer
 --  /annuaire/doublons, puis exécuter le bloc 2.
@@ -6627,3 +6627,40 @@ grant execute on function public.parcours_modele_enregistrer(text, jsonb) to aut
 commit;
 
 do $$ begin raise notice '  ✓ 032_parcours_qualite.sql appliquée'; end $$;
+
+
+-- ───────────────────────────────────────────────────────────────
+--  033_profils_promo.sql
+-- ───────────────────────────────────────────────────────────────
+
+-- supabase/migrations/033_profils_promo.sql
+-- La promo de chaque membre (P25, P26…), saisie à la création du compte.
+--
+-- Les membres actuels sont tous de la P25. Chacun peut corriger la sienne,
+-- comme son nom ; le bureau celle des autres (la policy « own update »
+-- l'autorise déjà à is_admin()).
+
+begin;
+
+alter table public.profiles add column if not exists promo text
+  check (promo is null or (btrim(promo) <> '' and char_length(promo) <= 20));
+
+comment on column public.profiles.promo is 'Promotion à l''école, telle qu''on la dit à la JuMP : P25, P26…';
+
+-- Les 21 membres d'aujourd'hui, sans réécrire l'auteur ni le journal.
+alter table public.profiles disable trigger touch_updated;
+alter table public.profiles disable trigger write_audit;
+update public.profiles set promo = 'P25' where promo is null;
+alter table public.profiles enable trigger touch_updated;
+alter table public.profiles enable trigger write_audit;
+
+-- 007 n'ouvre en écriture que des colonnes choisies : la promo s'y ajoute.
+grant update (promo) on public.profiles to authenticated;
+
+-- Un visiteur non connecté n'a rien à écrire ici. La RLS l'en empêchait
+-- déjà (aucune ligne ne lui revient), mais le droit traînait sur la table.
+revoke update on public.profiles from anon;
+
+commit;
+
+do $$ begin raise notice '  ✓ 033_profils_promo.sql appliquée'; end $$;

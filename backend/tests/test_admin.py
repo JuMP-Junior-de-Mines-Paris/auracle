@@ -57,6 +57,21 @@ def test_admin_full_is_a_wildcard():
     assert corps["id"] == "nouvel-id"
 
 
+def test_promo_is_saved_with_the_profile():
+    sb = _mock_supabase()
+    with (
+        patch("app.routers.admin.get_current_user", return_value=MagicMock(id="u1")),
+        patch("app.routers.admin.get_user_permissions", return_value={"members.create"}),
+        patch("app.routers.admin.get_supabase_client", return_value=sb),
+    ):
+        r = client.post("/api/admin/members", headers=AUTH, json={
+            "email": "a@jump-mines.fr", "prenom": "A", "nom": "B", "role": "chef_de_projet", "promo": " p26 ",
+        })
+    assert r.status_code == 201
+    profil = sb.table.return_value.upsert.call_args.args[0]
+    assert profil["promo"] == "P26"
+
+
 def test_unknown_role_is_refused_before_creating_the_account():
     sb = _mock_supabase(role_exists=False)
     with (

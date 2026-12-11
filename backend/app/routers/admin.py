@@ -58,6 +58,9 @@ class CreateMember(BaseModel):
     prenom: str = Field(min_length=1, max_length=80)
     nom: str = Field(min_length=1, max_length=80)
     role: str = Field(min_length=1, max_length=60)
+    # « P25 », « P26 »… (migration 033). Facultative : un compte peut être
+    # créé avant qu'on la connaisse.
+    promo: str | None = Field(default=None, max_length=20)
 
 
 class MemberCreated(BaseModel):
@@ -112,6 +115,7 @@ async def create_member(body: CreateMember, _user=Depends(require('members.creat
         'nom': body.nom,
         'email': body.email,
         'role': body.role,
+        'promo': (body.promo or '').strip().upper() or None,
     }).execute()
 
     # Un compte sans profil est inutilisable : on le dit plutôt que de
