@@ -6,7 +6,7 @@
 --  Chaque migration garde sa propre transaction : si l'une échoue, les
 --  précédentes restent acquises et le message dit laquelle reprendre.
 --
---  Contient : 007, 008, 009, 010, 011, 013, 014, 015, 016, 017, 018, 019, 020, 021, 022, 023, 024, 025, 026, 027, 028, 029, 030, 031, 032
+--  Contient : 007, 008, 009, 010, 011, 013, 014, 015, 016, 017, 018, 019, 020, 021, 022, 023, 022, 023, 024, 025, 026, 027, 028, 029, 030, 031, 032
 --
 --  APRÈS : attribuer les vrais rôles depuis /admin, puis nettoyer
 --  /annuaire/doublons, puis exécuter le bloc 2.
@@ -3093,6 +3093,73 @@ grant execute on function public.segment_to_list(uuid, uuid) to authenticated;
 commit;
 
 do $$ begin raise notice '  ✓ 021_segments.sql appliquée'; end $$;
+
+
+-- ───────────────────────────────────────────────────────────────
+--  022_user_ai_keys.sql
+-- ───────────────────────────────────────────────────────────────
+
+-- supabase/migrations/022_user_ai_keys.sql
+-- Clé d'API Gemini de chaque membre, pour rédiger les textes du CE.
+--
+-- Chaque membre utilise SA clé (Réglages > Intelligence artificielle) : les
+-- quotas et la facturation sont les siens, le bureau ne paie rien.
+--
+-- La clé est chiffrée par le backend (Fernet, secret AI_KEYS_SECRET) AVANT
+-- d'arriver ici : un export de la base ou un accès à l'éditeur SQL ne donne
+-- que du texte illisible. Aucune policy n'est créée volontairement : ni le
+-- navigateur ni un autre membre ne peuvent lire cette table, même la sienne.
+-- Seul le backend (clé service-role) y accède, et ne renvoie jamais la clé.
+
+begin;
+
+create table if not exists public.user_ai_keys (
+  user_id       uuid        primary key references public.profiles(id) on delete cascade,
+  provider      text        not null default 'gemini' check (provider in ('gemini')),
+  key_encrypted text        not null,
+  -- Quatre derniers caractères, pour que le membre reconnaisse sa clé.
+  key_hint      text        not null,
+  updated_at    timestamptz not null default now()
+);
+
+alter table public.user_ai_keys enable row level security;
+
+revoke all on public.user_ai_keys from anon, authenticated;
+
+commit;
+
+do $$ begin raise notice '  ✓ 022_user_ai_keys.sql appliquée'; end $$;
+
+
+-- ───────────────────────────────────────────────────────────────
+--  023_mission_archive.sql
+-- ───────────────────────────────────────────────────────────────
+
+-- supabase/migrations/023_mission_archive.sql
+-- Archives : chaque convention d'étude enregistrée devient une mission
+-- archivée, rangée dans la catégorie « convention_etude ».
+--
+-- La catégorie dit d'où vient la mission ; le statut 'archived' (déjà
+-- prévu en 002) dit qu'elle est rangée. Une mission créée à la main reste
+-- 'mission'.
+
+alter table public.missions
+  add column if not exists category text not null default 'mission'
+  check (category in ('mission', 'convention_etude'));
+
+create index if not exists missions_archive_idx
+  on public.missions (category, created_at desc)
+  where status = 'archived';
+
+-- Une convention = une mission. Enregistrer deux fois la même convention
+-- met à jour la même mission : le backend s'appuie sur cette unicité.
+create unique index if not exists ce_documents_mission_uidx
+  on public.ce_documents (mission_id)
+  where mission_id is not null;
+
+notify pgrst, 'reload schema';
+
+do $$ begin raise notice '  ✓ 023_mission_archive.sql appliquée'; end $$;
 
 
 -- ───────────────────────────────────────────────────────────────

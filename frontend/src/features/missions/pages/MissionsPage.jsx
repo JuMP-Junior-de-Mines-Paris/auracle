@@ -30,6 +30,9 @@ export default function MissionsPage() {
   const { members, loading: loadingMembers } = useMembers()
   const [showForm, setShowForm] = useState(false)
   const navigate = useNavigate()
+  // Deux vues : la liste des missions, et le suivi de leur parcours qualité.
+  const [params, setParams] = useSearchParams()
+  const vue = params.get('vue') === 'qualite' ? 'qualite' : 'missions'
   // Les missions archivées (dont les conventions enregistrées) vivent dans /archives.
   const actives = missions.filter(m => m.status !== 'archived')
 
@@ -83,18 +86,16 @@ export default function MissionsPage() {
             </thead>
             <tbody>
               {actives.map(m => (
-                <tr
-                  key={m.id}
-                  onClick={() => navigate(`/missions/${m.id}`)}
-                  style={{ cursor: 'pointer', borderBottom: '1px solid var(--line)' }}
-                  onMouseEnter={e => e.currentTarget.style.background = 'var(--paper-2)'}
-                  onMouseLeave={e => e.currentTarget.style.background = ''}
-                >
-                  <td style={{ padding: '12px 16px', fontSize: 14, fontWeight: 500 }}>{m.title}</td>
-                  <td style={{ padding: '12px 16px', fontSize: 13, color: 'var(--ink-2)' }}>{m.client_name || '—'}</td>
-                  <td style={{ padding: '12px 16px', fontSize: 13, color: 'var(--ink-2)' }}>{m.chef ? `${m.chef.prenom} ${m.chef.nom}` : '—'}</td>
-                  <td style={{ padding: '12px 16px' }}><StatusBadge status={m.status} /></td>
-                  <td style={{ padding: '12px 16px', fontSize: 13, color: 'var(--ink-2)' }}>{m.end_date ? new Date(m.end_date).toLocaleDateString('fr-FR') : '—'}</td>
+                <tr key={m.id} onClick={() => navigate(`/missions/${m.id}`)} style={{ cursor: 'pointer' }}>
+                  <td>
+                    <div style={{ fontWeight: 700, color: 'var(--ink)' }}>{m.title}</div>
+                    {m.client_name && <div style={{ fontSize: 12.5, color: 'var(--ink-3)' }}>{m.client_name}</div>}
+                  </td>
+                  <td style={{ color: 'var(--ink-2)' }}>{m.chef ? `${m.chef.prenom} ${m.chef.nom}` : <span style={{ color: 'var(--ink-4)' }}>—</span>}</td>
+                  <td><StatusBadge status={m.status} /></td>
+                  <td className="num" style={{ color: 'var(--ink-2)' }}>
+                    {m.end_date ? new Date(m.end_date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }) : <span style={{ color: 'var(--ink-4)' }}>—</span>}
+                  </td>
                 </tr>
               ))}
             </tbody>

@@ -6,21 +6,29 @@ import { useAuth } from '../../features/auth/hooks/useAuth'
 import { usePermissions } from '../../features/auth/hooks/usePermissions'
 import { PREFERENCES, useTheme } from '../../shared/lib/theme'
 
-// Treize entrées au lieu de quatorze : « Mes missions » n'était qu'un filtre
-// de Missions et le duplique — Tâches fait déjà cela avec un bouton. La
-// liste des membres, elle, existait aussi comme onglet d'Administration ;
-// c'est désormais un seul écran, qui laisse éditer le rôle à qui en a le
-// droit plutôt que d'avoir deux pages pour vingt-et-une personnes.
+const THEMES = {
+  system: { icon: 'monitor', label: 'Thème du système' },
+  light:  { icon: 'sun',     label: 'Thème clair' },
+  dark:   { icon: 'moon',    label: 'Thème sombre' },
+}
+
+// Trois sections, une icône par entrée, la page active en pastille.
+//
+// Pilotage : ce qui touche aux missions se suit (missions, conventions,
+// archives), puis les outils de l'équipe.
+// Prospection : trois entrées au lieu de cinq — les segments sont les
+// filtres enregistrés de l'annuaire, les relances un onglet des campagnes.
 const NAV_SECTIONS = [
   {
     title: 'Pilotage',
     items: [
       { to: '/dashboard', icon: 'home',      label: 'Accueil' },
       { to: '/taches',    icon: 'check',     label: 'Tâches' },
-      { to: '/missions',  icon: 'briefcase', label: 'Missions' },
-      { to: '/archives',  icon: 'inbox',     label: 'Archives' },
-      { to: '/carnets',   icon: 'book',      label: 'Carnets' },
-      { to: '/conventions', icon: 'edit',   label: 'Conventions' },
+      { to: '/missions',    icon: 'briefcase', label: 'Missions' },
+      { to: '/conventions', icon: 'edit',      label: 'Conventions' },
+      { to: '/archives',    icon: 'inbox',     label: 'Archives' },
+      { to: '/carnets',     icon: 'book',      label: 'Carnets' },
+      { to: '/services',    icon: 'key',       label: 'Services' },
     ],
   },
   {
