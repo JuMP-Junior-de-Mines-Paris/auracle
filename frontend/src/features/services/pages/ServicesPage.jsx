@@ -151,18 +151,17 @@ export default function ServicesPage() {
 
   return (
     <div className="px-8 py-6 fade-up">
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', marginBottom: 4 }}>
-        <h1 className="page-title">Services et accès</h1>
+      <header className="ph">
+        <div>
+          <h1 className="page-title">Services et accès</h1>
+          <p className="ph-sub">Qui a accès à quoi, poste par poste, et comment le transmettre.</p>
+        </div>
         {(gereTout || role) && (
-          <button className="btn-ember flex items-center gap-1.5" onClick={() => setOuvert({ nouveau: {} })}>
+          <button className="btn-ember" onClick={() => setOuvert({ nouveau: {} })}>
             <Icon name="plus" size={13} /> Ajouter un service
           </button>
         )}
-      </div>
-      <p style={{ fontSize: 13, color: 'var(--ink-3)', marginBottom: 18, maxWidth: '72ch' }}>
-        Ce que chaque poste utilise, qui y a accès et comment on le transmet. Le jour de la passation,
-        rien ne doit dépendre de la mémoire de quelqu’un.
-      </p>
+      </header>
 
       {!guideVu && <GuideBitwarden onFermer={fermerGuide} />}
 

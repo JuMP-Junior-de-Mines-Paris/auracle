@@ -56,10 +56,10 @@ export default function MembersPage() {
                 <tr key={`g-${group.groupe}`}>
                   <td
                     colSpan={4}
-                    className="font-mono"
+                    className="num"
                     style={{
                       background: 'var(--paper-2)', color: 'var(--ink-3)',
-                      fontSize: 10.5, letterSpacing: '.09em', textTransform: 'uppercase',
+                      fontSize: 10.5,
                       padding: '7px 14px',
                     }}
                   >

@@ -65,25 +65,25 @@ export default function TeamPanel({ team, onAdd, onRemove, canManage }) {
           <form onSubmit={handleSubmit} className="card" style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 10, marginTop: 4 }}>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
               <div>
-                <label style={{ fontSize: 11, fontWeight: 500, color: 'var(--ink-3)', textTransform: 'uppercase', letterSpacing: '.04em' }}>Prénom *</label>
+                <label style={{ fontSize: 11, fontWeight: 500, color: 'var(--ink-3)' }}>Prénom *</label>
                 <input className="field" style={{ marginTop: 4, fontSize: 13 }} value={fields.prenom} onChange={e => set('prenom', e.target.value)} placeholder="Prénom" required />
               </div>
               <div>
-                <label style={{ fontSize: 11, fontWeight: 500, color: 'var(--ink-3)', textTransform: 'uppercase', letterSpacing: '.04em' }}>Nom *</label>
+                <label style={{ fontSize: 11, fontWeight: 500, color: 'var(--ink-3)' }}>Nom *</label>
                 <input className="field" style={{ marginTop: 4, fontSize: 13 }} value={fields.nom} onChange={e => set('nom', e.target.value)} placeholder="Nom" required />
               </div>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 10 }}>
               <div>
-                <label style={{ fontSize: 11, fontWeight: 500, color: 'var(--ink-3)', textTransform: 'uppercase', letterSpacing: '.04em' }}>Email</label>
+                <label style={{ fontSize: 11, fontWeight: 500, color: 'var(--ink-3)' }}>Email</label>
                 <input className="field" type="email" style={{ marginTop: 4, fontSize: 13 }} value={fields.email} onChange={e => set('email', e.target.value)} placeholder="email@exemple.fr" />
               </div>
               <div>
-                <label style={{ fontSize: 11, fontWeight: 500, color: 'var(--ink-3)', textTransform: 'uppercase', letterSpacing: '.04em' }}>Téléphone</label>
+                <label style={{ fontSize: 11, fontWeight: 500, color: 'var(--ink-3)' }}>Téléphone</label>
                 <input className="field" style={{ marginTop: 4, fontSize: 13 }} value={fields.telephone} onChange={e => set('telephone', e.target.value)} placeholder="06 12 34 56 78" />
               </div>
               <div>
-                <label style={{ fontSize: 11, fontWeight: 500, color: 'var(--ink-3)', textTransform: 'uppercase', letterSpacing: '.04em' }}>Année de promo</label>
+                <label style={{ fontSize: 11, fontWeight: 500, color: 'var(--ink-3)' }}>Année de promo</label>
                 <input className="field" type="number" style={{ marginTop: 4, fontSize: 13 }} value={fields.annee_promotion} onChange={e => set('annee_promotion', e.target.value)} placeholder="2025" min="1900" max="2100" />
               </div>
             </div>

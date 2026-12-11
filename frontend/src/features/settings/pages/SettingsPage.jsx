@@ -126,7 +126,7 @@ export default function SettingsPage() {
           ) : (
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
               {detenues.map(p => (
-                <span key={p} className="font-mono"
+                <span key={p} className="num"
                       style={{ fontSize: 11, background: 'var(--paper-2)', border: '1px solid var(--line)', borderRadius: 6, padding: '2px 7px', color: 'var(--ink-2)' }}>
                   {p}
                 </span>

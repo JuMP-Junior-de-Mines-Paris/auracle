@@ -146,7 +146,7 @@ export function TaskList({ missionId, mine = false }) {
 
       {groups.map(g => (
         <div key={g.key}>
-          <div style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '.08em', color: g.urgent ? 'var(--bad)' : 'var(--ink-4)', marginBottom: 8, fontWeight: 500 }}>
+          <div style={{ fontSize: 11, color: g.urgent ? 'var(--bad)' : 'var(--ink-4)', marginBottom: 8, fontWeight: 500 }}>
             {g.label} · {g.tasks.length}
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
@@ -184,8 +184,10 @@ export default function TasksPage() {
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4, gap: 12, flexWrap: 'wrap' }}>
         <h1 className="page-title">Tâches</h1>
         <div style={{ display: 'flex', gap: 6 }}>
-          <button className={scope === 'mine' ? 'btn-ember' : 'btn-ghost'} style={{ fontSize: 13 }} onClick={() => setScope('mine')}>Mes tâches</button>
-          <button className={scope === 'all' ? 'btn-ember' : 'btn-ghost'} style={{ fontSize: 13 }} onClick={() => setScope('all')}>Toutes</button>
+          <div className="cp-onglets" role="tablist" aria-label="Quelles tâches" style={{ marginBottom: 0 }}>
+            <button type="button" role="tab" aria-selected={scope === 'mine'} onClick={() => setScope('mine')}>Mes tâches</button>
+            <button type="button" role="tab" aria-selected={scope === 'all'} onClick={() => setScope('all')}>Toutes</button>
+          </div>
         </div>
       </div>
       <p style={{ fontSize: 13, color: 'var(--ink-3)', marginBottom: 22 }}>

@@ -59,7 +59,7 @@ export default function MissionsPage() {
       ) : loading ? (
         <div style={{ color: 'var(--ink-3)', fontSize: 14 }}>Chargement…</div>
       ) : error ? (
-        <div className="card" style={{ padding: '40px', textAlign: 'center', color: 'var(--bad)', fontSize: 14 }}>
+        <div className="card" style={{ padding: 32, textAlign: 'center', color: 'var(--bad)', fontSize: 14 }}>
           {error}
         </div>
       ) : missions.length === 0 ? (
@@ -67,29 +67,28 @@ export default function MissionsPage() {
           Aucune mission pour le moment.
         </div>
       ) : (
-        <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+        <div className="feuille">
+          <table className="tbl">
             <thead>
-              <tr style={{ borderBottom: '1px solid var(--line)' }}>
-                {['Titre', 'Client', 'Chef de Projet', 'Statut', 'Fin'].map(h => (
-                  <th key={h} style={{ padding: '10px 16px', textAlign: 'left', fontSize: 12, fontWeight: 500, color: 'var(--ink-3)', textTransform: 'uppercase', letterSpacing: '.04em' }}>{h}</th>
-                ))}
+              <tr>
+                <th>Mission</th>
+                <th>Chef de projet</th>
+                <th style={{ width: 150 }}>Statut</th>
+                <th style={{ width: 110 }}>Fin</th>
               </tr>
             </thead>
             <tbody>
               {missions.map(m => (
-                <tr
-                  key={m.id}
-                  onClick={() => navigate(`/missions/${m.id}`)}
-                  style={{ cursor: 'pointer', borderBottom: '1px solid var(--line)' }}
-                  onMouseEnter={e => e.currentTarget.style.background = 'var(--paper-2)'}
-                  onMouseLeave={e => e.currentTarget.style.background = ''}
-                >
-                  <td style={{ padding: '12px 16px', fontSize: 14, fontWeight: 500 }}>{m.title}</td>
-                  <td style={{ padding: '12px 16px', fontSize: 13, color: 'var(--ink-2)' }}>{m.client_name || '—'}</td>
-                  <td style={{ padding: '12px 16px', fontSize: 13, color: 'var(--ink-2)' }}>{m.chef ? `${m.chef.prenom} ${m.chef.nom}` : '—'}</td>
-                  <td style={{ padding: '12px 16px' }}><StatusBadge status={m.status} /></td>
-                  <td style={{ padding: '12px 16px', fontSize: 13, color: 'var(--ink-2)' }}>{m.end_date ? new Date(m.end_date).toLocaleDateString('fr-FR') : '—'}</td>
+                <tr key={m.id} onClick={() => navigate(`/missions/${m.id}`)} style={{ cursor: 'pointer' }}>
+                  <td>
+                    <div style={{ fontWeight: 700, color: 'var(--ink)' }}>{m.title}</div>
+                    {m.client_name && <div style={{ fontSize: 12.5, color: 'var(--ink-3)' }}>{m.client_name}</div>}
+                  </td>
+                  <td style={{ color: 'var(--ink-2)' }}>{m.chef ? `${m.chef.prenom} ${m.chef.nom}` : <span style={{ color: 'var(--ink-4)' }}>—</span>}</td>
+                  <td><StatusBadge status={m.status} /></td>
+                  <td className="num" style={{ color: 'var(--ink-2)' }}>
+                    {m.end_date ? new Date(m.end_date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }) : <span style={{ color: 'var(--ink-4)' }}>—</span>}
+                  </td>
                 </tr>
               ))}
             </tbody>

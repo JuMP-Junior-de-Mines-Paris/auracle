@@ -10,7 +10,7 @@ import { phrasesConflitsContact } from '../lib/annuaire'
 function Field({ label, value, icon, href }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-      <div style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '.06em', display: 'flex', alignItems: 'center', gap: 6, color: 'var(--ink-4)' }}>
+      <div style={{ fontSize: 11, display: 'flex', alignItems: 'center', gap: 6, color: 'var(--ink-4)' }}>
         <Icon name={icon} size={11} /> {label}
       </div>
       {href && value ? (
@@ -162,7 +162,7 @@ export default function ContactDrawer({ contact: c, lists, listId = null, onClos
           {/* List picker */}
           {showListPicker && (
             <div className="card p-3" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              <div style={{ fontSize: 12, fontWeight: 500, color: 'var(--ink-3)', textTransform: 'uppercase', letterSpacing: '.04em' }}>Ajouter à une liste</div>
+              <div style={{ fontSize: 12, fontWeight: 500, color: 'var(--ink-3)' }}>Ajouter à une liste</div>
               {lists.length > 0 && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                   {lists.map(list => (

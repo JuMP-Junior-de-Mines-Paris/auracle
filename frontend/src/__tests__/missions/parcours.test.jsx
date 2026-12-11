@@ -183,7 +183,7 @@ describe('Suivi qualité', () => {
     expect(screen.getByText('À relire par vous')).toBeInTheDocument()
 
     await userEvent.click(screen.getByText('Convention d’étude rédigée et relue', { selector: 'span' }))
-    await waitFor(() => expect(screen.getByRole('button', { name: 'Parcours' })).toBeInTheDocument())
+    await waitFor(() => expect(screen.getByRole('tab', { name: 'Parcours' })).toBeInTheDocument())
   })
 
   it('la qualité règle le parcours type, sans prérequis placé après', async () => {

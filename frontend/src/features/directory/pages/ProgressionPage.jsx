@@ -168,14 +168,14 @@ function ParMembre({ members, onVoir }) {
         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13, minWidth: 720 }}>
           <thead>
             <tr style={{ background: 'var(--paper-2)' }}>
-              <th style={{ textAlign: 'left', padding: '8px 18px', fontSize: 10.5, textTransform: 'uppercase', letterSpacing: '.06em', color: 'var(--ink-3)', fontWeight: 500 }}>
+              <th style={{ textAlign: 'left', padding: '8px 18px', fontSize: 10.5, color: 'var(--ink-3)', fontWeight: 500 }}>
                 <button onClick={() => setTri('nom')} style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', color: 'inherit', font: 'inherit', textTransform: 'inherit', letterSpacing: 'inherit' }}>
                   Membre
                 </button>
               </th>
               {COLONNES.map(c => (
                 <th key={c.cle} title={c.aide}
-                    style={{ textAlign: 'right', padding: '8px 10px', fontSize: 10.5, textTransform: 'uppercase', letterSpacing: '.06em', color: 'var(--ink-3)', fontWeight: 500, whiteSpace: 'nowrap' }}>
+                    style={{ textAlign: 'right', padding: '8px 10px', fontSize: 10.5, color: 'var(--ink-3)', fontWeight: 500, whiteSpace: 'nowrap' }}>
                   <button onClick={() => setTri(c.cle)}
                           style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', font: 'inherit', textTransform: 'inherit', letterSpacing: 'inherit',
                                    color: tri === c.cle ? 'var(--ink)' : 'inherit', fontWeight: tri === c.cle ? 600 : 500 }}>
@@ -183,7 +183,7 @@ function ParMembre({ members, onVoir }) {
                   </button>
                 </th>
               ))}
-              <th style={{ textAlign: 'right', padding: '8px 18px', fontSize: 10.5, textTransform: 'uppercase', letterSpacing: '.06em', color: 'var(--ink-3)', fontWeight: 500, whiteSpace: 'nowrap' }}>
+              <th style={{ textAlign: 'right', padding: '8px 18px', fontSize: 10.5, color: 'var(--ink-3)', fontWeight: 500, whiteSpace: 'nowrap' }}>
                 Dernière
               </th>
             </tr>

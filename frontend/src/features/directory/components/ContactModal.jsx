@@ -56,7 +56,7 @@ export default function ContactModal({ contact, onClose }) {
         <div className="p-6 space-y-4">
           {FIELD_LABELS.filter(f => contact[f.key] != null && contact[f.key] !== '').map(f => (
             <div key={f.key}>
-              <p className="text-xs text-slate-400 uppercase tracking-wide mb-0.5">{f.label}</p>
+              <p className="text-xs mb-0.5" style={{ color: 'var(--ink-3)', fontWeight: 600 }}>{f.label}</p>
               <p className="text-slate-700">{contact[f.key]}</p>
             </div>
           ))}

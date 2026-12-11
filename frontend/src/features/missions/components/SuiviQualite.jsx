@@ -9,7 +9,7 @@ import '../parcours.css'
 
 const STATUTS_MISSION = { draft: 'Brouillon', active: 'En cours', completed: 'Terminée', archived: 'Archivée' }
 
-const th = { padding: '10px 14px', textAlign: 'left', fontSize: 12, fontWeight: 500, color: 'var(--ink-3)', textTransform: 'uppercase', letterSpacing: '.04em' }
+const th = { padding: '11px 16px', textAlign: 'left', fontSize: 12.5, fontWeight: 600, color: 'var(--ink-3)' }
 const td = { padding: '11px 14px', fontSize: 13, color: 'var(--ink-2)', verticalAlign: 'top' }
 
 /**

@@ -61,7 +61,7 @@ function PermissionsTab({ onError }) {
         <table style={{ borderCollapse: 'collapse', width: '100%', fontSize: 13, minWidth: 720 }}>
           <thead>
             <tr>
-              <th style={{ textAlign: 'left', padding: '10px 14px', position: 'sticky', left: 0, background: 'var(--paper-2)', fontSize: 11, textTransform: 'uppercase', letterSpacing: '.05em', color: 'var(--ink-3)', fontWeight: 500 }}>
+              <th style={{ textAlign: 'left', padding: '10px 14px', position: 'sticky', left: 0, background: 'var(--paper-2)', fontSize: 11, color: 'var(--ink-3)', fontWeight: 500 }}>
                 Permission
               </th>
               {roles.map(r => (
@@ -79,8 +79,8 @@ function PermissionsTab({ onError }) {
               <Fragment key={cat.name}>
                 <tr>
                   <td colSpan={roles.length + 1}
-                      className="font-mono"
-                      style={{ background: 'var(--paper-3)', padding: '6px 14px', fontSize: 10, letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--ink-3)' }}>
+                      className="num"
+                      style={{ background: 'var(--paper-3)', padding: '6px 14px', fontSize: 10, letterSpacing: '.1em', color: 'var(--ink-3)' }}>
                     {cat.name}
                   </td>
                 </tr>
@@ -88,7 +88,7 @@ function PermissionsTab({ onError }) {
                   <tr key={p.code} style={{ borderBottom: '1px solid var(--line)' }}>
                     <td style={{ padding: '8px 14px', position: 'sticky', left: 0, background: 'var(--paper)' }}>
                       <div>{p.label}</div>
-                      <div className="font-mono" style={{ fontSize: 10.5, color: 'var(--ink-4)' }}>{p.code}</div>
+                      <div className="num" style={{ fontSize: 10.5, color: 'var(--ink-4)' }}>{p.code}</div>
                     </td>
                     {roles.map(r => {
                       const on = holds(r.code, p.code)
@@ -156,7 +156,7 @@ function JournalTab() {
             const champs = Object.keys(e.changed ?? {}).filter(k => k !== 'titre')
             return (
               <div key={e.id} className="card" style={{ padding: '10px 14px', display: 'flex', gap: 12, alignItems: 'baseline', flexWrap: 'wrap' }}>
-                <span className="font-mono" style={{ fontSize: 11, color: 'var(--ink-4)', minWidth: 118 }}>
+                <span className="num" style={{ fontSize: 11, color: 'var(--ink-4)', minWidth: 118 }}>
                   {new Date(e.occurred_at).toLocaleString('fr-FR', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}
                 </span>
                 <span style={{ fontSize: 13 }}>
@@ -166,7 +166,7 @@ function JournalTab() {
                   {titre ? <> · <i>{titre}</i></> : null}
                 </span>
                 {champs.length > 0 && (
-                  <span className="font-mono" style={{ fontSize: 11, color: 'var(--ink-3)' }}>
+                  <span className="num" style={{ fontSize: 11, color: 'var(--ink-3)' }}>
                     {champs.slice(0, 4).join(', ')}{champs.length > 4 ? ` +${champs.length - 4}` : ''}
                   </span>
                 )}

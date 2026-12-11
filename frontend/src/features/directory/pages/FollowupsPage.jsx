@@ -77,7 +77,7 @@ export default function FollowupsPage({ embarque = false }) {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
           {buckets.map(b => (
             <div key={b.key}>
-              <div style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '.08em', color: b.urgent ? 'var(--bad)' : 'var(--ink-4)', marginBottom: 8, fontWeight: 500 }}>
+              <div style={{ fontSize: 11, color: b.urgent ? 'var(--bad)' : 'var(--ink-4)', marginBottom: 8, fontWeight: 500 }}>
                 {b.label} · {b.rows.length}
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>

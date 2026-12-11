@@ -177,26 +177,26 @@ export default function NotebooksPage() {
 
   return (
     <div className="px-8 py-6 fade-up">
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', marginBottom: 4 }}>
-        <h1 className="page-title">Carnets</h1>
-        <div style={{ display: 'flex', gap: 6 }}>
-          <button className="btn-ghost flex items-center gap-1.5" style={{ fontSize: 13 }} onClick={() => setRecherche(true)}>
+      <header className="ph">
+        <div>
+          <h1 className="page-title">Carnets</h1>
+          <p className="ph-sub">Des pages écrites à plusieurs ; les tâches notées remontent dans « Mes tâches ».</p>
+        </div>
+        <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+          <button className="btn-ghost" onClick={() => setRecherche(true)}>
             <Icon name="search" size={13} /> Rechercher <span className="kbd" style={{ fontSize: 10 }}>Ctrl K</span>
           </button>
-          <button className={!archives ? 'btn-ember' : 'btn-ghost'} style={{ fontSize: 13 }} onClick={() => setArchives(false)}>Actifs</button>
-          <button className={archives ? 'btn-ember' : 'btn-ghost'} style={{ fontSize: 13 }} onClick={() => setArchives(true)}>Archivés</button>
           {!archives && (
-            <button className="btn-ember flex items-center gap-1.5" onClick={() => setNouveau(v => !v)}>
+            <button className="btn-ember" onClick={() => setNouveau(v => !v)}>
               <Icon name="plus" size={13} /> Nouveau carnet
             </button>
           )}
         </div>
+      </header>
+      <div className="cp-onglets" role="tablist" aria-label="Carnets actifs ou archivés">
+        <button type="button" role="tab" aria-selected={!archives} onClick={() => setArchives(false)}>Actifs</button>
+        <button type="button" role="tab" aria-selected={archives} onClick={() => setArchives(true)}>Archivés</button>
       </div>
-      <p style={{ fontSize: 13, color: 'var(--ink-3)', marginBottom: 20, maxWidth: '70ch' }}>
-        Des espaces partagés, faits de pages qu'on écrit à plusieurs en même temps. Une tâche
-        notée dans une page remonte dans « Mes tâches » de la personne concernée — un point
-        noté en réunion ne dort pas dans un compte rendu.
-      </p>
 
       {nouveau && <Formulaire onCreate={creer} onClose={() => setNouveau(false)} />}
 

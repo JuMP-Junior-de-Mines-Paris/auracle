@@ -32,7 +32,7 @@ export default class ErrorBoundary extends Component {
             si elle revient, signalez-la au responsable informatique.
           </div>
           <pre
-            className="font-mono"
+            className="num"
             style={{
               fontSize: 12, color: 'var(--ink-3)', background: 'var(--paper-2)',
               border: '1px solid var(--line)', borderRadius: 8, padding: '10px 12px',

@@ -69,22 +69,22 @@ export default function MissionForm({ mission, members = [], loadingMembers = fa
 
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           <div>
-            <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--ink-3)', textTransform: 'uppercase', letterSpacing: '.04em' }}>Titre *</label>
+            <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--ink-3)' }}>Titre *</label>
             <input className="field" style={{ marginTop: 4 }} value={fields.title} onChange={e => set('title', e.target.value)} required placeholder="Nom de la mission" />
           </div>
 
           <div>
-            <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--ink-3)', textTransform: 'uppercase', letterSpacing: '.04em' }}>Description</label>
+            <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--ink-3)' }}>Description</label>
             <textarea className="field" style={{ marginTop: 4, resize: 'vertical', minHeight: 72 }} value={fields.description} onChange={e => set('description', e.target.value)} placeholder="Objectifs et périmètre…" />
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
             <div>
-              <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--ink-3)', textTransform: 'uppercase', letterSpacing: '.04em' }}>Client</label>
+              <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--ink-3)' }}>Client</label>
               <input className="field" style={{ marginTop: 4 }} value={fields.client_name} onChange={e => set('client_name', e.target.value)} placeholder="Nom de l'entreprise" />
             </div>
             <div>
-              <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--ink-3)', textTransform: 'uppercase', letterSpacing: '.04em' }}>Statut</label>
+              <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--ink-3)' }}>Statut</label>
               <select className="field" style={{ marginTop: 4 }} value={fields.status} onChange={e => set('status', e.target.value)}>
                 {STATUS_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
               </select>
@@ -93,17 +93,17 @@ export default function MissionForm({ mission, members = [], loadingMembers = fa
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
             <div>
-              <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--ink-3)', textTransform: 'uppercase', letterSpacing: '.04em' }}>Contact client</label>
+              <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--ink-3)' }}>Contact client</label>
               <input className="field" style={{ marginTop: 4 }} value={fields.client_contact_name} onChange={e => set('client_contact_name', e.target.value)} placeholder="Prénom Nom" />
             </div>
             <div>
-              <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--ink-3)', textTransform: 'uppercase', letterSpacing: '.04em' }}>Email client</label>
+              <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--ink-3)' }}>Email client</label>
               <input className="field" type="email" style={{ marginTop: 4 }} value={fields.client_contact_email} onChange={e => set('client_contact_email', e.target.value)} placeholder="contact@client.fr" />
             </div>
           </div>
 
           <div>
-            <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--ink-3)', textTransform: 'uppercase', letterSpacing: '.04em' }}>Chef de Projet</label>
+            <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--ink-3)' }}>Chef de Projet</label>
             <select className="field" style={{ marginTop: 4 }} value={fields.chef_de_projet} onChange={e => set('chef_de_projet', e.target.value)} disabled={loadingMembers}>
               {loadingMembers
                 ? <option value="">Chargement…</option>
@@ -119,15 +119,15 @@ export default function MissionForm({ mission, members = [], loadingMembers = fa
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 12 }}>
             <div>
-              <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--ink-3)', textTransform: 'uppercase', letterSpacing: '.04em' }}>Début</label>
+              <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--ink-3)' }}>Début</label>
               <input className="field" type="date" style={{ marginTop: 4 }} value={fields.start_date} onChange={e => set('start_date', e.target.value)} />
             </div>
             <div>
-              <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--ink-3)', textTransform: 'uppercase', letterSpacing: '.04em' }}>Fin</label>
+              <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--ink-3)' }}>Fin</label>
               <input className="field" type="date" style={{ marginTop: 4 }} value={fields.end_date} onChange={e => set('end_date', e.target.value)} />
             </div>
             <div>
-              <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--ink-3)', textTransform: 'uppercase', letterSpacing: '.04em' }}>Budget (€)</label>
+              <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--ink-3)' }}>Budget (€)</label>
               <input className="field" type="number" style={{ marginTop: 4 }} value={fields.budget} onChange={e => set('budget', e.target.value)} placeholder="0" />
             </div>
           </div>

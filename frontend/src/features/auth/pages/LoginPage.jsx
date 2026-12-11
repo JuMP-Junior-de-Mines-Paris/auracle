@@ -27,151 +27,39 @@ export default function LoginPage() {
     }
 
     return (
-        <div className="login-bg min-h-screen w-full grid grid-cols-1 lg:grid-cols-2 relative overflow-hidden">
-            {/* Left: brand panel */}
-            <div className="hidden lg:flex flex-col justify-between p-12 relative">
-                <div className="flex items-center gap-5">
-                    <img
-                        src="/jump-logo.png"
-                        className="logo-jump"
-                        alt="JuMP"
-                        style={{ width: 80, height: 80, objectFit: "contain" }}
-                    />
+        <div className="login-bg min-h-screen w-full grid grid-cols-1 lg:grid-cols-2">
+            {/* Gauche : le panneau de la marque, en bleu JuMP comme le bandeau de l'accueil. */}
+            <div className="login-marque hidden lg:flex">
+                <div className="login-logo">
+                    <img src="/jump-logo.png" alt="JuMP" />
                     <div>
-                        <div
-                            className="font-medium"
-                            style={{
-                                fontSize: 64,
-                                lineHeight: 1,
-                                letterSpacing: "-0.03em",
-                            }}
-                        >
-                            Oracle
-                        </div>
-                        <div
-                            style={{
-                                fontSize: 16,
-                                color: "var(--ink-3)",
-                                marginTop: 4,
-                            }}
-                        >
-                            JuMP · Mines Paris
-                        </div>
+                        <b>Oracle</b>
+                        <span>JuMP · Mines Paris</span>
                     </div>
                 </div>
 
-                <div style={{ maxWidth: 460 }}>
-                    <div
-                        className="font-display"
-                        style={{
-                            fontSize: 60,
-                            lineHeight: 1.05,
-                            color: "var(--ink)",
-                            letterSpacing: "-0.02em",
-                        }}
-                    >
-                        L'organisation
-                        <br />
-                        de la <em style={{ color: "var(--ember)" }}>JuMP</em>,
-                        <br />
-                        au même endroit.
-                    </div>
-                    <p
-                        style={{
-                            marginTop: 24,
-                            fontSize: 15,
-                            color: "var(--ink-2)",
-                            maxWidth: 420,
-                            lineHeight: 1.55,
-                        }}
-                    >
-                        Annuaire, prospection, missions et planning — un outil
-                        interne pour piloter chaque mission de bout en bout.
+                <div>
+                    <h2 className="login-accroche">L’organisation de la JuMP, au même endroit.</h2>
+                    <p className="login-texte">
+                        Annuaire des anciens, prospection, missions et passations : l’outil de toute l’équipe.
                     </p>
-                    <div
-                        style={{
-                            marginTop: 40,
-                            display: "flex",
-                            alignItems: "center",
-                            gap: 24,
-                            fontSize: 13,
-                            color: "var(--ink-3)",
-                        }}
-                    >
-                        <span
-                            style={{
-                                display: "flex",
-                                alignItems: "center",
-                                gap: 8,
-                            }}
-                        >
-                            <span
-                                style={{
-                                    width: 6,
-                                    height: 6,
-                                    borderRadius: 99,
-                                    background: "var(--ok)",
-                                    display: "inline-block",
-                                }}
-                            />
-                            Accès sécurisé
-                        </span>
-                        <span
-                            style={{
-                                display: "flex",
-                                alignItems: "center",
-                                gap: 8,
-                            }}
-                        >
-                            <span
-                                style={{
-                                    width: 6,
-                                    height: 6,
-                                    borderRadius: 99,
-                                    background: "var(--ember)",
-                                    display: "inline-block",
-                                }}
-                            />
-                            Missions actives
-                        </span>
-                        <span
-                            style={{
-                                display: "flex",
-                                alignItems: "center",
-                                gap: 8,
-                            }}
-                        >
-                            <span
-                                style={{
-                                    width: 6,
-                                    height: 6,
-                                    borderRadius: 99,
-                                    background: "var(--jump)",
-                                    display: "inline-block",
-                                }}
-                            />
-                            Annuaire contacts
-                        </span>
+                    <div className="login-points">
+                        <span>Annuaire</span>
+                        <span>Campagnes</span>
+                        <span>Suivi qualité</span>
+                        <span>Carnets</span>
                     </div>
                 </div>
 
-                <div
-                    style={{
-                        fontSize: 12,
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "space-between",
-                        color: "var(--ink-3)",
-                    }}
-                >
-                    <span>© 2026 — Junior de Mines Paris</span>
-                    <span className="font-mono">v1.0.0-beta</span>
+                <div className="login-pied">
+                    <span>© 2026 Junior de Mines Paris</span>
+                    <span>v1.0.0-beta</span>
                 </div>
             </div>
 
             {/* Right: form */}
-            <div className="flex items-center justify-center p-6 lg:p-12 relative">
-                <div style={{ width: "100%", maxWidth: 420 }}>
+            <div className="flex items-center justify-center p-6 lg:p-12">
+                <div className="card login-carte">
                     {/* Mobile logo */}
                     <div className="lg:hidden flex items-center gap-3 mb-8">
                         <img

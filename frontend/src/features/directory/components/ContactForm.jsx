@@ -90,7 +90,7 @@ export default function ContactForm({ contact, onClose, onSubmit }) {
                 key={field.name}
                 style={{ display: 'flex', flexDirection: 'column', gap: 4, gridColumn: ['linkedin', 'mpa_profile', 'diplomes'].includes(field.name) ? 'span 2' : undefined }}
               >
-                <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--ink-3)', textTransform: 'uppercase', letterSpacing: '.04em' }}>
+                <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--ink-3)' }}>
                   {field.label}
                   {field.required && <span style={{ color: 'var(--bad)', marginLeft: 3 }}>*</span>}
                 </label>

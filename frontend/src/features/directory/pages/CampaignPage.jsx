@@ -97,7 +97,7 @@ function Colonne({ statut, rows, onOpen, onMove, onDrag, onDrop, canWrite }) {
         <span style={{ background: statut.bg, color: statut.fg, borderRadius: 99, padding: '2px 9px', fontSize: 11, fontWeight: 500 }}>
           {statut.label}
         </span>
-        <span className="font-mono" style={{ fontSize: 11, color: 'var(--ink-4)' }}>{rows.length}</span>
+        <span className="num" style={{ fontSize: 11, color: 'var(--ink-4)' }}>{rows.length}</span>
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
@@ -184,7 +184,7 @@ export default function CampaignPage() {
 
       {rows.length > 0 && canWrite && (
         <div className="card" style={{ marginTop: 18, padding: '12px 16px' }}>
-          <div style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '.07em', color: 'var(--ink-4)', marginBottom: 8 }}>
+          <div style={{ fontSize: 11, color: 'var(--ink-4)', marginBottom: 8 }}>
             Répartition
           </div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>

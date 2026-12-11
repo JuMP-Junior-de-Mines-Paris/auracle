@@ -83,7 +83,7 @@ function ShareModal({ list, onClose, shareList, revokeShare, fetchListShares }) 
             {/* Existing shares */}
             {existing.length > 0 && (
               <div>
-                <div style={{ fontSize: 11, fontWeight: 500, textTransform: 'uppercase', letterSpacing: '.07em', color: 'var(--ink-4)', marginBottom: 8 }}>
+                <div style={{ fontSize: 11, fontWeight: 500, color: 'var(--ink-4)', marginBottom: 8 }}>
                   Accès actuel
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
@@ -109,7 +109,7 @@ function ShareModal({ list, onClose, shareList, revokeShare, fetchListShares }) 
 
             {/* Add new members */}
             <div>
-              <div style={{ fontSize: 11, fontWeight: 500, textTransform: 'uppercase', letterSpacing: '.07em', color: 'var(--ink-4)', marginBottom: 8 }}>
+              <div style={{ fontSize: 11, fontWeight: 500, color: 'var(--ink-4)', marginBottom: 8 }}>
                 Ajouter des membres
               </div>
               <input
@@ -265,7 +265,7 @@ export default function ListsPage({ embarque = false }) {
       <div style={{ width: 260, flexShrink: 0, display: 'flex', flexDirection: 'column', gap: 12 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           {embarque
-            ? <span style={{ fontSize: 11, fontWeight: 500, color: 'var(--ink-4)', letterSpacing: '.08em', textTransform: 'uppercase' }}>Vos campagnes</span>
+            ? <span style={{ fontSize: 11, fontWeight: 500, color: 'var(--ink-4)' }}>Vos campagnes</span>
             : <h1 className="page-title" style={{ fontSize: 28 }}>Campagnes</h1>}
           <button
             style={{ fontSize: 12, display: 'flex', alignItems: 'center', gap: 4, color: 'var(--ember)', background: 'transparent', border: 'none', cursor: 'pointer', fontWeight: 500 }}
@@ -299,7 +299,7 @@ export default function ListsPage({ embarque = false }) {
 
         {/* Mes listes */}
         {lists.length > 0 && (
-          <div style={{ fontSize: 10.5, fontWeight: 500, color: 'var(--ink-4)', letterSpacing: '.08em', textTransform: 'uppercase' }}>
+          <div style={{ fontSize: 10.5, fontWeight: 500, color: 'var(--ink-4)' }}>
             Mes listes
           </div>
         )}
@@ -314,7 +314,7 @@ export default function ListsPage({ embarque = false }) {
         {/* Partagées avec moi */}
         {sharedLists.length > 0 && (
           <>
-            <div style={{ fontSize: 10.5, fontWeight: 500, color: 'var(--ink-4)', letterSpacing: '.08em', textTransform: 'uppercase', paddingTop: 4 }}>
+            <div style={{ fontSize: 10.5, fontWeight: 500, color: 'var(--ink-4)', paddingTop: 4 }}>
               Partagées avec moi
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>

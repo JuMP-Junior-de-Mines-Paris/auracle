@@ -149,7 +149,7 @@ export default function ExportIA({ filtres, ids, total, onClose, onExporte, onIm
 
         <details>
           <summary style={{ fontSize: 12.5, color: 'var(--ink-3)', cursor: 'pointer' }}>Voir le prompt</summary>
-          <textarea className="field font-mono" readOnly rows={12} value={prompt}
+          <textarea className="field num" readOnly rows={12} value={prompt}
                     style={{ marginTop: 6, fontSize: 11.5, lineHeight: 1.5, resize: 'vertical' }} aria-label="Prompt" />
         </details>
 

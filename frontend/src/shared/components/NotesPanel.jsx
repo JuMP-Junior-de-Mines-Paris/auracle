@@ -86,7 +86,7 @@ export default function NotesPanel({ entityType, entityId, title = 'Notes', plac
 
   return (
     <div>
-      <div style={{ fontSize: 11, fontWeight: 500, color: 'var(--ink-4)', textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: 10 }}>
+      <div style={{ fontSize: 11, fontWeight: 500, color: 'var(--ink-4)', marginBottom: 10 }}>
         {title}
       </div>
 
