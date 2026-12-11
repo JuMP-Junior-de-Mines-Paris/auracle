@@ -183,6 +183,8 @@ describe('Annuaire', () => {
   it('choisir un secteur relance la recherche avec ce filtre', async () => {
     const sb = monter()
     await waitFor(() => expect(screen.getByLabelText('Secteur')).toBeInTheDocument())
+    // L'option n'existe qu'une fois les compteurs chargés : l'attendre, sinon la CI, plus lente, la rate.
+    await screen.findByRole('option', { name: /^Énergie/ })
     await userEvent.selectOptions(screen.getByLabelText('Secteur'), 'energie')
     await waitFor(() => expect(appels(sb, 'annuaire_contacts').at(-1).args.filtres).toEqual({ prospectables: true, secteur: 'energie' }))
   })

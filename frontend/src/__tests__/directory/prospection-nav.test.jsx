@@ -75,6 +75,8 @@ describe('Filtres enregistrés (ex-segments)', () => {
   it('enregistre les filtres en cours, au format de l’écran', async () => {
     const sb = monter('/annuaire')
     await waitFor(() => expect(screen.getByLabelText('Secteur')).toBeInTheDocument())
+    // L'option n'existe qu'une fois les compteurs chargés : l'attendre, sinon la CI, plus lente, la rate.
+    await screen.findByRole('option', { name: /^Énergie/ })
     await userEvent.selectOptions(screen.getByLabelText('Secteur'), 'energie')
     await userEvent.click(screen.getByText(/Filtres enregistrés/))
     await userEvent.click(screen.getByText('Enregistrer les filtres actuels'))

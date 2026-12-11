@@ -9,5 +9,9 @@ export default defineConfig({
     globals: true,
     environment: 'jsdom',
     setupFiles: './src/setupTests.js',
+    // Les tests simulent Supabase, mais certains modules créent le client à
+    // l'import : une adresse factice leur suffit, sans dépendre du .env local
+    // (absent en CI).
+    env: { VITE_SUPABASE_URL: 'https://exemple.supabase.co', VITE_SUPABASE_ANON_KEY: 'cle-de-test' },
   },
 })
