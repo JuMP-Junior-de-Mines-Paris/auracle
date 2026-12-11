@@ -1,0 +1,138 @@
+/* Parcours qualité d'une mission (032) */
+.pq { display: flex; flex-direction: column; gap: 18px; max-width: 880px; }
+.pq-entete { display: flex; flex-direction: column; gap: 8px; }
+.pq-barre { height: 8px; overflow: hidden; border: 1px solid var(--line); border-radius: 99px; background: var(--paper-2); }
+.pq-barre span { display: block; height: 100%; border-radius: 99px; background: var(--ok); transition: width .3s ease; }
+
+.pq-phase-titre {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 11px;
+  color: var(--ink-4);
+}
+.pq-phase-titre span { letter-spacing: 0; }
+
+.pq-etape {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.pq-etape[data-statut="bloquee"] { background: transparent; }
+.pq-etape[data-statut="bloquee"] .pq-libelle { color: var(--ink-3); }
+.pq-etape[data-retard="true"] { border-color: var(--bad-line); }
+
+.pq-pill {
+  flex-shrink: 0;
+  width: 78px;
+  height: fit-content;
+  margin-top: 1px;
+  padding: 2px 0;
+  border-radius: 99px;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.pq-libelle {
+  flex: 1;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+.pq-libelle:hover { color: var(--ember); }
+
+.pq-actions { display: flex; flex-shrink: 0; align-items: center; gap: 8px; }
+
+.pq-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.pq-doc { display: inline-flex; align-items: center; gap: 3px; color: var(--ember); text-decoration: none; }
+.pq-doc:hover { text-decoration: underline; }
+.pq-refus { margin-top: 4px; font-size: 12.5px; color: var(--bad); }
+
+.pq-form { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+
+.pq-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+.pq-lien {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--ember);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.pq-lien:hover { text-decoration: underline; }
+
+/* Suivi qualité (liste des missions) */
+.pq-mini { width: 110px; height: 6px; overflow: hidden; border-radius: 99px; background: var(--paper-2); border: 1px solid var(--line); }
+.pq-mini span { display: block; height: 100%; background: var(--ok); }
+.pq-compte { display: inline-block; min-width: 20px; padding: 0 6px; border-radius: 99px; font-size: 11.5px; font-weight: 600; text-align: center; }
+
+/* Éditeur du parcours type */
+.pm-phase { margin: 10px 0 4px; font-size: 11px; color: var(--ink-4); }
+.pm-ligne { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.pm-ligne[data-conflit="true"] { border-color: var(--bad-line); }
+.pm-haut { display: flex; align-items: center; gap: 6px; }
+.pm-num { width: 20px; flex-shrink: 0; font-size: 12px; color: var(--ink-4); text-align: right; }
+.pm-haut .field { padding: 5px 8px; font-size: 13px; }
+.pm-libelle { flex: 1; min-width: 0; }
+.pm-phase-champ { width: 150px; }
+.pm-resp { width: 150px; }
+.pm-boutons { display: flex; gap: 2px; }
+.pm-icone { width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; border: none; border-radius: 6px; background: none; color: var(--ink-3); cursor: pointer; }
+.pm-icone:hover:not(:disabled) { background: var(--paper-2); color: var(--ink); }
+.pm-icone:disabled { opacity: .3; cursor: default; }
+.pm-options { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding-left: 26px; font-size: 12.5px; color: var(--ink-2); }
+.pm-options label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+.pm-delai { width: 58px; padding: 2px 6px !important; font-size: 12.5px !important; }
+.pm-erreur { padding-left: 26px; font-size: 12.5px; color: var(--bad); }
+.pm-details { display: flex; flex-direction: column; gap: 8px; padding-left: 26px; }
+.pm-details textarea { font-size: 13px; resize: vertical; }
+.pm-prerequis { display: flex; flex-direction: column; gap: 2px; max-height: 160px; overflow: auto; font-size: 12.5px; }
+.pm-prerequis label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.pq-relire {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: calc(100% + 16px);
+  padding: 9px 8px;
+  margin: 0 -8px;
+  border: none;
+  border-radius: 10px;
+  background: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.pq-relire:hover { background: var(--hover); }
+.pq-rangee { border-bottom: 1px solid var(--line); cursor: pointer; }
+.pq-rangee:hover { background: var(--paper-2); }

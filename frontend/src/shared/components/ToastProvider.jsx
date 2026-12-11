@@ -5,9 +5,9 @@ import { Icon } from '../lib/icons'
 const ToastContext = createContext(null)
 
 const TONS = {
-  succes: { bg: '#dcfce7', line: '#86efac', fg: '#14532d', icon: 'check' },
-  erreur: { bg: '#fee2e2', line: '#fca5a5', fg: '#991b1b', icon: 'x' },
-  info:   { bg: 'var(--ember-soft)', line: '#c2d9ef', fg: 'var(--ember-2)', icon: 'zap' },
+  succes: { bg: 'var(--tint-ok)', line: 'var(--ok-line)', fg: 'var(--ok)', icon: 'check' },
+  erreur: { bg: 'var(--tint-bad)', line: 'var(--bad-line)', fg: 'var(--bad)', icon: 'x' },
+  info:   { bg: 'var(--ember-soft)', line: 'var(--ember-line)', fg: 'var(--ember-2)', icon: 'zap' },
 }
 
 /**

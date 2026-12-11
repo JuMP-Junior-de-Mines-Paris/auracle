@@ -40,16 +40,16 @@ function Row({ row, urgent, onOpen }) {
   )
 }
 
-export default function FollowupsPage() {
+export default function FollowupsPage({ embarque = false }) {
   const [mine, setMine] = useState(true)
   const { buckets, rows, enRetard, loading, error } = useFollowups({ mine })
   const { lists, createList, addContactToList } = useProspectingLists()
   const [open, setOpen] = useState(null)
 
   return (
-    <div className="px-8 py-6 fade-up">
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', marginBottom: 4 }}>
-        <h1 className="page-title">Relances</h1>
+    <div className={embarque ? '' : 'px-8 py-6 fade-up'}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: embarque ? 'flex-end' : 'space-between', gap: 12, flexWrap: 'wrap', marginBottom: 4 }}>
+        {!embarque && <h1 className="page-title">Relances</h1>}
         <div style={{ display: 'flex', gap: 6 }}>
           <button className={mine ? 'btn-ember' : 'btn-ghost'} style={{ fontSize: 13 }} onClick={() => setMine(true)}>Les miennes</button>
           <button className={!mine ? 'btn-ember' : 'btn-ghost'} style={{ fontSize: 13 }} onClick={() => setMine(false)}>Toutes</button>
@@ -77,7 +77,7 @@ export default function FollowupsPage() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
           {buckets.map(b => (
             <div key={b.key}>
-              <div style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '.08em', color: b.urgent ? 'var(--bad)' : 'var(--ink-4)', marginBottom: 8, fontWeight: 500 }}>
+              <div style={{ fontSize: 11, color: b.urgent ? 'var(--bad)' : 'var(--ink-4)', marginBottom: 8, fontWeight: 500 }}>
                 {b.label} · {b.rows.length}
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>

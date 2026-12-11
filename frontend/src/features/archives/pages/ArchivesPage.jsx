@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { Icon } from '../../../shared/lib/icons'
 import { useArchives, CATEGORIES, categoryLabel } from '../hooks/useArchives'
 
-const TH = { padding: '10px 16px', textAlign: 'left', fontSize: 12, fontWeight: 500, color: 'var(--ink-3)', textTransform: 'uppercase', letterSpacing: '.04em' }
+const TH = { padding: '11px 16px', textAlign: 'left', fontSize: 12.5, fontWeight: 600, color: 'var(--ink-3)' }
 
 function normaliser(t) {
   return String(t ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
@@ -75,7 +75,7 @@ export default function ArchivesPage() {
                   <td style={{ padding: '12px 16px', fontSize: 14, fontWeight: 500 }}>{a.title}</td>
                   <td style={{ padding: '12px 16px', fontSize: 13, color: 'var(--ink-2)' }}>{a.client_name || '—'}</td>
                   <td style={{ padding: '12px 16px' }}>
-                    <span style={{ fontSize: 11, fontWeight: 600, padding: '2px 8px', borderRadius: 12, background: 'var(--paper-2)', color: 'var(--ink-3)', textTransform: 'uppercase', letterSpacing: '.04em' }}>
+                    <span className="tag" style={{ color: 'var(--ink-3)' }}>
                       {categoryLabel(a.category)}
                     </span>
                   </td>

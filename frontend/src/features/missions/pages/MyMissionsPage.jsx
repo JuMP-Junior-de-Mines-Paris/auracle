@@ -40,13 +40,13 @@ function MissionCard({ mission, milestones, navigate }) {
               {done}/{total} jalons complétés
             </span>
             {overdue.length > 0 && (
-              <span style={{ fontSize: 12, fontWeight: 600, color: '#dc2626', display: 'flex', alignItems: 'center', gap: 4 }}>
+              <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--bad)', display: 'flex', alignItems: 'center', gap: 4 }}>
                 <Icon name="zap" size={11} /> {overdue.length} en retard
               </span>
             )}
           </div>
           <div className="bar">
-            <i style={{ width: `${pct}%`, background: pct === 100 ? '#15803d' : 'var(--ember)' }} />
+            <i style={{ width: `${pct}%`, background: pct === 100 ? 'var(--ok)' : 'var(--ember)' }} />
           </div>
         </div>
       )}
@@ -96,9 +96,9 @@ export default function MyMissionsPage() {
         <h1 className="page-title" style={{ marginBottom: 4 }}>Mes missions</h1>
         <div style={{ display: 'flex', gap: 20, fontSize: 13, color: 'var(--ink-3)', marginTop: 8 }}>
           <span><strong style={{ color: 'var(--ink)' }}>{missions.length}</strong> mission{missions.length !== 1 ? 's' : ''}</span>
-          <span><strong style={{ color: '#1d4ed8' }}>{active.length}</strong> en cours</span>
+          <span><strong style={{ color: 'var(--ember)' }}>{active.length}</strong> en cours</span>
           {allOverdue.length > 0 && (
-            <span><strong style={{ color: '#dc2626' }}>{allOverdue.length}</strong> jalon{allOverdue.length !== 1 ? 's' : ''} en retard</span>
+            <span><strong style={{ color: 'var(--bad)' }}>{allOverdue.length}</strong> jalon{allOverdue.length !== 1 ? 's' : ''} en retard</span>
           )}
         </div>
       </div>

@@ -24,6 +24,10 @@ from pglast import ast
 EXTERNES = {
     'auth.users': {'id', 'email'},
     'information_schema.tables': {'table_schema', 'table_name'},
+    # Storage et Realtime : on y pose des policies et un seau (022).
+    'storage.buckets': {'id', 'name', 'public', 'file_size_limit', 'allowed_mime_types'},
+    'storage.objects': {'id', 'bucket_id', 'name', 'owner', 'owner_id'},
+    'realtime.messages': {'topic', 'extension', 'payload', 'event'},
 }
 
 # Colonnes que Postgres crée sans qu'on les déclare.
@@ -147,8 +151,9 @@ def jouer(schema, fichier, sql):
             if not schema.existe(nom):
                 schema.signaler(fichier, f'insert dans « {nom} », table inconnue')
             else:
+                connues = schema.tables.get(nom) or EXTERNES.get(nom, set())
                 for c in (n.cols or []):
-                    if c.name not in schema.tables.get(nom, set()):
+                    if c.name not in connues:
                         schema.signaler(fichier, f'insert dans « {nom} » : colonne inconnue « {c.name} »')
 
         elif isinstance(n, ast.CreateEnumStmt):

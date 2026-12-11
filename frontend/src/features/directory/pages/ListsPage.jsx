@@ -7,7 +7,7 @@ import { useProspectingLists } from '../hooks/useProspectingLists'
 import ContactDrawer from '../components/ContactDrawer'
 import { supabase } from '../../../shared/lib/supabase'
 
-const LIST_COLORS = ['#015d9c', '#3f7a4d', '#b8861a', '#8d2f10', '#5a3873', '#2f6dc4']
+const LIST_COLORS = ['var(--ember)', 'var(--ok)', 'var(--warn)', 'var(--orange)', '#5a3873', '#2f6dc4']
 
 // ── Share modal ────────────────────────────────────────────────────────────────
 
@@ -61,7 +61,7 @@ function ShareModal({ list, onClose, shareList, revokeShare, fetchListShares }) 
       onClick={onClose}
     >
       <div
-        style={{ background: '#fffdf8', border: '1px solid var(--line)', borderRadius: 16, padding: 0, width: 440, maxWidth: '92vw', maxHeight: '80vh', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}
+        style={{ background: 'var(--surface)', border: '1px solid var(--line)', borderRadius: 16, padding: 0, width: 440, maxWidth: '92vw', maxHeight: '80vh', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}
         onClick={e => e.stopPropagation()}
       >
         {/* Header */}
@@ -83,12 +83,12 @@ function ShareModal({ list, onClose, shareList, revokeShare, fetchListShares }) 
             {/* Existing shares */}
             {existing.length > 0 && (
               <div>
-                <div style={{ fontSize: 11, fontWeight: 500, textTransform: 'uppercase', letterSpacing: '.07em', color: 'var(--ink-4)', marginBottom: 8 }}>
+                <div style={{ fontSize: 11, fontWeight: 500, color: 'var(--ink-4)', marginBottom: 8 }}>
                   Accès actuel
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                   {existing.map(m => (
-                    <div key={m.id} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '7px 10px', borderRadius: 8, background: 'var(--ember-soft)', border: '1px solid #c2d9ef' }}>
+                    <div key={m.id} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '7px 10px', borderRadius: 8, background: 'var(--ember-soft)', border: '1px solid var(--ember-line)' }}>
                       <span className="avatar" style={{ width: 26, height: 26, background: 'var(--ember)', color: '#fff', fontSize: 10, flexShrink: 0 }}>
                         {`${m.prenom?.[0] ?? ''}${m.nom?.[0] ?? ''}`.toUpperCase() || '?'}
                       </span>
@@ -109,7 +109,7 @@ function ShareModal({ list, onClose, shareList, revokeShare, fetchListShares }) 
 
             {/* Add new members */}
             <div>
-              <div style={{ fontSize: 11, fontWeight: 500, textTransform: 'uppercase', letterSpacing: '.07em', color: 'var(--ink-4)', marginBottom: 8 }}>
+              <div style={{ fontSize: 11, fontWeight: 500, color: 'var(--ink-4)', marginBottom: 8 }}>
                 Ajouter des membres
               </div>
               <input
@@ -126,7 +126,7 @@ function ShareModal({ list, onClose, shareList, revokeShare, fetchListShares }) 
                   {[...toAdd].map(uid => {
                     const m = members.find(x => x.id === uid)
                     return (
-                      <span key={uid} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, background: 'var(--ember-soft)', border: '1px solid #c2d9ef', borderRadius: 99, padding: '3px 10px', fontSize: 12 }}>
+                      <span key={uid} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, background: 'var(--ember-soft)', border: '1px solid var(--ember-line)', borderRadius: 99, padding: '3px 10px', fontSize: 12 }}>
                         {m?.prenom} {m?.nom}
                         <button onClick={() => setToAdd(s => { const n = new Set(s); n.delete(uid); return n })} style={{ background: 'transparent', border: 'none', cursor: 'pointer', padding: 0, display: 'flex', alignItems: 'center', color: 'var(--ink-3)' }}>
                           <Icon name="x" size={10} />
@@ -145,7 +145,7 @@ function ShareModal({ list, onClose, shareList, revokeShare, fetchListShares }) 
                     <button
                       key={m.id}
                       onClick={() => setToAdd(s => { const n = new Set(s); selected ? n.delete(m.id) : n.add(m.id); return n })}
-                      style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '7px 10px', borderRadius: 8, background: selected ? 'var(--ember-soft)' : 'transparent', border: selected ? '1px solid #c2d9ef' : '1px solid transparent', cursor: 'pointer', textAlign: 'left' }}
+                      style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '7px 10px', borderRadius: 8, background: selected ? 'var(--ember-soft)' : 'transparent', border: selected ? '1px solid var(--ember-line)' : '1px solid transparent', cursor: 'pointer', textAlign: 'left' }}
                     >
                       <span className="avatar" style={{ width: 26, height: 26, background: selected ? 'var(--ember)' : 'var(--paper-2)', color: selected ? '#fff' : 'var(--ink-3)', fontSize: 10, border: '1px solid var(--line)', flexShrink: 0 }}>
                         {`${m.prenom?.[0] ?? ''}${m.nom?.[0] ?? ''}`.toUpperCase() || '?'}
@@ -181,7 +181,7 @@ function ShareModal({ list, onClose, shareList, revokeShare, fetchListShares }) 
 
 // ── Page ───────────────────────────────────────────────────────────────────────
 
-export default function ListsPage() {
+export default function ListsPage({ embarque = false }) {
   const { id: selectedId } = useParams()
   const navigate = useNavigate()
   const { user } = useAuth()
@@ -236,7 +236,7 @@ export default function ListsPage() {
           cursor: 'pointer',
           transition: 'border-color .12s, background .12s',
           borderColor: selectedId === list.id ? 'var(--ember)' : 'var(--line)',
-          background: selectedId === list.id ? 'var(--ember-soft)' : '#fffdf8',
+          background: selectedId === list.id ? 'var(--ember-soft)' : 'var(--surface)',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
@@ -251,8 +251,8 @@ export default function ListsPage() {
             Partagé par {list.sharedBy.prenom} {list.sharedBy.nom}
           </div>
         )}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 11.5, fontFamily: 'monospace', color: 'var(--ink-3)' }}>
-          <span>{list.prospecting_list_contacts?.[0]?.count ?? 0} contacts</span>
+        <div className="num" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 12.5, fontWeight: 600, color: 'var(--ink-3)' }}>
+          <span>{(n => `${n} contact${n > 1 ? 's' : ''}`)(list.prospecting_list_contacts?.[0]?.count ?? 0)}</span>
           <span>{new Date(list.created_at).toLocaleDateString('fr-FR', { day: '2-digit', month: 'short' })}</span>
         </div>
       </div>
@@ -260,11 +260,13 @@ export default function ListsPage() {
   }
 
   return (
-    <div className="px-8 py-6 fade-up flex gap-6" style={{ minHeight: 0 }}>
+    <div className={embarque ? 'flex gap-6' : 'px-8 py-6 fade-up flex gap-6'} style={{ minHeight: 0 }}>
       {/* Left sidebar */}
       <div style={{ width: 260, flexShrink: 0, display: 'flex', flexDirection: 'column', gap: 12 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <h1 className="page-title" style={{ fontSize: 28 }}>Listes</h1>
+          {embarque
+            ? <span style={{ fontSize: 11, fontWeight: 500, color: 'var(--ink-4)' }}>Vos campagnes</span>
+            : <h1 className="page-title" style={{ fontSize: 28 }}>Campagnes</h1>}
           <button
             style={{ fontSize: 12, display: 'flex', alignItems: 'center', gap: 4, color: 'var(--ember)', background: 'transparent', border: 'none', cursor: 'pointer', fontWeight: 500 }}
             onClick={() => setShowInput(true)}
@@ -279,7 +281,7 @@ export default function ListsPage() {
               autoFocus
               className="field"
               style={{ fontSize: 13, padding: '7px 10px' }}
-              placeholder="Nom de la liste…"
+              placeholder="Nom de la campagne…"
               value={newName}
               onChange={e => setNewName(e.target.value)}
               onKeyDown={e => { if (e.key === 'Enter') handleCreate(); if (e.key === 'Escape') { setShowInput(false); setNewName('') } }}
@@ -297,7 +299,7 @@ export default function ListsPage() {
 
         {/* Mes listes */}
         {lists.length > 0 && (
-          <div style={{ fontSize: 10.5, fontWeight: 500, color: 'var(--ink-4)', letterSpacing: '.08em', textTransform: 'uppercase' }}>
+          <div style={{ fontSize: 10.5, fontWeight: 500, color: 'var(--ink-4)' }}>
             Mes listes
           </div>
         )}
@@ -312,7 +314,7 @@ export default function ListsPage() {
         {/* Partagées avec moi */}
         {sharedLists.length > 0 && (
           <>
-            <div style={{ fontSize: 10.5, fontWeight: 500, color: 'var(--ink-4)', letterSpacing: '.08em', textTransform: 'uppercase', paddingTop: 4 }}>
+            <div style={{ fontSize: 10.5, fontWeight: 500, color: 'var(--ink-4)', paddingTop: 4 }}>
               Partagées avec moi
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
@@ -341,13 +343,13 @@ export default function ListsPage() {
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                     <h2 className="font-display" style={{ fontSize: 30, lineHeight: 1.05 }}>{activeList.name}</h2>
                     {!isOwner && activeList.sharedBy && (
-                      <span style={{ fontSize: 11, background: 'var(--ember-soft)', color: 'var(--ember-2)', border: '1px solid #c2d9ef', borderRadius: 99, padding: '2px 9px' }}>
+                      <span style={{ fontSize: 11, background: 'var(--ember-soft)', color: 'var(--ember-2)', border: '1px solid var(--ember-line)', borderRadius: 99, padding: '2px 9px' }}>
                         Partagé par {activeList.sharedBy.prenom} {activeList.sharedBy.nom}
                       </span>
                     )}
                   </div>
                   <div style={{ fontSize: 12.5, marginTop: 4, color: 'var(--ink-3)' }}>
-                    {activeList.prospecting_list_contacts?.[0]?.count ?? 0} contacts · créé le {new Date(activeList.created_at).toLocaleDateString('fr-FR')}
+                    {(n => `${n} contact${n > 1 ? 's' : ''}`)(activeList.prospecting_list_contacts?.[0]?.count ?? 0)} · créée le {new Date(activeList.created_at).toLocaleDateString('fr-FR')}
                   </div>
                 </div>
                 <div style={{ display: 'flex', gap: 8 }}>

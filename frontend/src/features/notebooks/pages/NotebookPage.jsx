@@ -1,201 +1,87 @@
-import { useState } from 'react'
-import { useParams, Link, useNavigate } from 'react-router-dom'
+import { useState, useMemo } from 'react'
+import { useParams, Link, useNavigate, useLocation } from 'react-router-dom'
 import { Icon } from '../../../shared/lib/icons'
-import NotesPanel from '../../../shared/components/NotesPanel'
 import { useAction } from '../../../shared/components/ToastProvider'
 import { useAuth } from '../../auth/hooks/useAuth'
 import { useMembers } from '../../members/hooks/useMembers'
-import { useTasks, taskPriority } from '../../tasks/hooks/useTasks'
-import { useNotebook, PORTEES, porteeMeta } from '../hooks/useNotebooks'
+import { useTasks } from '../../tasks/hooks/useTasks'
+import { useNotebook } from '../hooks/useNotebooks'
+import { usePages } from '../hooks/usePages'
+import { usePageTemplates } from '../hooks/usePageTemplates'
+import PageTree from '../components/PageTree'
+import PageView from '../components/PageView'
+import NotebookHome from '../components/NotebookHome'
+import TrashModal from '../components/TrashModal'
+import SearchModal, { useSearchShortcut } from '../components/SearchModal'
+import { allTemplates } from '../components/Templates'
+import { colorFor, nomComplet } from '../lib/look'
+import '../notebooks.css'
 
-/** Les todos du carnet — ce sont des tâches, donc elles remontent ailleurs. */
-function Todos({ notebookId }) {
-  const { tasks, loading, create, update, remove } = useTasks({ notebookId })
-  const { members } = useMembers()
-  const run = useAction()
-  const [titre, setTitre] = useState('')
-  const [qui, setQui] = useState('')
-  const [quand, setQuand] = useState('')
-  const [voirFaits, setVoirFaits] = useState(false)
-
-  const ouverts = tasks.filter(t => t.status !== 'termine' && t.status !== 'annule')
-  const faits = tasks.filter(t => t.status === 'termine' || t.status === 'annule')
-
-  async function ajouter(e) {
-    e.preventDefault()
-    if (!titre.trim()) return
-    const ok = await run(() => create({ title: titre, assignedTo: qui, dueDate: quand, notebookId }),
-                         { succes: 'Point ajouté' })
-    if (ok) { setTitre(''); setQui(''); setQuand('') }
-  }
-
-  function Ligne({ t }) {
-    const fait = t.status === 'termine'
-    const enRetard = !fait && t.due_date && t.due_date < new Date().toISOString().split('T')[0]
-    const pr = taskPriority(t.priority)
-    return (
-      <div style={{ display: 'flex', alignItems: 'center', gap: 9, padding: '6px 8px', borderRadius: 8, background: 'var(--paper-2)', border: '1px solid var(--line)' }}>
-        <input
-          type="checkbox"
-          checked={fait}
-          onChange={e => run(() => update(t.id, { status: e.target.checked ? 'termine' : 'a_faire' }))}
-          style={{ width: 15, height: 15, cursor: 'pointer', accentColor: 'var(--ember)', flexShrink: 0 }}
-        />
-        <span style={{ flex: 1, fontSize: 13.5, color: fait ? 'var(--ink-4)' : 'var(--ink)', textDecoration: fait ? 'line-through' : 'none' }}>
-          {t.title}
-        </span>
-        {t.priority !== 'normale' && (
-          <span style={{ fontSize: 10.5, color: pr.fg, fontWeight: 500 }}>{pr.label}</span>
-        )}
-        <select
-          className="field"
-          style={{ fontSize: 11.5, padding: '2px 5px', width: 112 }}
-          value={t.assigned_to ?? ''}
-          onChange={e => run(() => update(t.id, { assigned_to: e.target.value || null }))}
-        >
-          <option value="">personne</option>
-          {members.map(m => <option key={m.id} value={m.id}>{m.prenom} {m.nom}</option>)}
-        </select>
-        {t.due_date && (
-          <span style={{ fontSize: 11.5, color: enRetard ? 'var(--bad)' : 'var(--ink-3)', whiteSpace: 'nowrap' }}>
-            {new Date(t.due_date + 'T00:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}
-          </span>
-        )}
-        <button onClick={() => run(() => remove(t.id))} title="Supprimer"
-                style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--ink-4)', padding: 3, flexShrink: 0 }}>
-          <Icon name="x" size={12} />
-        </button>
-      </div>
-    )
-  }
-
-  return (
-    <div>
-      <div style={{ fontSize: 11, fontWeight: 500, color: 'var(--ink-4)', textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: 10 }}>
-        À faire {ouverts.length > 0 && `· ${ouverts.length}`}
-      </div>
-
-      <form onSubmit={ajouter} style={{ display: 'flex', gap: 6, marginBottom: 10, flexWrap: 'wrap' }}>
-        <input className="field" style={{ flex: 1, minWidth: 170, fontSize: 13 }}
-               placeholder="Un point à traiter…" value={titre} onChange={e => setTitre(e.target.value)} />
-        <select className="field" style={{ fontSize: 12.5, width: 128 }} value={qui} onChange={e => setQui(e.target.value)}>
-          <option value="">personne</option>
-          {members.map(m => <option key={m.id} value={m.id}>{m.prenom} {m.nom}</option>)}
-        </select>
-        <input className="field" type="date" style={{ fontSize: 12.5, width: 138 }} value={quand} onChange={e => setQuand(e.target.value)} />
-        <button type="submit" className="btn-ember" disabled={!titre.trim()} style={{ fontSize: 13 }}>
-          <Icon name="plus" size={12} />
-        </button>
-      </form>
-
-      {loading ? (
-        <div style={{ fontSize: 13, color: 'var(--ink-4)' }}>Chargement…</div>
-      ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
-          {ouverts.map(t => <Ligne key={t.id} t={t} />)}
-          {ouverts.length === 0 && faits.length === 0 && (
-            <div style={{ fontSize: 13, color: 'var(--ink-4)', textAlign: 'center', padding: '8px 0' }}>
-              Rien à faire pour l'instant.
-            </div>
-          )}
-          {faits.length > 0 && (
-            <>
-              <button className="btn-ghost flex items-center gap-1.5" style={{ fontSize: 12.5, alignSelf: 'flex-start', marginTop: 4 }}
-                      onClick={() => setVoirFaits(v => !v)}>
-                <Icon name={voirFaits ? 'chevronD' : 'chevronR'} size={12} />
-                {faits.length} fait{faits.length > 1 ? 's' : ''}
-              </button>
-              {voirFaits && faits.map(t => <Ligne key={t.id} t={t} />)}
-            </>
-          )}
-        </div>
-      )}
-    </div>
-  )
-}
-
-function Partage({ notebook, shares, membres, onUpdate, onInvite, onRevoke, estAuteur }) {
-  const [ouvert, setOuvert] = useState(false)
-  const run = useAction()
-  const p = porteeMeta(notebook.visibility)
-  const invites = new Set(shares.map(s => s.profile_id))
-
-  return (
-    <div className="card" style={{ padding: 14 }}>
-      <button
-        onClick={() => setOuvert(v => !v)}
-        style={{ display: 'flex', alignItems: 'center', gap: 8, width: '100%', background: 'none', border: 'none', cursor: 'pointer', padding: 0, textAlign: 'left' }}
-      >
-        <span style={{ background: p.bg, color: p.fg, borderRadius: 99, padding: '2px 9px', fontSize: 11.5, fontWeight: 500, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-          <Icon name={p.icon} size={11} /> {p.label}
-        </span>
-        <span style={{ fontSize: 12.5, color: 'var(--ink-3)', flex: 1 }}>
-          {p.aide}{shares.length > 0 && ` + ${shares.length} invité${shares.length > 1 ? 's' : ''}`}
-        </span>
-        {estAuteur && <Icon name={ouvert ? 'chevronD' : 'chevronR'} size={13} />}
-      </button>
-
-      {ouvert && estAuteur && (
-        <div style={{ marginTop: 12, display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <div>
-            <div style={{ fontSize: 11, color: 'var(--ink-3)', marginBottom: 6 }}>Portée</div>
-            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-              {PORTEES.map(x => (
-                <button key={x.code} type="button" title={x.aide}
-                        onClick={() => run(() => onUpdate({ visibility: x.code }), { succes: `Carnet ${x.label.toLowerCase()}` })}
-                        style={{
-                          display: 'flex', alignItems: 'center', gap: 5, fontSize: 12.5, padding: '4px 10px',
-                          borderRadius: 99, cursor: 'pointer',
-                          background: notebook.visibility === x.code ? x.bg : 'transparent',
-                          color: notebook.visibility === x.code ? x.fg : 'var(--ink-3)',
-                          border: `1px solid ${notebook.visibility === x.code ? x.fg + '55' : 'var(--line)'}`,
-                        }}>
-                  <Icon name={x.icon} size={11} /> {x.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <div style={{ fontSize: 11, color: 'var(--ink-3)', marginBottom: 6 }}>
-              Inviter quelqu'un en plus de la portée
-            </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
-              {membres.filter(m => m.id !== notebook.created_by).map(m => {
-                const dedans = invites.has(m.id)
-                return (
-                  <button key={m.id} type="button"
-                          onClick={() => run(() => dedans ? onRevoke(m.id) : onInvite(m.id),
-                                             { succes: dedans ? 'Invitation retirée' : `${m.prenom} invité·e` })}
-                          style={{
-                            fontSize: 12, padding: '3px 9px', borderRadius: 99, cursor: 'pointer',
-                            background: dedans ? 'var(--ember-soft)' : 'transparent',
-                            color: dedans ? 'var(--ember-2)' : 'var(--ink-3)',
-                            border: `1px solid ${dedans ? '#c2d9ef' : 'var(--line)'}`,
-                          }}>
-                    {dedans && <Icon name="check" size={10} />} {m.prenom} {m.nom}
-                  </button>
-                )
-              })}
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
-  )
-}
-
+/**
+ * Un carnet, façon Notion : l'arbre de ses pages à gauche, la page ouverte
+ * (ou l'accueil du carnet) à droite.
+ *
+ *   /carnets/:id            accueil — pages, partage, tâches
+ *   /carnets/:id/p/:pageId  une page
+ */
 export default function NotebookPage() {
-  const { id } = useParams()
+  const { id, pageId } = useParams()
   const navigate = useNavigate()
+  const location = useLocation()
+  const run = useAction()
   const { user } = useAuth()
   const { members } = useMembers()
-  const { notebook, shares, loading, error, update, invite, revoke } = useNotebook(id)
-  const run = useAction()
+  const nb = useNotebook(id)
+  const pagesApi = usePages(id)
+  const tasks = useTasks({ notebookId: id })
+  const templatesApi = usePageTemplates()
 
-  if (loading) return <div className="px-8 py-6" style={{ color: 'var(--ink-3)', fontSize: 14 }}>Chargement…</div>
+  const [recherche, setRecherche] = useState(false)
+  const [corbeille, setCorbeille] = useState(false)
+  // Sur petit écran, le panneau recouvre la page : fermé par défaut.
+  const petitEcran = () => typeof window !== 'undefined' && window.matchMedia?.('(max-width: 860px)').matches
+  const [panneau, setPanneau] = useState(() => !petitEcran())
+  useSearchShortcut(setRecherche)
 
-  if (error || !notebook) {
+  const { notebook, shares } = nb
+  const estAuteur = user?.id === notebook?.created_by
+  // Ce que dit la base fait foi ; à défaut (ancienne base), l'archivage seul.
+  const canWrite = nb.canWrite ?? Boolean(notebook && !notebook.archived)
+
+  const membersById = useMemo(() => new Map(members.map(m => [m.id, m])), [members])
+  const moiProfil = membersById.get(user?.id)
+  const me = useMemo(() => ({
+    id: user?.id,
+    name: nomComplet(moiProfil) || user?.email || 'Moi',
+    color: colorFor(user?.id),
+  }), [user?.id, user?.email, moiProfil])
+
+  const templates = useMemo(() => allTemplates(templatesApi.templates), [templatesApi.templates])
+
+  const ouvrir = pid => {
+    if (petitEcran()) setPanneau(false)
+    navigate(`/carnets/${id}/p/${pid}`)
+  }
+
+  async function creerPage(parentId = null, modele = null, { naviguer = true } = {}) {
+    const fait = modele?.make()
+    const p = await run(() => pagesApi.create({
+      parentId,
+      title: fait?.title ?? '',
+      icon: modele?.icon ?? null,
+      // Le contenu du modèle part en « seed » : le premier qui ouvre la page
+      // (nous, à l'instant) le verse dans le document collaboratif.
+      seed: fait?.blocks?.length ? fait.blocks : null,
+    }))
+    if (p && naviguer) navigate(`/carnets/${id}/p/${p.id}`, { state: { nouvelle: true } })
+    return p
+  }
+
+  if (nb.loading) {
+    return <div className="px-8 py-6" style={{ color: 'var(--ink-3)', fontSize: 14 }}>Chargement…</div>
+  }
+
+  if (nb.error || !notebook) {
     return (
       <div className="px-8 py-6 fade-up">
         <div className="card" style={{ padding: '60px 40px', textAlign: 'center', maxWidth: 460, margin: '40px auto' }}>
@@ -212,50 +98,156 @@ export default function NotebookPage() {
     )
   }
 
-  const estAuteur = user?.id === notebook.created_by
+  const page = pageId ? pagesApi.tree.byId.get(pageId) : null
+  const pageJetee = pageId && !page ? pagesApi.trashed.find(p => p.id === pageId) : null
 
-  return (
-    <div className="px-8 py-6 fade-up">
-      <div className="flex items-center gap-3" style={{ marginBottom: 4 }}>
-        <Link to="/carnets" style={{ color: 'var(--ink-3)', display: 'flex' }} title="Tous les carnets">
-          <Icon name="arrowL" size={16} />
-        </Link>
-        <span style={{ fontSize: 24, lineHeight: 1 }}>{notebook.icon || '📓'}</span>
-        <h1 className="page-title">{notebook.title}</h1>
-        {estAuteur && (
-          <button
-            className="btn-ghost flex items-center gap-1.5"
-            style={{ marginLeft: 'auto', fontSize: 12.5 }}
-            onClick={() => run(async () => {
-              await update({ archived: !notebook.archived })
-              navigate('/carnets')
-            }, { succes: notebook.archived ? 'Carnet réactivé' : 'Carnet archivé' })}
-          >
-            <Icon name="inbox" size={12} /> {notebook.archived ? 'Réactiver' : 'Archiver'}
-          </button>
+  let contenu
+  if (!pageId) {
+    contenu = (
+      <NotebookHome
+        notebook={notebook}
+        shares={shares}
+        members={members}
+        estAuteur={estAuteur}
+        canWrite={canWrite}
+        notebookApi={{ update: nb.update, invite: nb.invite, revoke: nb.revoke }}
+        tree={pagesApi.tree}
+        tasks={tasks}
+        templates={templates}
+        onCreatePage={(parentId, modele) => creerPage(parentId, modele)}
+        onOpen={ouvrir}
+      />
+    )
+  } else if (page) {
+    contenu = (
+      <PageView
+        key={page.id}
+        notebook={notebook}
+        page={page}
+        tree={pagesApi.tree}
+        pagesApi={pagesApi}
+        canWrite={canWrite}
+        members={members}
+        me={me}
+        tasks={tasks}
+        templates={templates}
+        templatesApi={templatesApi}
+        autoFocusTitle={Boolean(location.state?.nouvelle)}
+        onOpenPage={ouvrir}
+        onCreateSubpage={(parentId, naviguer) => creerPage(parentId, null, { naviguer })}
+        onTrashed={p => navigate(p.parent_id && pagesApi.tree.byId.has(p.parent_id) ? `/carnets/${id}/p/${p.parent_id}` : `/carnets/${id}`)}
+      />
+    )
+  } else {
+    contenu = (
+      <div style={{ maxWidth: 520, margin: '80px auto', textAlign: 'center', padding: '0 20px' }}>
+        {pagesApi.loading ? (
+          <div style={{ color: 'var(--ink-3)', fontSize: 14 }}>Chargement…</div>
+        ) : pageJetee ? (
+          <>
+            <div style={{ fontSize: 30, marginBottom: 8 }}>{pageJetee.icon || '📄'}</div>
+            <div style={{ fontSize: 16, fontWeight: 500, marginBottom: 6 }}>Cette page est à la corbeille</div>
+            <div style={{ fontSize: 14, color: 'var(--ink-3)', marginBottom: 16 }}>
+              « {pageJetee.title || 'Sans titre'} » a été mise à la corbeille. Vous pouvez la restaurer.
+            </div>
+            {canWrite && (
+              <button className="btn-ember" onClick={() => run(() => pagesApi.restore(pageJetee.id), { succes: 'Page restaurée' })}>
+                Restaurer la page
+              </button>
+            )}
+          </>
+        ) : (
+          <>
+            <div style={{ fontSize: 16, fontWeight: 500, marginBottom: 6 }}>Page introuvable</div>
+            <div style={{ fontSize: 14, color: 'var(--ink-3)', marginBottom: 16 }}>Elle a peut-être été supprimée définitivement.</div>
+            <Link to={`/carnets/${id}`} className="btn-ghost" style={{ textDecoration: 'none' }}>Accueil du carnet</Link>
+          </>
         )}
       </div>
-      {notebook.description && (
-        <p style={{ fontSize: 13, color: 'var(--ink-3)', marginBottom: 16 }}>{notebook.description}</p>
-      )}
+    )
+  }
 
-      <div style={{ marginBottom: 20 }}>
-        <Partage
-          notebook={notebook} shares={shares} membres={members} estAuteur={estAuteur}
-          onUpdate={update} onInvite={invite} onRevoke={revoke}
-        />
-      </div>
+  return (
+    <div className="nb-workspace">
+      <aside className={`nb-sidebar ${panneau ? '' : 'nb-sidebar-closed'}`}>
+        <div style={{ padding: '10px 10px 6px', display: 'flex', alignItems: 'center', gap: 6 }}>
+          <Link to="/carnets" className="nb-icon-btn" title="Tous les carnets" aria-label="Tous les carnets">
+            <Icon name="arrowL" size={14} />
+          </Link>
+          <Link to={`/carnets/${id}`} className={`nb-tree-row nb-notebook-link ${!pageId ? 'active' : ''}`} style={{ flex: 1, minWidth: 0 }}>
+            <span style={{ fontSize: 15 }}>{notebook.icon || '📓'}</span>
+            <span className="nb-tree-label" style={{ fontWeight: 500 }}>{notebook.title}</span>
+          </Link>
+          <button type="button" className="nb-icon-btn" onClick={() => setPanneau(false)} title="Masquer le panneau" aria-label="Masquer le panneau">
+            <Icon name="chevronL" size={14} />
+          </button>
+        </div>
 
-      {/* Deux colonnes : ce qu'on écrit, ce qu'on doit faire. */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.15fr) minmax(0, 1fr)', gap: 24, alignItems: 'start' }}>
-        <NotesPanel
-          entityType="notebook"
-          entityId={id}
-          title="Notes"
-          placeholder="Compte rendu, décision, idée à garder…"
-        />
-        <Todos notebookId={id} />
-      </div>
+        <div style={{ padding: '0 8px 6px', display: 'flex', flexDirection: 'column', gap: 1 }}>
+          <button type="button" className="nb-tree-row" onClick={() => setRecherche(true)}>
+            <Icon name="search" size={14} />
+            <span className="nb-tree-label">Rechercher</span>
+            <span className="kbd" style={{ fontSize: 10 }}>Ctrl K</span>
+          </button>
+          {canWrite && (
+            <button type="button" className="nb-tree-row" onClick={() => creerPage(null)}>
+              <Icon name="plus" size={14} />
+              <span className="nb-tree-label">Nouvelle page</span>
+            </button>
+          )}
+        </div>
+
+        <div className="nb-sidebar-section">Pages</div>
+        <div style={{ flex: 1, overflowY: 'auto', padding: '0 8px 12px' }}>
+          {pagesApi.loading ? (
+            <div style={{ fontSize: 12.5, color: 'var(--ink-4)', padding: '6px 8px' }}>Chargement…</div>
+          ) : pagesApi.error ? (
+            <div style={{ fontSize: 12.5, color: 'var(--bad)', padding: '6px 8px' }}>{pagesApi.error}</div>
+          ) : (
+            <PageTree
+              tree={pagesApi.tree}
+              notebookId={id}
+              activeId={pageId}
+              canWrite={canWrite}
+              onOpen={ouvrir}
+              onCreate={parentId => creerPage(parentId)}
+              onMove={(pid, dest) => run(() => pagesApi.move(pid, dest))}
+              onTrash={pid => run(async () => {
+                await pagesApi.trash(pid)
+                if (pid === pageId) navigate(`/carnets/${id}`)
+              }, { succes: 'Page mise à la corbeille' })}
+            />
+          )}
+        </div>
+
+        <div style={{ borderTop: '1px solid var(--line)', padding: 8 }}>
+          <button type="button" className="nb-tree-row" onClick={() => setCorbeille(true)}>
+            <Icon name="trash" size={14} />
+            <span className="nb-tree-label">Corbeille</span>
+            {pagesApi.trashed.length > 0 && <span style={{ fontSize: 11.5, color: 'var(--ink-4)' }}>{pagesApi.trashed.length}</span>}
+          </button>
+        </div>
+      </aside>
+
+      <section className="nb-main">
+        {!panneau && (
+          <button type="button" className="nb-icon-btn nb-sidebar-reopen" onClick={() => setPanneau(true)} title="Afficher les pages" aria-label="Afficher les pages">
+            <Icon name="list" size={15} />
+          </button>
+        )}
+        {contenu}
+      </section>
+
+      <SearchModal open={recherche} onClose={() => setRecherche(false)} notebookId={id} />
+      <TrashModal
+        open={corbeille}
+        onClose={() => setCorbeille(false)}
+        trashed={pagesApi.trashed}
+        membersById={membersById}
+        onRestore={pagesApi.restore}
+        onDestroy={pagesApi.destroy}
+        onOpen={pid => { setCorbeille(false); ouvrir(pid) }}
+      />
     </div>
   )
 }

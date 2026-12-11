@@ -65,20 +65,20 @@ export default function MeetingLog({ meetings, onDelete, onCreate, canManage = t
         <form onSubmit={handleSubmit} className="card" style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 10 }}>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
             <div>
-              <label style={{ fontSize: 11, fontWeight: 500, color: 'var(--ink-3)', textTransform: 'uppercase', letterSpacing: '.04em' }}>Titre *</label>
+              <label style={{ fontSize: 11, fontWeight: 500, color: 'var(--ink-3)' }}>Titre *</label>
               <input className="field" style={{ marginTop: 4, fontSize: 13 }} value={fields.title} onChange={e => set('title', e.target.value)} placeholder="Réunion de suivi" required />
             </div>
             <div>
-              <label style={{ fontSize: 11, fontWeight: 500, color: 'var(--ink-3)', textTransform: 'uppercase', letterSpacing: '.04em' }}>Date *</label>
+              <label style={{ fontSize: 11, fontWeight: 500, color: 'var(--ink-3)' }}>Date *</label>
               <input className="field" type="date" style={{ marginTop: 4, fontSize: 13 }} value={fields.date} onChange={e => set('date', e.target.value)} required />
             </div>
           </div>
           <div>
-            <label style={{ fontSize: 11, fontWeight: 500, color: 'var(--ink-3)', textTransform: 'uppercase', letterSpacing: '.04em' }}>Notes</label>
+            <label style={{ fontSize: 11, fontWeight: 500, color: 'var(--ink-3)' }}>Notes</label>
             <textarea className="field" style={{ marginTop: 4, fontSize: 13, resize: 'vertical', minHeight: 64 }} value={fields.notes} onChange={e => set('notes', e.target.value)} placeholder="Points abordés…" />
           </div>
           <div>
-            <label style={{ fontSize: 11, fontWeight: 500, color: 'var(--ink-3)', textTransform: 'uppercase', letterSpacing: '.04em' }}>Participants (séparés par virgule)</label>
+            <label style={{ fontSize: 11, fontWeight: 500, color: 'var(--ink-3)' }}>Participants (séparés par virgule)</label>
             <input className="field" style={{ marginTop: 4, fontSize: 13 }} value={fields.attendees} onChange={e => set('attendees', e.target.value)} placeholder="Jean Dupont, Marie Martin" />
           </div>
           <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>

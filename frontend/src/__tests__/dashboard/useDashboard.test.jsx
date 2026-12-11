@@ -88,8 +88,8 @@ describe('Accueil', () => {
   it('dit quoi faire au lieu de laisser un bloc muet', async () => {
     accueil(ACTIVE)
     await waitFor(() => expect(screen.getByText(/Aucune relance due/)).toBeInTheDocument())
-    expect(screen.getByText(/Les points pris en réunion arrivent ici/)).toBeInTheDocument()
-    expect(screen.getByText(/chef de projet d’aucune mission/)).toBeInTheDocument()
+    expect(screen.getByText('Rien à faire.')).toBeInTheDocument()
+    expect(screen.getByText('Aucune mission à votre nom.')).toBeInTheDocument()
   })
 
   it('salue par le prénom, capitalisé, pas par l’adresse', async () => {

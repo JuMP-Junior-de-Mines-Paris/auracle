@@ -35,18 +35,15 @@ export default function ContactStatusBadge({ status, onChange }) {
       <span
         ref={ref}
         onClick={handleClick}
+        className={`st ${code ? '' : 'vide'}`}
         style={{
-          display: 'inline-flex', alignItems: 'center',
-          fontSize: 11, fontWeight: 600, padding: '2px 8px', borderRadius: 12,
-          textTransform: 'uppercase', letterSpacing: '.04em',
-          background: current.bg,
-          color: current.fg,
+          color: code ? current.fg : undefined,
           cursor: onChange ? 'pointer' : 'default',
           userSelect: 'none',
-          whiteSpace: 'nowrap',
         }}
+        title={onChange ? 'Changer le statut' : undefined}
       >
-        {current.label}
+        {code ? current.label : 'Sans statut'}
       </span>
 
       {open && createPortal(
@@ -54,9 +51,9 @@ export default function ContactStatusBadge({ status, onChange }) {
           onMouseDown={e => e.stopPropagation()}
           style={{
             position: 'fixed', top: pos.top, left: pos.left, zIndex: 200,
-            background: '#fffdf8', border: '1px solid var(--line)',
-            borderRadius: 10, padding: 4, minWidth: 148,
-            boxShadow: '0 4px 16px rgba(0,0,0,.10)',
+            background: 'var(--surface)', border: '1px solid var(--line-2)',
+            borderRadius: 3, padding: 4, minWidth: 160,
+            boxShadow: '0 8px 24px rgba(15,23,32,.12)',
           }}
         >
           {STATUSES.map(s => (
@@ -65,7 +62,7 @@ export default function ContactStatusBadge({ status, onChange }) {
               onClick={e => { e.stopPropagation(); onChange(s.code); setOpen(false) }}
               style={{
                 display: 'flex', alignItems: 'center', gap: 8,
-                width: '100%', padding: '6px 10px', fontSize: 13, borderRadius: 6,
+                width: '100%', padding: '6px 10px', fontSize: 13, borderRadius: 2,
                 border: 'none', cursor: 'pointer', textAlign: 'left',
                 background: s.code === code ? 'var(--paper-2)' : 'transparent',
                 fontWeight: s.code === code ? 600 : 400,
@@ -73,7 +70,7 @@ export default function ContactStatusBadge({ status, onChange }) {
               onMouseEnter={e => e.currentTarget.style.background = 'var(--paper-2)'}
               onMouseLeave={e => e.currentTarget.style.background = s.code === code ? 'var(--paper-2)' : 'transparent'}
             >
-              <span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: '50%', background: statusMeta(s.code).fg, flexShrink: 0 }} />
+              <span style={{ display: 'inline-block', width: 7, height: 7, background: s.code ? statusMeta(s.code).fg : 'transparent', border: s.code ? 'none' : '1px solid var(--ink-4)', flexShrink: 0 }} />
               {s.label}
             </button>
           ))}

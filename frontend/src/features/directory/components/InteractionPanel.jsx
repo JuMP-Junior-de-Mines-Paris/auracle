@@ -158,7 +158,7 @@ export default function InteractionPanel({ contactId, lists }) {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-      <div style={{ fontSize: 11, fontWeight: 500, color: 'var(--ink-4)', textTransform: 'uppercase', letterSpacing: '.06em' }}>
+      <div style={{ fontSize: 11, fontWeight: 500, color: 'var(--ink-4)' }}>
         Démarches
       </div>
 

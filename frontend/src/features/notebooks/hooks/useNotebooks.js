@@ -10,10 +10,10 @@ import { describeError } from '../../../shared/lib/errors'
  * d'avoir à ré-inviter tout le monde à chaque renouvellement du bureau.
  */
 export const PORTEES = [
-  { code: 'prive',         label: 'Privé',          aide: 'Vous seul',                        icon: 'lock',  bg: '#f3f4f6', fg: '#4b5563' },
-  { code: 'bureau',        label: 'Bureau',         aide: 'Président, vice-président, secrétaire, trésorier', icon: 'award', bg: '#dbeafe', fg: '#1d4ed8' },
-  { code: 'bureau_etendu', label: 'Bureau étendu',  aide: 'Le bureau et les responsables',     icon: 'users', bg: '#ede9fe', fg: '#6d28d9' },
-  { code: 'tous',          label: 'Tous les membres', aide: 'Toute la JuMP',                   icon: 'globe', bg: '#dcfce7', fg: '#15803d' },
+  { code: 'prive',         label: 'Privé',          aide: 'Vous seul',                        icon: 'lock',  bg: 'var(--paper-2)', fg: 'var(--ink-3)' },
+  { code: 'bureau',        label: 'Bureau',         aide: 'Président, vice-président, secrétaire, trésorier', icon: 'award', bg: 'var(--tint-blue)', fg: 'var(--ember)' },
+  { code: 'bureau_etendu', label: 'Bureau étendu',  aide: 'Le bureau et les responsables',     icon: 'users', bg: 'var(--tint-violet)', fg: 'var(--violet)' },
+  { code: 'tous',          label: 'Tous les membres', aide: 'Toute la JuMP',                   icon: 'globe', bg: 'var(--tint-ok)', fg: 'var(--ok)' },
 ]
 
 export const porteeMeta = code => PORTEES.find(p => p.code === code) ?? PORTEES[1]
@@ -68,26 +68,44 @@ export function useNotebooks({ archived = false } = {}) {
 }
 
 /** Un carnet et ses invités nominatifs. */
+async function lireCarnet(id) {
+  const [nbRes, shRes, wRes] = await Promise.all([
+    supabase.from('notebooks_overview').select('*').eq('id', id).maybeSingle(),
+    supabase.from('notebook_shares').select('*, membre:profiles!profile_id(prenom, nom, email)').eq('notebook_id', id),
+    // La même règle que la RLS, posée par la base : cercle, invitation en
+    // lecture seule, archivage. L'interface n'a pas à la recopier.
+    supabase.rpc('can_write_notebook', { nb_id: id }),
+  ])
+  return {
+    pour: id,
+    notebook: nbRes.data ?? null,
+    shares: shRes.data ?? [],
+    canWrite: typeof wRes?.data === 'boolean' ? wRes.data : null,
+    error: nbRes.error ? describeError(nbRes.error) : null,
+  }
+}
+
 export function useNotebook(id) {
-  const [notebook, setNotebook] = useState(null)
-  const [shares, setShares] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(null)
+  // L'état porte le carnet qu'il décrit : changer de carnet suffit à
+  // repasser en chargement, et une relecture ne fait pas clignoter la page.
+  const [etat, setEtat] = useState({ pour: null, notebook: null, shares: [], canWrite: null, error: null })
+  const courant = etat.pour === id
+  const loading = Boolean(id) && !courant
+  const notebook = courant ? etat.notebook : null
+  const shares = courant ? etat.shares : []
+  const canWrite = courant ? etat.canWrite : null
+  const error = courant ? etat.error : null
 
   const fetchOne = useCallback(async () => {
-    if (!id) { setLoading(false); return }
-    setLoading(true)
-    const [nbRes, shRes] = await Promise.all([
-      supabase.from('notebooks_overview').select('*').eq('id', id).maybeSingle(),
-      supabase.from('notebook_shares').select('*, membre:profiles!profile_id(prenom, nom, email)').eq('notebook_id', id),
-    ])
-    setError(nbRes.error ? describeError(nbRes.error) : null)
-    setNotebook(nbRes.data ?? null)
-    setShares(shRes.data ?? [])
-    setLoading(false)
+    if (id) setEtat(await lireCarnet(id))
   }, [id])
 
-  useEffect(() => { fetchOne() }, [fetchOne])
+  useEffect(() => {
+    if (!id) return
+    let vivant = true
+    lireCarnet(id).then(e => { if (vivant) setEtat(e) })
+    return () => { vivant = false }
+  }, [id])
 
   async function update(fields) {
     const { error: err } = await supabase.from('notebooks').update(fields).eq('id', id)
@@ -111,5 +129,5 @@ export function useNotebook(id) {
     await fetchOne()
   }
 
-  return { notebook, shares, loading, error, update, invite, revoke, refetch: fetchOne }
+  return { notebook, shares, canWrite, loading, error, update, invite, revoke, refetch: fetchOne }
 }

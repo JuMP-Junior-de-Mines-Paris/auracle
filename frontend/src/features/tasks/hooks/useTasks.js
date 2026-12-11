@@ -3,18 +3,18 @@ import { supabase } from '../../../shared/lib/supabase'
 import { describeError } from '../../../shared/lib/errors'
 
 export const TASK_STATUSES = [
-  { code: 'a_faire',  label: 'À faire',   bg: '#f3f4f6', fg: '#4b5563' },
-  { code: 'en_cours', label: 'En cours',  bg: '#dbeafe', fg: '#1d4ed8' },
-  { code: 'en_revue', label: 'En revue',  bg: '#fef3c7', fg: '#b45309' },
-  { code: 'termine',  label: 'Terminée',  bg: '#dcfce7', fg: '#15803d' },
-  { code: 'annule',   label: 'Annulée',   bg: '#f9fafb', fg: '#9ca3af' },
+  { code: 'a_faire',  label: 'À faire',   bg: 'var(--paper-2)', fg: 'var(--ink-3)' },
+  { code: 'en_cours', label: 'En cours',  bg: 'var(--tint-blue)', fg: 'var(--ember)' },
+  { code: 'en_revue', label: 'En revue',  bg: 'var(--tint-warn)', fg: 'var(--warn)' },
+  { code: 'termine',  label: 'Terminée',  bg: 'var(--tint-ok)', fg: 'var(--ok)' },
+  { code: 'annule',   label: 'Annulée',   bg: 'var(--paper-2)', fg: 'var(--ink-4)' },
 ]
 
 export const PRIORITIES = [
-  { code: 'basse',   label: 'Basse',   fg: '#9ca3af' },
-  { code: 'normale', label: 'Normale', fg: '#6b7280' },
-  { code: 'haute',   label: 'Haute',   fg: '#c2410c' },
-  { code: 'urgente', label: 'Urgente', fg: '#b91c1c' },
+  { code: 'basse',   label: 'Basse',   fg: 'var(--ink-4)' },
+  { code: 'normale', label: 'Normale', fg: 'var(--ink-3)' },
+  { code: 'haute',   label: 'Haute',   fg: 'var(--orange)' },
+  { code: 'urgente', label: 'Urgente', fg: 'var(--bad)' },
 ]
 
 export const taskStatus = c => TASK_STATUSES.find(s => s.code === c) ?? TASK_STATUSES[0]
@@ -72,6 +72,9 @@ export function useTasks(scope = {}) {
         priority: fields.priority ?? 'normale',
         due_date: fields.dueDate || null,
         created_by: user.id,
+        // Seulement si fourni : la colonne vient de la migration 022, et une
+        // tâche créée ailleurs ne doit pas échouer si elle manque encore.
+        ...(fields.pageId ? { page_id: fields.pageId } : {}),
       })
       .select(SELECT)
       .single()

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Icon } from '../../../shared/lib/icons'
 import { useMembers } from '../../members/hooks/useMembers'
 import { useTasks, groupByDue, taskStatus, taskPriority, TASK_STATUSES, PRIORITIES } from '../hooks/useTasks'
@@ -21,11 +22,21 @@ function TaskRow({ task, members, onUpdate, onRemove }) {
         <div style={{ fontSize: 14, color: done ? 'var(--ink-4)' : 'var(--ink)', textDecoration: done ? 'line-through' : 'none' }}>
           {task.title}
         </div>
-        {(task.mission || task.description) && (
+        {(task.mission || task.description || task.notebook_id) && (
           <div style={{ fontSize: 11.5, color: 'var(--ink-3)' }}>
             {task.mission?.title}
             {task.mission && task.description ? ' · ' : ''}
             {task.description}
+            {task.notebook_id && (
+              <>
+                {(task.mission || task.description) ? ' · ' : ''}
+                {/* Notée en réunion : on retrouve le compte rendu d'un clic. */}
+                <Link to={`/carnets/${task.notebook_id}${task.page_id ? `/p/${task.page_id}` : ''}`}
+                      style={{ color: 'var(--ember)', textDecoration: 'none' }}>
+                  {task.page_id ? 'Voir la page du carnet' : 'Voir le carnet'}
+                </Link>
+              </>
+            )}
           </div>
         )}
       </div>
@@ -135,7 +146,7 @@ export function TaskList({ missionId, mine = false }) {
 
       {groups.map(g => (
         <div key={g.key}>
-          <div style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '.08em', color: g.urgent ? 'var(--bad)' : 'var(--ink-4)', marginBottom: 8, fontWeight: 500 }}>
+          <div style={{ fontSize: 11, color: g.urgent ? 'var(--bad)' : 'var(--ink-4)', marginBottom: 8, fontWeight: 500 }}>
             {g.label} · {g.tasks.length}
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
@@ -173,8 +184,10 @@ export default function TasksPage() {
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4, gap: 12, flexWrap: 'wrap' }}>
         <h1 className="page-title">Tâches</h1>
         <div style={{ display: 'flex', gap: 6 }}>
-          <button className={scope === 'mine' ? 'btn-ember' : 'btn-ghost'} style={{ fontSize: 13 }} onClick={() => setScope('mine')}>Mes tâches</button>
-          <button className={scope === 'all' ? 'btn-ember' : 'btn-ghost'} style={{ fontSize: 13 }} onClick={() => setScope('all')}>Toutes</button>
+          <div className="cp-onglets" role="tablist" aria-label="Quelles tâches" style={{ marginBottom: 0 }}>
+            <button type="button" role="tab" aria-selected={scope === 'mine'} onClick={() => setScope('mine')}>Mes tâches</button>
+            <button type="button" role="tab" aria-selected={scope === 'all'} onClick={() => setScope('all')}>Toutes</button>
+          </div>
         </div>
       </div>
       <p style={{ fontSize: 13, color: 'var(--ink-3)', marginBottom: 22 }}>

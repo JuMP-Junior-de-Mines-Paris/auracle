@@ -1,6 +1,6 @@
 import { Icon } from '../../../shared/lib/icons'
 
-const LABEL = { fontSize: 12, fontWeight: 500, color: 'var(--ink-3)', textTransform: 'uppercase', letterSpacing: '.04em' }
+const LABEL = { fontSize: 12.5, fontWeight: 600, color: 'var(--ink-3)' }
 
 export function Section({ title, children, aside }) {
   return (

@@ -1,0 +1,77 @@
+/* Éditeur de page — accordé au papier de l'appli. */
+
+/* Couleurs de BlockNote. Le sélecteur répète la classe pour passer devant
+   les valeurs par défaut du thème clair, chargées avant ce fichier. Les
+   menus flottants sont rendus dans ce conteneur : ils en héritent. */
+.bn-container.nb-editor.nb-editor {
+  --bn-colors-editor-text: var(--ink);
+  --bn-colors-editor-background: var(--surface);
+  --bn-colors-menu-text: var(--ink);
+  --bn-colors-menu-background: var(--surface);
+  --bn-colors-tooltip-text: var(--ink-2);
+  --bn-colors-tooltip-background: var(--paper-2);
+  --bn-colors-hovered-text: var(--ink);
+  --bn-colors-hovered-background: var(--paper-2);
+  --bn-colors-selected-text: #ffffff;
+  --bn-colors-selected-background: var(--ember);
+  --bn-colors-disabled-text: var(--ink-4);
+  --bn-colors-disabled-background: var(--paper-2);
+  --bn-colors-shadow: rgba(15, 23, 32, 0.10);
+  --bn-colors-border: var(--line);
+  --bn-colors-side-menu: var(--ink-4);
+  --bn-font-family: var(--sans);
+}
+
+/* La police de l'appli, pas celle de BlockNote (Inter). */
+.nb-editor .bn-editor,
+.nb-editor .bn-default-styles { font-family: var(--sans); }
+
+.nb-editor .bn-editor {
+  padding-inline: 54px;
+  padding-block: 4px 120px;   /* de quoi cliquer sous le dernier bloc */
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
+.nb-editor .bn-inline-content { word-break: break-word; }
+
+/* Titres un peu plus serrés que les défauts, comme le titre de page. */
+.nb-editor [data-content-type="heading"] .bn-inline-content { letter-spacing: -0.015em; }
+
+/* Mention d'un membre */
+.nb-mention {
+  display: inline-block;
+  padding: 0 5px;
+  border-radius: 6px;
+  font-weight: 500;
+  color: var(--mention, var(--ember));
+  background: color-mix(in srgb, var(--mention, var(--ember)) 11%, transparent);
+  white-space: nowrap;
+}
+
+/* Lien vers une page */
+.nb-pagelink {
+  display: inline;
+  padding: 0 2px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line-2);
+  text-underline-offset: 3px;
+}
+.nb-pagelink:hover { background: var(--paper-2); text-decoration-color: var(--ink-3); }
+.nb-pagelink-dead { color: var(--ink-4); text-decoration: line-through; cursor: default; }
+
+/* Curseurs des autres : l'étiquette du nom un peu plus discrète. */
+.nb-editor .collaboration-cursor__label,
+.nb-editor .bn-collaboration-cursor__label {
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: 4px 4px 4px 0;
+}
+
+@media (max-width: 720px) {
+  .nb-editor .bn-editor { padding-inline: 18px; }
+}

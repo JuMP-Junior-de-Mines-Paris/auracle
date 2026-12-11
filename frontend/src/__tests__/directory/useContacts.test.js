@@ -8,7 +8,7 @@ vi.mock('../../shared/lib/supabase', () => ({
 import { supabase } from '../../shared/lib/supabase'
 import { useContacts } from '../../features/directory/hooks/useContacts'
 
-// search_contacts renvoie une ligne par contact : la fiche, le total, et
+// annuaire_contacts renvoie une ligne par contact : la fiche, le total, et
 // l'historique de démarche que le hook fusionne dans l'objet contact.
 function resultat(contacts, total = contacts.length, demarche = {}) {
   return {
@@ -59,16 +59,16 @@ describe('useContacts', () => {
   it('filtre sur qui a démarché, et sur ce que personne n’a démarché', async () => {
     supabase.rpc.mockResolvedValue(resultat([]))
 
-    const a = renderHook(() => useContacts({ contactedBy: 'u2' }))
+    const a = renderHook(() => useContacts({ filtres: { demarche: 'u2' } }))
     await waitFor(() => expect(supabase.rpc).toHaveBeenCalled())
-    expect(supabase.rpc.mock.calls[0][1].contacted_by).toBe('u2')
+    expect(supabase.rpc.mock.calls[0][1].filtres).toEqual({ demarche_par: 'u2' })
     a.unmount()
 
     vi.clearAllMocks()
     supabase.rpc.mockResolvedValue(resultat([]))
-    renderHook(() => useContacts({ onlyUncontacted: true }))
+    renderHook(() => useContacts({ filtres: { demarche: 'jamais' } }))
     await waitFor(() => expect(supabase.rpc).toHaveBeenCalled())
-    expect(supabase.rpc.mock.calls[0][1].only_uncontacted).toBe(true)
+    expect(supabase.rpc.mock.calls[0][1].filtres).toEqual({ jamais_demarche: true })
   })
 
   it('compte les démarches à zéro quand il n’y en a pas', async () => {
@@ -82,12 +82,12 @@ describe('useContacts', () => {
   it('passe le terme en PARAMÈTRE, jamais concaténé dans un filtre', async () => {
     supabase.rpc.mockResolvedValue(resultat([]))
     // Une virgule et une parenthèse cassaient l'ancien filtre PostgREST.
-    renderHook(() => useContacts({ page: 1, pageSize: 50, query: 'Dupont, Jean (Total)' }))
+    renderHook(() => useContacts({ page: 1, pageSize: 50, filtres: { q: 'Dupont, Jean (Total)' } }))
 
     await waitFor(() => expect(supabase.rpc).toHaveBeenCalled())
     const [nom, args] = supabase.rpc.mock.calls[0]
-    expect(nom).toBe('search_contacts')
-    expect(args.q).toBe('Dupont, Jean (Total)')
+    expect(nom).toBe('annuaire_contacts')
+    expect(args.filtres.q).toBe('Dupont, Jean (Total)')
   })
 
   it('traduit la pagination en limite et décalage', async () => {
@@ -103,16 +103,23 @@ describe('useContacts', () => {
   it('distingue « aucun filtre » de « sans statut »', async () => {
     supabase.rpc.mockResolvedValue(resultat([]))
 
-    const a = renderHook(() => useContacts({ statusFilter: undefined }))
+    const a = renderHook(() => useContacts({ filtres: { statut: '' } }))
     await waitFor(() => expect(supabase.rpc).toHaveBeenCalled())
-    expect(supabase.rpc.mock.calls[0][1].only_null_status).toBe(false)
+    expect(supabase.rpc.mock.calls[0][1].filtres).toEqual({})
     a.unmount()
 
     vi.clearAllMocks()
     supabase.rpc.mockResolvedValue(resultat([]))
-    renderHook(() => useContacts({ statusFilter: null }))
+    renderHook(() => useContacts({ filtres: { statut: '__aucun__' } }))
     await waitFor(() => expect(supabase.rpc).toHaveBeenCalled())
-    expect(supabase.rpc.mock.calls[0][1].only_null_status).toBe(true)
+    expect(supabase.rpc.mock.calls[0][1].filtres).toEqual({ statut: '__aucun__' })
+  })
+
+  it('rapporte « déjà client » et « prospectable » calculés en base', async () => {
+    supabase.rpc.mockResolvedValue(resultat([JEAN], 1, { deja_client: true, prospectable: true }))
+    const { result } = renderHook(() => useContacts({}))
+    await waitFor(() => expect(result.current.loading).toBe(false))
+    expect(result.current.contacts[0]).toMatchObject({ deja_client: true, prospectable: true })
   })
 
   it('lit le total sur la première ligne', async () => {

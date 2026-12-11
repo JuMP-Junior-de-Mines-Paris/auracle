@@ -30,8 +30,8 @@ describe('roles', () => {
   it('rend un code inconnu sans casser la page', () => {
     const m = roleMeta('respo_licornes')
     expect(m.label).toBe('respo_licornes')
-    // Hexadécimal obligatoire : les appelants concatènent l'opacité.
-    expect(m.fg).toMatch(/^#[0-9a-f]{6}$/i)
+    // Une couleur du thème : elle suit le mode sombre.
+    expect(m.fg).toMatch(/^var\(--[a-z0-9-]+\)$/)
   })
 
   it('connaît encore les anciens codes, avant la migration 008', () => {

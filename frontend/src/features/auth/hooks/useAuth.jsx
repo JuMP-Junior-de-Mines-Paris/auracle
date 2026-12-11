@@ -6,6 +6,7 @@ const AuthContext = createContext(null)
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
   const [role, setRole] = useState(null)
+  const [profil, setProfil] = useState(null)      // { prenom, nom }
   const [permissions, setPermissions] = useState([])
   const [loading, setLoading] = useState(true)
 
@@ -13,11 +14,12 @@ export function AuthProvider({ children }) {
   // rendu, les charger séparément ferait clignoter les commandes protégées.
   const loadProfile = useCallback(async userId => {
     const [profileRes, permsRes] = await Promise.all([
-      supabase.from('profiles').select('role').eq('id', userId).single(),
+      supabase.from('profiles').select('role, prenom, nom').eq('id', userId).single(),
       supabase.rpc('my_permissions'),
     ])
 
     setRole(profileRes.data?.role ?? null)
+    setProfil(profileRes.data ? { prenom: profileRes.data.prenom ?? null, nom: profileRes.data.nom ?? null } : null)
 
     // La RPC n'existe pas tant que la migration 008 n'est pas appliquée :
     // on retombe alors sur une liste vide plutôt que de casser la session.
@@ -40,7 +42,7 @@ export function AuthProvider({ children }) {
       (_event, session) => {
         setUser(session?.user ?? null)
         if (session?.user) loadProfile(session.user.id)
-        else { setRole(null); setPermissions([]); setLoading(false) }
+        else { setRole(null); setProfil(null); setPermissions([]); setLoading(false) }
       }
     )
 
@@ -57,7 +59,7 @@ export function AuthProvider({ children }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, role, permissions, loading, login, logout }}>
+    <AuthContext.Provider value={{ user, role, profil, permissions, loading, login, logout }}>
       {children}
     </AuthContext.Provider>
   )

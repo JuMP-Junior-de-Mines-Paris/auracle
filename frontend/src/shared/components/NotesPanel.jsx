@@ -86,7 +86,7 @@ export default function NotesPanel({ entityType, entityId, title = 'Notes', plac
 
   return (
     <div>
-      <div style={{ fontSize: 11, fontWeight: 500, color: 'var(--ink-4)', textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: 10 }}>
+      <div style={{ fontSize: 11, fontWeight: 500, color: 'var(--ink-4)', marginBottom: 10 }}>
         {title}
       </div>
 
@@ -125,7 +125,7 @@ export default function NotesPanel({ entityType, entityId, title = 'Notes', plac
               style={{
                 padding: '10px 12px', borderRadius: 10, position: 'relative',
                 background: n.pinned ? 'var(--ember-soft)' : 'var(--paper-2)',
-                border: `1px solid ${n.pinned ? '#c2d9ef' : 'var(--line)'}`,
+                border: `1px solid ${n.pinned ? 'var(--ember-line)' : 'var(--line)'}`,
               }}
             >
               <div style={{ position: 'absolute', top: 8, right: 8, display: 'flex', gap: 2 }}>

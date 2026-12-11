@@ -16,25 +16,27 @@ export const GROUPES = {
 }
 
 export const ROLE_META = {
-  president:          { label: 'Président·e',                          short: 'Président',       groupe: 'bureau',        rank: 10, bg: '#dbeafe', fg: '#1d4ed8' },
-  vice_president:     { label: 'Vice-président·e',                     short: 'Vice-président',  groupe: 'bureau',        rank: 20, bg: '#dbeafe', fg: '#1d4ed8' },
-  secretaire_general: { label: 'Secrétaire général·e',                 short: 'Secrétaire',      groupe: 'bureau',        rank: 30, bg: '#ede9fe', fg: '#6d28d9' },
-  tresorier:          { label: 'Trésorier·ère',                        short: 'Trésorier',       groupe: 'bureau',        rank: 40, bg: '#dcfce7', fg: '#15803d' },
-  vice_tresorier:     { label: 'Vice-trésorier·ère',                   short: 'Vice-trésorier',  groupe: 'bureau_etendu', rank: 50, bg: '#dcfce7', fg: '#15803d' },
-  respo_dev_co:       { label: 'Responsable développement commercial', short: 'Dév. commercial', groupe: 'bureau_etendu', rank: 60, bg: '#fef3c7', fg: '#b45309' },
-  respo_qualite:      { label: 'Responsable qualité',                  short: 'Qualité',         groupe: 'bureau_etendu', rank: 70, bg: '#ccfbf1', fg: '#0f766e' },
-  respo_info:         { label: 'Responsable informatique',             short: 'Informatique',    groupe: 'bureau_etendu', rank: 80, bg: '#e2e8f0', fg: '#334155' },
-  chef_de_projet:     { label: 'Chef·fe de projet',                    short: 'Chef de projet',  groupe: 'membre',        rank: 90, bg: '#f3f4f6', fg: '#374151' },
+  president:          { label: 'Président·e',                          short: 'Président',       groupe: 'bureau',        rank: 10, bg: 'var(--tint-blue)', fg: 'var(--ember)' },
+  vice_president:     { label: 'Vice-président·e',                     short: 'Vice-président',  groupe: 'bureau',        rank: 20, bg: 'var(--tint-blue)', fg: 'var(--ember)' },
+  secretaire_general: { label: 'Secrétaire général·e',                 short: 'Secrétaire',      groupe: 'bureau',        rank: 30, bg: 'var(--tint-violet)', fg: 'var(--violet)' },
+  tresorier:          { label: 'Trésorier·ère',                        short: 'Trésorier',       groupe: 'bureau',        rank: 40, bg: 'var(--tint-ok)', fg: 'var(--ok)' },
+  vice_tresorier:     { label: 'Vice-trésorier·ère',                   short: 'Vice-trésorier',  groupe: 'bureau_etendu', rank: 50, bg: 'var(--tint-ok)', fg: 'var(--ok)' },
+  respo_dev_co:       { label: 'Responsable développement commercial', short: 'Dév. commercial', groupe: 'bureau_etendu', rank: 60, bg: 'var(--tint-warn)', fg: 'var(--warn)' },
+  respo_qualite:      { label: 'Responsable qualité',                  short: 'Qualité',         groupe: 'bureau_etendu', rank: 70, bg: 'var(--tint-ok)', fg: 'var(--teal)' },
+  respo_com:          { label: 'Responsable communication',            short: 'Communication',   groupe: 'bureau_etendu', rank: 75, bg: 'var(--tint-rose)', fg: 'var(--rose)' },
+  respo_info:         { label: 'Responsable informatique',             short: 'Informatique',    groupe: 'bureau_etendu', rank: 80, bg: 'var(--paper-2)', fg: 'var(--ink-2)' },
+  chef_de_projet:     { label: 'Chef·fe de projet',                    short: 'Chef de projet',  groupe: 'membre',        rank: 90, bg: 'var(--paper-2)', fg: 'var(--ink-2)' },
 
   // Anciens codes — le temps que la migration 008 soit appliquée.
-  admin:           { label: 'Admin',          short: 'Admin',          groupe: 'bureau', rank: 10, bg: '#dbeafe', fg: '#1d4ed8' },
-  project_manager: { label: 'Chef de projet', short: 'Chef de projet', groupe: 'membre', rank: 90, bg: '#dcfce7', fg: '#15803d' },
-  consultant:      { label: 'Consultant',     short: 'Consultant',     groupe: 'membre', rank: 95, bg: '#f3f4f6', fg: '#374151' },
+  admin:           { label: 'Admin',          short: 'Admin',          groupe: 'bureau', rank: 10, bg: 'var(--tint-blue)', fg: 'var(--ember)' },
+  project_manager: { label: 'Chef de projet', short: 'Chef de projet', groupe: 'membre', rank: 90, bg: 'var(--tint-ok)', fg: 'var(--ok)' },
+  consultant:      { label: 'Consultant',     short: 'Consultant',     groupe: 'membre', rank: 95, bg: 'var(--paper-2)', fg: 'var(--ink-2)' },
 }
 
-// Volontairement en hexadécimal : les appelants concatènent l'opacité
-// (`fg + '1a'`), ce qu'une var() CSS ne supporte pas.
-const FALLBACK = { label: '—', short: '—', groupe: 'membre', rank: 999, bg: '#f3f4f6', fg: '#6b7280' }
+// Des variables du thème, pour suivre le mode sombre ; les appelants qui
+// veulent une version transparente passent par color-mix(), jamais par une
+// opacité accolée au code (`fg + '1a'`), qu'une var() ne supporte pas.
+const FALLBACK = { label: '—', short: '—', groupe: 'membre', rank: 999, bg: 'var(--paper-2)', fg: 'var(--ink-3)' }
 
 export function roleMeta(code) {
   return ROLE_META[code] ?? (code ? { ...FALLBACK, label: code, short: code } : FALLBACK)

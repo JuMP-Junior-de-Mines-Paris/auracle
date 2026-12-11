@@ -4,18 +4,18 @@
 // étrangère) ; ce fichier ne porte que l'habillage et l'ordre d'affichage.
 
 export const STATUSES = [
-  { code: 'a_contacter',   label: 'À contacter',   rank: 10, open: true,  bg: '#f3f4f6', fg: '#4b5563' },
-  { code: 'contacte',      label: 'Contacté',      rank: 20, open: true,  bg: '#dbeafe', fg: '#1d4ed8' },
-  { code: 'relance',       label: 'Relancé',       rank: 30, open: true,  bg: '#e0e7ff', fg: '#4338ca' },
-  { code: 'en_discussion', label: 'En discussion', rank: 40, open: true,  bg: '#fef3c7', fg: '#b45309' },
-  { code: 'rdv_planifie',  label: 'RDV planifié',  rank: 50, open: true,  bg: '#ffedd5', fg: '#c2410c' },
-  { code: 'converti',      label: 'Converti',      rank: 60, open: false, bg: '#dcfce7', fg: '#15803d' },
-  { code: 'sans_reponse',  label: 'Sans réponse',  rank: 70, open: false, bg: '#f3f4f6', fg: '#6b7280' },
-  { code: 'refuse',        label: 'Refusé',        rank: 80, open: false, bg: '#fee2e2', fg: '#b91c1c' },
-  { code: 'a_recontacter', label: 'À recontacter', rank: 90, open: false, bg: '#f5f3ff', fg: '#7c3aed' },
+  { code: 'a_contacter',   label: 'À contacter',   rank: 10, open: true,  bg: 'var(--paper-2)', fg: 'var(--teal)' },
+  { code: 'contacte',      label: 'Contacté',      rank: 20, open: true,  bg: 'var(--tint-blue)', fg: 'var(--ember)' },
+  { code: 'relance',       label: 'Relancé',       rank: 30, open: true,  bg: 'var(--tint-blue)', fg: 'var(--indigo)' },
+  { code: 'en_discussion', label: 'En discussion', rank: 40, open: true,  bg: 'var(--tint-warn)', fg: 'var(--warn)' },
+  { code: 'rdv_planifie',  label: 'RDV planifié',  rank: 50, open: true,  bg: 'var(--tint-warn)', fg: 'var(--orange)' },
+  { code: 'converti',      label: 'Converti',      rank: 60, open: false, bg: 'var(--tint-ok)', fg: 'var(--ok)' },
+  { code: 'sans_reponse',  label: 'Sans réponse',  rank: 70, open: false, bg: 'var(--paper-2)', fg: 'var(--ink-3)' },
+  { code: 'refuse',        label: 'Refusé',        rank: 80, open: false, bg: 'var(--tint-bad)', fg: 'var(--bad)' },
+  { code: 'a_recontacter', label: 'À recontacter', rank: 90, open: false, bg: 'var(--tint-violet)', fg: 'var(--violet)' },
 ]
 
-const NONE = { code: null, label: '—', rank: 0, open: true, bg: '#f9fafb', fg: '#9ca3af' }
+const NONE = { code: null, label: '—', rank: 0, open: true, bg: 'var(--paper-2)', fg: 'var(--ink-4)' }
 
 export function statusMeta(code) {
   return STATUSES.find(s => s.code === code) ?? (code ? { ...NONE, label: code } : NONE)

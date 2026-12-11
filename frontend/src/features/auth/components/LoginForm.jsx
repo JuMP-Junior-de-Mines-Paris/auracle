@@ -30,7 +30,7 @@ export default function LoginForm({ onSuccess }) {
           type="email"
           required
           autoComplete="email"
-          className="w-full border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#005a9f] focus:border-transparent"
+          className="w-full border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[var(--ember)] focus:border-transparent"
           value={email}
           onChange={e => setEmail(e.target.value)}
         />
@@ -41,7 +41,7 @@ export default function LoginForm({ onSuccess }) {
           type="password"
           required
           autoComplete="current-password"
-          className="w-full border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#005a9f] focus:border-transparent"
+          className="w-full border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[var(--ember)] focus:border-transparent"
           value={password}
           onChange={e => setPassword(e.target.value)}
         />
@@ -50,7 +50,7 @@ export default function LoginForm({ onSuccess }) {
       <button
         type="submit"
         disabled={loading}
-        className="w-full bg-[#005a9f] text-white py-2.5 rounded-lg hover:bg-[#004a8f] disabled:opacity-50 transition-colors font-medium"
+        className="w-full bg-[var(--ember)] text-white py-2.5 rounded-lg hover:bg-[var(--ember-2)] disabled:opacity-50 transition-colors font-medium"
       >
         {loading ? 'Connexion…' : 'Se connecter'}
       </button>
