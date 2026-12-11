@@ -30,19 +30,23 @@ export default function MissionsPage() {
   const { members, loading: loadingMembers } = useMembers()
   const [showForm, setShowForm] = useState(false)
   const navigate = useNavigate()
-  // Deux vues : la liste des missions, et le suivi de leur parcours qualité.
-  const [params, setParams] = useSearchParams()
-  const vue = params.get('vue') === 'qualite' ? 'qualite' : 'missions'
+  // Les missions archivées (dont les conventions enregistrées) vivent dans /archives.
+  const actives = missions.filter(m => m.status !== 'archived')
 
   return (
     <div className="px-8 py-6 fade-up">
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
         <h1 className="page-title">Missions</h1>
-        <Can perm="missions.create">
-          <button className="btn-ember flex items-center gap-1.5" onClick={() => setShowForm(true)}>
-            <Icon name="plus" size={14} /> Nouvelle mission
+        <div style={{ display: 'flex', gap: 8 }}>
+          <button className="btn-ghost flex items-center gap-1.5" onClick={() => navigate('/archives')}>
+            <Icon name="inbox" size={14} /> Archives
           </button>
-        </Can>
+          <Can perm="missions.create">
+            <button className="btn-ember flex items-center gap-1.5" onClick={() => setShowForm(true)}>
+              <Icon name="plus" size={14} /> Nouvelle mission
+            </button>
+          </Can>
+        </div>
       </div>
 
       <div className="cp-onglets" role="tablist" aria-label="Vue des missions" style={{ marginBottom: 16 }}>
@@ -62,7 +66,7 @@ export default function MissionsPage() {
         <div className="card" style={{ padding: 32, textAlign: 'center', color: 'var(--bad)', fontSize: 14 }}>
           {error}
         </div>
-      ) : missions.length === 0 ? (
+      ) : actives.length === 0 ? (
         <div className="card" style={{ padding: '60px 40px', textAlign: 'center', color: 'var(--ink-3)' }}>
           Aucune mission pour le moment.
         </div>
@@ -78,17 +82,19 @@ export default function MissionsPage() {
               </tr>
             </thead>
             <tbody>
-              {missions.map(m => (
-                <tr key={m.id} onClick={() => navigate(`/missions/${m.id}`)} style={{ cursor: 'pointer' }}>
-                  <td>
-                    <div style={{ fontWeight: 700, color: 'var(--ink)' }}>{m.title}</div>
-                    {m.client_name && <div style={{ fontSize: 12.5, color: 'var(--ink-3)' }}>{m.client_name}</div>}
-                  </td>
-                  <td style={{ color: 'var(--ink-2)' }}>{m.chef ? `${m.chef.prenom} ${m.chef.nom}` : <span style={{ color: 'var(--ink-4)' }}>—</span>}</td>
-                  <td><StatusBadge status={m.status} /></td>
-                  <td className="num" style={{ color: 'var(--ink-2)' }}>
-                    {m.end_date ? new Date(m.end_date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }) : <span style={{ color: 'var(--ink-4)' }}>—</span>}
-                  </td>
+              {actives.map(m => (
+                <tr
+                  key={m.id}
+                  onClick={() => navigate(`/missions/${m.id}`)}
+                  style={{ cursor: 'pointer', borderBottom: '1px solid var(--line)' }}
+                  onMouseEnter={e => e.currentTarget.style.background = 'var(--paper-2)'}
+                  onMouseLeave={e => e.currentTarget.style.background = ''}
+                >
+                  <td style={{ padding: '12px 16px', fontSize: 14, fontWeight: 500 }}>{m.title}</td>
+                  <td style={{ padding: '12px 16px', fontSize: 13, color: 'var(--ink-2)' }}>{m.client_name || '—'}</td>
+                  <td style={{ padding: '12px 16px', fontSize: 13, color: 'var(--ink-2)' }}>{m.chef ? `${m.chef.prenom} ${m.chef.nom}` : '—'}</td>
+                  <td style={{ padding: '12px 16px' }}><StatusBadge status={m.status} /></td>
+                  <td style={{ padding: '12px 16px', fontSize: 13, color: 'var(--ink-2)' }}>{m.end_date ? new Date(m.end_date).toLocaleDateString('fr-FR') : '—'}</td>
                 </tr>
               ))}
             </tbody>

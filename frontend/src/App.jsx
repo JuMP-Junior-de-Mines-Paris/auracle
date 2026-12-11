@@ -18,8 +18,8 @@ import CampaignPage from './features/directory/pages/CampaignPage'
 import SettingsPage from './features/settings/pages/SettingsPage'
 import NotebooksPage from './features/notebooks/pages/NotebooksPage'
 import NotebookPage from './features/notebooks/pages/NotebookPage'
-import ServicesPage from './features/services/pages/ServicesPage'
-import HandoverPage from './features/services/pages/HandoverPage'
+import CePage from './features/ce/pages/CePage'
+import ArchivesPage from './features/archives/pages/ArchivesPage'
 import { ToastProvider } from './shared/components/ToastProvider'
 
 function Protected({ children }) {
@@ -49,6 +49,7 @@ export default function App() {
           <Route path="/annuaire/relances" element={<Navigate to="/annuaire/listes?onglet=relances" replace />} />
           <Route path="/annuaire/progression" element={<Protected><ProgressionPage /></Protected>} />
           <Route path="/taches" element={<Protected><TasksPage /></Protected>} />
+          <Route path="/conventions" element={<Protected><CePage /></Protected>} />
           <Route path="/carnets" element={<Protected><NotebooksPage /></Protected>} />
           <Route path="/carnets/:id" element={<Protected><NotebookPage /></Protected>} />
           <Route path="/carnets/:id/p/:pageId" element={<Protected><NotebookPage /></Protected>} />
@@ -58,6 +59,7 @@ export default function App() {
           <Route path="/admin" element={<Protected><RoleRoute perm={['members.set_role', 'permissions.manage', 'audit.read']}><AdminPage /></RoleRoute></Protected>} />
           <Route path="/missions" element={<Protected><MissionsPage /></Protected>} />
           <Route path="/missions/:id" element={<Protected><MissionDetailPage /></Protected>} />
+          <Route path="/archives" element={<Protected><ArchivesPage /></Protected>} />
           <Route path="/dashboard" element={<Protected><DashboardPage /></Protected>} />
           <Route path="/settings" element={<Protected><SettingsPage /></Protected>} />
         </Routes>
