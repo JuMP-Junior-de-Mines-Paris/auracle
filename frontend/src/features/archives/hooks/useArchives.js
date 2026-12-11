@@ -10,25 +10,34 @@ export const CATEGORIES = [
 
 export const categoryLabel = value => CATEGORIES.find(c => c.value === value)?.label ?? value
 
+const lireArchives = () => supabase
+  .from('missions')
+  .select('*, chef:profiles!chef_de_projet(prenom, nom)')
+  .eq('status', 'archived')
+  .order('created_at', { ascending: false })
+
 /** Les missions archivées : conventions enregistrées depuis le générateur, et missions rangées à la main. */
 export function useArchives() {
   const [archives, setArchives] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
 
-  const fetchArchives = useCallback(async () => {
-    setLoading(true)
-    const { data, error: err } = await supabase
-      .from('missions')
-      .select('*, chef:profiles!chef_de_projet(prenom, nom)')
-      .eq('status', 'archived')
-      .order('created_at', { ascending: false })
+  const appliquer = useCallback(({ data, error: err }) => {
     setError(err ? describeError(err) : null)
     setArchives(err ? [] : (data ?? []))
     setLoading(false)
   }, [])
 
-  useEffect(() => { fetchArchives() }, [fetchArchives])
+  const fetchArchives = useCallback(async () => {
+    setLoading(true)
+    appliquer(await lireArchives())
+  }, [appliquer])
+
+  useEffect(() => {
+    let vivant = true
+    lireArchives().then(r => { if (vivant) appliquer(r) })
+    return () => { vivant = false }
+  }, [appliquer])
 
   return { archives, loading, error, refetch: fetchArchives }
 }

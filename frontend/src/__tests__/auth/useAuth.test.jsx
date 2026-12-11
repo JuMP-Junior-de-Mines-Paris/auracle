@@ -1,5 +1,5 @@
 import { renderHook, act } from '@testing-library/react'
-import { vi, describe, it, expect, beforeEach } from 'vitest'
+import { vi, describe, it, expect } from 'vitest'
 import { AuthProvider, useAuth } from '../../features/auth/hooks/useAuth'
 
 vi.mock('../../shared/lib/supabase', () => ({
