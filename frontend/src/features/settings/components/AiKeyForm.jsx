@@ -50,10 +50,10 @@ export default function AiKeyForm() {
 
       {configured && (
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 13, flexWrap: 'wrap' }}>
-          <span style={{ background: '#dcfce7', color: '#14532d', borderRadius: 99, padding: '2px 9px', fontSize: 12, fontWeight: 500 }}>
+          <span className="tag ok">
             Clé enregistrée
           </span>
-          <span className="font-mono" style={{ color: 'var(--ink-2)' }}>•••• {hint}</span>
+          <span className="num" style={{ color: 'var(--ink-2)' }}>•••• {hint}</span>
           {!edition && (
             <span style={{ marginLeft: 'auto', display: 'flex', gap: 6 }}>
               <button type="button" className="btn-ghost" onClick={() => setEdition(true)}>Remplacer</button>
@@ -75,7 +75,7 @@ export default function AiKeyForm() {
           <label style={{ fontSize: 11, color: 'var(--ink-3)' }}>
             Clé d’API Gemini
             <input
-              className="field font-mono" style={{ marginTop: 4, fontSize: 13 }}
+              className="field num" style={{ marginTop: 4, fontSize: 13 }}
               type="password" autoComplete="off" spellCheck={false}
               placeholder="AIza…"
               value={saisie} onChange={e => { setSaisie(e.target.value); setRefus(null) }}
