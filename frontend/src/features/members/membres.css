@@ -1,0 +1,54 @@
+/* Membres : création de compte et message d'accès. */
+
+.mdp-ligne {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--paper-2);
+}
+.mdp {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: var(--ink);
+  user-select: all;
+}
+
+.bandeau-info {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--tint-blue);
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.mb-icone {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-3);
+  cursor: pointer;
+}
+.mb-icone:hover { background: var(--paper-2); color: var(--ink); }
+
+.mb-promo {
+  width: 78px;
+  min-height: 30px;
+  padding: 3px 10px;
+  border-color: transparent;
+  background: var(--paper-2);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.mb-promo:hover { border-color: var(--line); }

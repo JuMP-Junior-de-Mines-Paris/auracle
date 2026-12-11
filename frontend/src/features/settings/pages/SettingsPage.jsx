@@ -25,35 +25,35 @@ export default function SettingsPage() {
   const { permissions } = usePermissions()
   const run = useAction()
 
-  const [form, setForm] = useState({ prenom: '', nom: '' })
-  const [initial, setInitial] = useState({ prenom: '', nom: '' })
+  const [form, setForm] = useState({ prenom: '', nom: '', promo: '' })
+  const [initial, setInitial] = useState({ prenom: '', nom: '', promo: '' })
   const [chargement, setChargement] = useState(true)
   const [erreur, setErreur] = useState(null)
   const [envoi, setEnvoi] = useState(false)
 
   useEffect(() => {
     if (!user) return
-    supabase.from('profiles').select('prenom, nom').eq('id', user.id).maybeSingle()
+    supabase.from('profiles').select('prenom, nom, promo').eq('id', user.id).maybeSingle()
       .then(({ data, error }) => {
         if (error) setErreur(describeError(error))
-        const v = { prenom: data?.prenom ?? '', nom: data?.nom ?? '' }
+        const v = { prenom: data?.prenom ?? '', nom: data?.nom ?? '', promo: data?.promo ?? '' }
         setForm(v); setInitial(v); setChargement(false)
       })
   }, [user])
 
-  const modifie = form.prenom !== initial.prenom || form.nom !== initial.nom
+  const modifie = form.prenom !== initial.prenom || form.nom !== initial.nom || form.promo !== initial.promo
 
   async function enregistrer(e) {
     e.preventDefault()
     setEnvoi(true)
     const ok = await run(async () => {
       const { error } = await supabase.from('profiles')
-        .update({ prenom: form.prenom.trim(), nom: form.nom.trim() })
+        .update({ prenom: form.prenom.trim(), nom: form.nom.trim(), promo: form.promo.replace(/\s+/g, '').toUpperCase() || null })
         .eq('id', user.id)
       if (error) throw new Error(describeError(error))
       return true
     }, { succes: 'Profil enregistré' })
-    if (ok) setInitial({ prenom: form.prenom.trim(), nom: form.nom.trim() })
+    if (ok) setInitial({ prenom: form.prenom.trim(), nom: form.nom.trim(), promo: form.promo })
     setEnvoi(false)
   }
 
@@ -74,7 +74,7 @@ export default function SettingsPage() {
           ) : (
             <form onSubmit={enregistrer} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               {erreur && <div style={{ fontSize: 13, color: 'var(--bad)' }}>{erreur}</div>}
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 110px', gap: 10 }}>
                 <label style={{ fontSize: 11, color: 'var(--ink-3)' }}>
                   Prénom
                   <input className="field" style={{ marginTop: 4, fontSize: 13 }}
@@ -84,6 +84,11 @@ export default function SettingsPage() {
                   Nom
                   <input className="field" style={{ marginTop: 4, fontSize: 13 }}
                          value={form.nom} onChange={e => setForm(f => ({ ...f, nom: e.target.value }))} />
+                </label>
+                <label style={{ fontSize: 11, color: 'var(--ink-3)' }}>
+                  Promo
+                  <input className="field" style={{ marginTop: 4, fontSize: 13, textTransform: 'uppercase' }} placeholder="P25"
+                         value={form.promo} onChange={e => setForm(f => ({ ...f, promo: e.target.value }))} />
                 </label>
               </div>
               <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
